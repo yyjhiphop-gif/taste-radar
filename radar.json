@@ -1,0 +1,895 @@
+{
+  "snapshotDate": "2026-12-17",
+  "title": "커피·위스키 레이더",
+  "lede": "최근 커피 갤러리에서는 SEY(세이), 위스키 갤러리에서는 사쿠라오, 향수 갤러리에서는 샤넬이(가) 많이 언급됐어요.",
+  "meta": "2026-12-17 자동 수집 스냅샷이에요. 커피 149개, 위스키 149개, 향수 150개 글 기준.",
+  "rankings": [
+    {
+      "title": "☕ 로스터리",
+      "meta": "커피 갤러리 · 상위 12",
+      "items": [
+        {
+          "name": "SEY(세이)",
+          "sub": "로스터리(해외)",
+          "count": 1,
+          "concept": 0,
+          "score": 1,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "오막믕 눔나받은 세이핑버",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809747&page=1",
+          "rank": 1,
+          "barAll": 100.0,
+          "barCon": 0.0
+        },
+        {
+          "name": "클라리",
+          "sub": "로스터리(구독)",
+          "count": 1,
+          "concept": 0,
+          "score": 1,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "클라리 처음와봄",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809782&page=1",
+          "rank": 2,
+          "barAll": 100.0,
+          "barCon": 0.0
+        },
+        {
+          "name": "리얼빈",
+          "sub": "로스터리",
+          "count": 1,
+          "concept": 0,
+          "score": 1,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "리얼빈 도착!",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809673&page=3",
+          "rank": 3,
+          "barAll": 100.0,
+          "barCon": 0.0
+        },
+        {
+          "name": "향초",
+          "sub": "로스터리",
+          "count": 1,
+          "concept": 0,
+          "score": 1,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "아 뭔 향초 월픽같은 소리야",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809784&page=1",
+          "rank": 4,
+          "barAll": 100.0,
+          "barCon": 0.0
+        }
+      ]
+    },
+    {
+      "title": "🥃 증류소",
+      "meta": "위스키 갤러리 · 상위 12",
+      "items": [
+        {
+          "name": "사쿠라오",
+          "sub": "증류소 · 일본",
+          "count": 2,
+          "concept": 0,
+          "score": 2,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "오늘 사쿠라오 증류소 익클 온다",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891421&page=3",
+          "rank": 1,
+          "barAll": 100.0,
+          "barCon": 0.0
+        },
+        {
+          "name": "카발란",
+          "sub": "증류소 · 대만",
+          "count": 2,
+          "concept": 0,
+          "score": 2,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "카발란 솔리스트 PX 가격 좀 봐주세요",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891527&page=1",
+          "rank": 2,
+          "barAll": 100.0,
+          "barCon": 0.0
+        },
+        {
+          "name": "보모어",
+          "sub": "증류소 · 아일라",
+          "count": 1,
+          "concept": 0,
+          "score": 1,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "아 심슨보모어 따고싶은데",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891511&page=2",
+          "rank": 3,
+          "barAll": 50.0,
+          "barCon": 0.0
+        }
+      ]
+    },
+    {
+      "title": "🌸 향수 브랜드",
+      "meta": "향수 갤러리 · 상위 12",
+      "items": [
+        {
+          "name": "샤넬",
+          "sub": "디자이너",
+          "count": 2,
+          "concept": 0,
+          "score": 2,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "샤넬 블드샤 edt edp중에 어떤거 들일까요?",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657144&page=1",
+          "rank": 1,
+          "barAll": 100.0,
+          "barCon": 0.0
+        },
+        {
+          "name": "겔랑",
+          "sub": "디자이너",
+          "count": 1,
+          "concept": 0,
+          "score": 1,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "겔랑에서 광고 메시지 받는 향붕이에게 질문..",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657055&page=3",
+          "rank": 2,
+          "barAll": 50.0,
+          "barCon": 0.0
+        },
+        {
+          "name": "킬리안",
+          "sub": "니치",
+          "count": 1,
+          "concept": 0,
+          "score": 1,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "킬리안 엔쉐 너무 좋은데 여름엔",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657097&page=2",
+          "rank": 3,
+          "barAll": 50.0,
+          "barCon": 0.0
+        },
+        {
+          "name": "루이비통",
+          "sub": "디자이너",
+          "count": 1,
+          "concept": 0,
+          "score": 1,
+          "delta": "–",
+          "deltaDir": "",
+          "exTitle": "루이비통 옹브르 노마드 향쥑이네",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657174&page=1",
+          "rank": 4,
+          "barAll": 50.0,
+          "barCon": 0.0
+        }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "title": "가격·할인",
+      "warn": false,
+      "items": [
+        {
+          "gallery": "위스키",
+          "title": "이마트 24 러싱라 bc카드할인",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891456&page=3",
+          "meta": "15:44 · 추천 0 · 조회 360"
+        },
+        {
+          "gallery": "위스키",
+          "title": "20프로할인이라니까 구미가 땡기네",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891477&page=2",
+          "meta": "16:11 · 추천 0 · 조회 327"
+        },
+        {
+          "gallery": "위스키",
+          "title": "gs할인은 kb입니당",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891494&page=2",
+          "meta": "16:33 · 추천 0 · 조회 283"
+        },
+        {
+          "gallery": "커피",
+          "title": "[나눔] 대용량 시즈닝용 원두나눔",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809661&page=3",
+          "meta": "15:49 · 추천 3 · 조회 175"
+        },
+        {
+          "gallery": "위스키",
+          "title": "지금 GS25 KB pay 이용해보신 분들 바로 할인 질문이요",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891523&page=1",
+          "meta": "17:01 · 추천 0 · 조회 216"
+        },
+        {
+          "gallery": "위스키",
+          "title": "카발란 솔리스트 PX 가격 좀 봐주세요",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891527&page=1",
+          "meta": "17:06 · 추천 0 · 조회 187"
+        },
+        {
+          "gallery": "위스키",
+          "title": "일리악 CS도 가격 쭉 내려오네",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891508&page=2",
+          "meta": "16:44 · 추천 0 · 조회 181"
+        },
+        {
+          "gallery": "커피",
+          "title": "일단 나눔 지금 방금 수령했는데요.",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809717&page=2",
+          "meta": "16:37 · 추천 1 · 조회 144"
+        },
+        {
+          "gallery": "커피",
+          "title": "나눔해준다고 하고",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809719&page=2",
+          "meta": "16:40 · 추천 1 · 조회 120"
+        },
+        {
+          "gallery": "향수",
+          "title": "엔쉐 면세대란때 보통 50밀 100밀 가격이 어케대나욤",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657088&page=3",
+          "meta": "15:20 · 추천 0 · 조회 99"
+        },
+        {
+          "gallery": "향수",
+          "title": "아프난 9pm 시킨거 짭왔네(연구용 나눔)",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657091&page=3",
+          "meta": "15:23 · 추천 0 · 조회 95"
+        },
+        {
+          "gallery": "커피",
+          "title": "필터 다 썼는데 지금 아바카 할인하는 곳 있음?",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809737&page=2",
+          "meta": "16:59 · 추천 0 · 조회 94"
+        },
+        {
+          "gallery": "위스키",
+          "title": "나눔재재추첨) 모곡53, 모곡홉",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891507&page=2",
+          "meta": "16:44 · 추천 0 · 조회 67"
+        }
+      ]
+    },
+    {
+      "title": "입고·신상",
+      "warn": false,
+      "items": [
+        {
+          "gallery": "위스키",
+          "title": "오늘자 러더 신상",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891446&page=3",
+          "meta": "15:32 · 추천 1 · 조회 271"
+        },
+        {
+          "gallery": "향수",
+          "title": "(패션어그로) 요즘 핫한 신상은 이거같은데",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657075&page=3",
+          "meta": "15:04 · 추천 0 · 조회 231"
+        },
+        {
+          "gallery": "위스키",
+          "title": "러더 카노스케x밀워키즈 클럽 19:00 발매예정",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891536&page=1",
+          "meta": "17:23 · 추천 1 · 조회 137"
+        },
+        {
+          "gallery": "위스키",
+          "title": "국내업체가 원액 블렌딩해서 제품 발매하긴 법이힘든가",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891490&page=2",
+          "meta": "16:29 · 추천 0 · 조회 149"
+        },
+        {
+          "gallery": "위스키",
+          "title": "카덴헤드 및 보흔밭 시리즈 신규 출시",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891555&page=1",
+          "meta": "17:49 · 추천 0 · 조회 69"
+        }
+      ]
+    },
+    {
+      "title": "행사·예약",
+      "warn": false,
+      "items": [
+        {
+          "gallery": "위스키",
+          "title": "이마트 와인그랩 부나12cs 26릴 18.8만 예정",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891418&page=3",
+          "meta": "14:54 · 추천 2 · 조회 525"
+        },
+        {
+          "gallery": "위스키",
+          "title": "GS25 예약은 뜨는데 재고조회에 안뜨는거",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891518&page=1",
+          "meta": "16:57 · 추천 0 · 조회 218"
+        },
+        {
+          "gallery": "위스키",
+          "title": "잭다sbbs kb 행사하면 11까지 가나?",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891550&page=1",
+          "meta": "17:43 · 추천 0 · 조회 106"
+        },
+        {
+          "gallery": "커피",
+          "title": "제타 1차예약 2차수 배송시작",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809683&page=3",
+          "meta": "16:08 · 추천 0 · 조회 94"
+        },
+        {
+          "gallery": "커피",
+          "title": "제타 1차예약 - 3차수 분들 다 받으셨어요?",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809678&page=3",
+          "meta": "16:03 · 추천 0 · 조회 94"
+        },
+        {
+          "gallery": "커피",
+          "title": "아니 잠깐만.. 제타 예약 차수가",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809779&page=1",
+          "meta": "17:49 · 추천 0 · 조회 65"
+        },
+        {
+          "gallery": "커피",
+          "title": "클스마스 이브 커피스위트 포트럭 커핑",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809773&page=1",
+          "meta": "17:46 · 추천 0 · 조회 35"
+        }
+      ]
+    },
+    {
+      "title": "조심",
+      "warn": true,
+      "items": [
+        {
+          "gallery": "커피",
+          "title": "[나눔] 대용량 시즈닝용 원두나눔",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809661&page=3",
+          "meta": "15:49 · 추천 3 · 조회 175"
+        }
+      ]
+    }
+  ],
+  "deals": [
+    {
+      "title": "어미새",
+      "meta": "최신 인기",
+      "items": [
+        {
+          "tag": "기타국내,",
+          "title": "온더고 냉동도시락 10개 파김치증정 3.4만",
+          "url": "https://eomisae.co.kr/fs/216439100",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "기타국내,",
+          "title": "국내산 자연산 대광어회 400g+100g / 자연산 도다...",
+          "url": "https://eomisae.co.kr/fs/216424632",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "패션국내,",
+          "title": "루트파인더 파인더 파카 10.4 (무배당발)",
+          "url": "https://eomisae.co.kr/fs/216417549",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "패션국내,",
+          "title": "마시모 두띠 최대 50% 할인 약간 곡괭이",
+          "url": "https://eomisae.co.kr/fs/216295251",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "핫딜",
+          "title": "list_ad_link",
+          "url": "https://eomisae.co.kr/fs/210774516",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "이벤트,",
+          "title": "12/17 네이버포인트",
+          "url": "https://eomisae.co.kr/fs/216340203",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "기타국내,",
+          "title": "한우 1+등급 육회 150g (냉장) 8,400원 쇼핑 라이...",
+          "url": "https://eomisae.co.kr/fs/216386911",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "패션국내,",
+          "title": "누아트 트로이 웨스턴 레더 벨트",
+          "url": "https://eomisae.co.kr/fs/216343662",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "네이버,",
+          "title": "[탑텐] ON Air 터틀넥_9,900원_배송비 무료",
+          "url": "https://eomisae.co.kr/fs/216386488",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "패션국내,",
+          "title": "자라 세일",
+          "url": "https://eomisae.co.kr/fs/216305852",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "패션국내,",
+          "title": "폴로랄프로렌 다운자켓 28발 + 올리브색상 추가",
+          "url": "https://eomisae.co.kr/fs/216377491",
+          "meta": "2026-12-17 수집"
+        },
+        {
+          "tag": "기타국내,",
+          "title": "조공용) 오덴세 패밀리 세일 ~Up to 60%",
+          "url": "https://eomisae.co.kr/fs/216076635",
+          "meta": "2026-12-17 수집"
+        }
+      ]
+    },
+    {
+      "title": "뽐뿌",
+      "meta": "최신 인기",
+      "items": [
+        {
+          "tag": "식품/건강",
+          "title": "[롯데온]학가산김치 7kg (33,750원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754602",
+          "meta": "12월 7일 · 추천 12 · 댓글 60 · 조회 7,448 · 핫/인기"
+        },
+        {
+          "tag": "가전/가구",
+          "title": "[지마켓]샤오미 Bear 그래핀 발난로 DNQ-C03J1 (42,710원/무료배송)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754682",
+          "meta": "12월 7일 · 추천 3 · 댓글 15 · 조회 13,650 · 핫/인기"
+        },
+        {
+          "tag": "기타",
+          "title": "[네이버]컬쳐랜드 5만원 (46,500원/e쿠폰)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754745",
+          "meta": "12월 8일 · 추천 11 · 댓글 16 · 조회 9,963 · 핫/인기"
+        },
+        {
+          "tag": "의류/잡화",
+          "title": "[G마켓]네파 남녀 하이로프트 플리스 자켓 (34,850원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754630",
+          "meta": "12월 7일 · 추천 1 · 댓글 11 · 조회 13,729 · 핫/인기"
+        },
+        {
+          "tag": "가전/가구",
+          "title": "[쿠팡]폴라도레 철제 가정용 20L 3칸 재활용 분리수거함 (49,900원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754729",
+          "meta": "12월 8일 · 추천 0 · 댓글 22 · 조회 11,371 · 핫/인기"
+        },
+        {
+          "tag": "디지털",
+          "title": "[지마켓]1+1 에너자이저 큐브 멀티탭 납작플러그 3680W 고용량 3구(36,820원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754732",
+          "meta": "12월 8일 · 추천 0 · 댓글 12 · 조회 13,227 · 핫/인기"
+        },
+        {
+          "tag": "식품/건강",
+          "title": "[토스]제주 타이벡 특품 감귤 10kg (13,800원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754626",
+          "meta": "12월 7일 · 추천 3 · 댓글 22 · 조회 10,089 · 핫/인기"
+        },
+        {
+          "tag": "기타",
+          "title": "[G마켓]1+1 소가죽 핀버클 벨트 10종(11,900원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754651",
+          "meta": "12월 7일 · 추천 4 · 댓글 18 · 조회 9,819 · 핫/인기"
+        },
+        {
+          "tag": "의류/잡화",
+          "title": "[쿠팡]아크룬 쿠션 남성 스포츠 발가락양말 중목 5켤레 (14,900원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754662",
+          "meta": "12월 7일 · 추천 0 · 댓글 25 · 조회 9,219 · 핫/인기"
+        },
+        {
+          "tag": "식품/건강",
+          "title": "[롯데온]국내산 구운계란 60구 대란 외, 담양쌀 새청무 특등급 10kg, 리얼통살 치킨너겟,스윙칩 (다양/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754582",
+          "meta": "12월 7일 · 추천 14 · 댓글 13 · 조회 7,137 · 핫/인기"
+        },
+        {
+          "tag": "식품/건강",
+          "title": "[지마켓]오뚜기밥 210g 36개(25,870원/무배)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754709",
+          "meta": "12월 8일 · 추천 4 · 댓글 20 · 조회 8,569 · 핫/인기"
+        },
+        {
+          "tag": "기타",
+          "title": "[G마켓]폴햄 사방스판 밴딩 청바지(17,600원/2장구매시무료배송)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754716",
+          "meta": "12월 7일 · 추천 1 · 댓글 13 · 조회 10,466 · 핫/인기"
+        }
+      ]
+    }
+  ],
+  "roasterGrind": [
+    {
+      "roaster": "타셋 커피로스터스",
+      "recipe": "트리콜레이트 아이스 · 타셋",
+      "dial": "5.3–5.6",
+      "clicks": "약 53–56",
+      "cmd": "15–16 (추정)",
+      "waterTime": "아래 '트리콜레이트 아이스 기본'대로 · 물은 끓는 물(98–100℃)",
+      "source": "트리콜레이트 사용자 기록(밝은 원두 코만단테 14–16)에 아주 밝은 타셋 볶음을 맞춘 추정",
+      "memo": "단단해서 막힐 수 있음 — 4:30 넘게 걸리면 0.2씩 굵게"
+    },
+    {
+      "roaster": "리얼빈",
+      "recipe": "트리콜레이트 아이스 · 리얼빈",
+      "dial": "5.6–5.8",
+      "clicks": "약 56–58",
+      "cmd": "16–17 (추정)",
+      "waterTime": "아래 기본대로 · 96–98℃",
+      "source": "트리콜레이트 사용자 기록에 리얼빈 볶음 정도(브루잉 25클릭)를 맞춘 추정",
+      "memo": ""
+    },
+    {
+      "roaster": "아이덴티티커피랩",
+      "recipe": "트리콜레이트 아이스 · 아이덴티티",
+      "dial": "싱글 5.0–5.6 · 블렌드 6.0–6.6",
+      "clicks": "싱글 약 50–56 / 블렌드 59–68",
+      "cmd": "싱글 14–16 / 블렌드 18–20 (추정)",
+      "waterTime": "아래 기본대로 · 싱글 98–100℃, 블렌드(칠린 등) 92–94℃",
+      "source": "아이덴티티 수단루메 내추럴을 트리콜레이트·코만단테 14클릭으로 내린 구매자 기록 + 블렌드는 볶음이 진해 굵게 잡은 추정",
+      "memo": "블렌드는 곱게 가면 쓴맛이 빨리 올라옴"
+    },
+    {
+      "roaster": "로스터리 향초",
+      "recipe": "트리콜레이트 아이스 · 향초",
+      "dial": "싱글 5.6–5.8 · 블렌드 6.2–7.0",
+      "clicks": "싱글 약 56–58 / 블렌드 62–70",
+      "cmd": "싱글 16–17 / 블렌드·중강배 19–21 (추정)",
+      "waterTime": "아래 기본대로 · 싱글 96–98℃, 블렌드 90–93℃",
+      "source": "트리콜레이트 사용자 기록(중배전 블렌드는 코만단테 23까지 굵게)에 향초 볶음 정도를 맞춘 추정",
+      "memo": "향초는 디게싱 2주 넘겨서. 산미 싱글 중강배는 저항이 적다는 기록 — 빨리 빠지면 곱게"
+    },
+    {
+      "roaster": "트리콜레이트 아이스 기본",
+      "recipe": "트리콜레이트 아이스 기본(공통)",
+      "dial": "5.0–5.6",
+      "clicks": "약 50–56",
+      "cmd": "14–16 (밝은 원두)",
+      "waterTime": "15g · 뜸 45g 45초–1분 → 천천히 150g까지 · 3:30–4:00에 끝 · 서버에 얼음 80–100g 먼저 → 다 빠지면 저어서 얼음 잔에",
+      "source": "트리콜레이트 사용자 레시피(14–15g, 98–100℃, 200–240g, 3:30–5:00, 코만단테 14–20) — 아이스용으로 물을 150g으로 줄이고 얼음으로 채움",
+      "memo": "트리콜레이트는 우려서 한 번에 빠지는 방식이라 원뿔형 드립보다 훨씬 곱게. 너무 오래 걸리면 굵게, 밍밍하면 곱게"
+    },
+    {
+      "roaster": "리얼빈",
+      "recipe": "리얼빈 기본(V60 등 원뿔형)",
+      "dial": "7.8–8.0",
+      "clicks": "78–80",
+      "cmd": "25",
+      "waterTime": "15g · 93℃ · 0:00 30g → 0:30–1:00 150g까지 → 1:15–1:45 240g까지 · 끝나고 20g 가수",
+      "source": "리얼빈이 안내한 레시피(구매자 후기에 옮긴 것)",
+      "memo": ""
+    },
+    {
+      "roaster": "아이덴티티커피랩",
+      "recipe": "핸드드립 Hot(하리오 V60)",
+      "dial": "8.0–8.6",
+      "clicks": "80–86",
+      "cmd": "26–27",
+      "waterTime": "18g · 92℃ · 물 280g(1:15.5) · 아바카 필터",
+      "source": "로스터리 제공 레시피(EK 13–14 = 코만단테 26–27, 1,000–1,100μm) — 구매자 후기에 옮긴 것",
+      "memo": "블렌드(칠린 등) 기준. 밝은 싱글은 8.0 쪽부터"
+    },
+    {
+      "roaster": "로스터리 향초",
+      "recipe": "3456 플랫바텀(타임모어 B75·칼리타 웨이브)",
+      "dial": "8.3–8.9",
+      "clicks": "83–89",
+      "cmd": "약 27–28",
+      "waterTime": "18g · 92℃ · 30초마다 30·40·50·60g(누적 180g, 밖→안 스파이럴, 마지막은 센터) · 2:10–2:30 끝 · 핫 100g / 아이스 50g 가수",
+      "source": "향초 공식 레시피(스마트스토어 쇼핑스토리). 분쇄도는 공식 값이 없어 사용자 기록(K6 100클릭 ≈ 코만단테 28)으로 잡음",
+      "memo": "평바닥이라 원뿔형보다 조금 굵게. 향초는 디게싱 2주 넘겨서"
+    },
+    {
+      "roaster": "로스터리 향초",
+      "recipe": "하리오 네오 레시피(100g씩 2번)",
+      "dial": "7.5–8.9",
+      "clicks": "75–89",
+      "cmd": "24–28",
+      "waterTime": "도징 10–12g · 뜸 물을 많이 · 100g + 100g 두 번 붓기 · 약 2:30–2:45 끝",
+      "source": "향초 제공 레시피. 분쇄도는 사용자 기록(코만단테 24로 무난, 23–30 시험 중 내추럴 27·게이샤 워시드 28이 좋았음)",
+      "memo": "7.8에서 시작해 시면 곱게, 쓰면 굵게"
+    },
+    {
+      "roaster": "타셋 커피로스터스",
+      "recipe": "V60 원뿔형(공식 레시피 못 찾음)",
+      "dial": "7.5–8.0",
+      "clicks": "75–80",
+      "cmd": "24–25",
+      "waterTime": "20g · 93–95℃ · 물 40g 뜸 → 100g → 50g(약 190g) 후 50g 이상 가수",
+      "source": "공식 레시피는 못 찾음. 구매자 기록(코만단테 MK4 24–25로 V60) 기준",
+      "memo": "아주 밝게(노르딕) 볶아 단단함 — 평소보다 1~2클릭 굵어야 시간이 맞는다는 기록. 2주 이상 쉬었다가"
+    },
+    {
+      "roaster": "타셋 커피로스터스",
+      "recipe": "오리가미·스위치 등 길게 우리기",
+      "dial": "8.3–9.0",
+      "clicks": "83–약 90",
+      "cmd": "27–29",
+      "waterTime": "18–20g · 94–95℃ · 물 200–300g",
+      "source": "구매자 기록(오리가미 27, 스위치 27–29)",
+      "memo": "95℃ 이상 뜨겁게가 잘 맞는다는 기록이 많음"
+    }
+  ],
+  "methodGrind": [
+    {
+      "method": "에스프레소",
+      "clicks": "24–50",
+      "dial": "2.4–5.0",
+      "cmd": "7–13",
+      "recipe": "18g → 36g(1:2), 25–30초",
+      "memo": "라이트 로스팅일수록 곱게"
+    },
+    {
+      "method": "모카포트",
+      "clicks": "48–86",
+      "dial": "4.8–8.6",
+      "cmd": "14–24",
+      "recipe": "바스켓 가득(평평하게), 뜨거운 물",
+      "memo": ""
+    },
+    {
+      "method": "V60·하리오 계열",
+      "clicks": "53–92",
+      "dial": "5.3–9.2",
+      "cmd": "15–25",
+      "recipe": "15g : 250g(1:16.7), 92–96℃, 2:30–3:00",
+      "memo": "처음엔 7.0(70클릭)에서 시작해 쓰면 굵게, 시면 곱게"
+    },
+    {
+      "method": "핸드드립 전반(칼리타·오리가미 등)",
+      "clicks": "54–100",
+      "dial": "5.4–10.0",
+      "cmd": "16–34",
+      "recipe": "15g : 240–250g, 92–94℃",
+      "memo": "평바닥(칼리타 웨이브)은 V60보다 0.3~0.5 굵게"
+    },
+    {
+      "method": "4:6 메서드(카스야 테츠)",
+      "clicks": "약 100–118",
+      "dial": "10.0–11.8",
+      "cmd": "약 28–32",
+      "recipe": "20g : 300g, 5번 나눠 붓기(앞 2번=맛, 뒤 3번=진하기)",
+      "memo": "굵게 가는 레시피라 1바퀴를 넘김(추정값)"
+    },
+    {
+      "method": "에어로프레스",
+      "clicks": "43–100",
+      "dial": "4.3–10.0",
+      "cmd": "12–35",
+      "recipe": "15g : 220g, 1:30–2:00 우려 누르기",
+      "memo": "레시피 폭이 매우 넓음 — 짧게 우리면 곱게"
+    },
+    {
+      "method": "침출(스위치·클레버)",
+      "clicks": "60–100",
+      "dial": "6.0–10.0",
+      "cmd": "17–30",
+      "recipe": "15g : 240g, 2:00 우리고 열기",
+      "memo": ""
+    },
+    {
+      "method": "사이폰",
+      "clicks": "50–100",
+      "dial": "5.0–10.0",
+      "cmd": "14–29",
+      "recipe": "",
+      "memo": ""
+    },
+    {
+      "method": "커핑",
+      "clicks": "61–100",
+      "dial": "6.1–10.0",
+      "cmd": "17–31",
+      "recipe": "8.25g : 150g(SCA 기준)",
+      "memo": ""
+    },
+    {
+      "method": "프렌치프레스",
+      "clicks": "약 96–148",
+      "dial": "9.6–14.8",
+      "cmd": "26–40",
+      "recipe": "15g : 250g, 4분",
+      "memo": "1바퀴를 넘는 쪽은 추정값"
+    },
+    {
+      "method": "콜드브루",
+      "clicks": "약 111–148",
+      "dial": "11.1–14.8",
+      "cmd": "30–40",
+      "recipe": "1:8–1:10, 찬물 12–18시간",
+      "memo": "추정값"
+    }
+  ],
+  "reviews": [
+    {
+      "gallery": "커피",
+      "title": "CF80v 그라인더 + SSP 80 Brew 리뷰",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809686&page=3",
+      "brand": "",
+      "date": "16:11",
+      "rec": "16",
+      "views": "232"
+    },
+    {
+      "gallery": "커피",
+      "title": "오드2 구매자 구매 후기가 안와",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809703&page=2",
+      "brand": "",
+      "date": "16:24",
+      "rec": "0",
+      "views": "182"
+    },
+    {
+      "gallery": "커피",
+      "title": "토스 귤 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809711&page=2",
+      "brand": "",
+      "date": "16:32",
+      "rec": "0",
+      "views": "158"
+    },
+    {
+      "gallery": "커피",
+      "title": "뭐 구매후기가 안와??",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809714&page=2",
+      "brand": "",
+      "date": "16:34",
+      "rec": "0",
+      "views": "138"
+    },
+    {
+      "gallery": "커피",
+      "title": "이번 벤야민 파즈 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809649&page=3",
+      "brand": "",
+      "date": "15:35",
+      "rec": "0",
+      "views": "102"
+    },
+    {
+      "gallery": "커피",
+      "title": "신로이 도배믕 + 투웨이컵 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809769&page=1",
+      "brand": "",
+      "date": "17:38",
+      "rec": "0",
+      "views": "94"
+    },
+    {
+      "gallery": "커피",
+      "title": "뭐야 라곰 후기 주고가요",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=809718&page=2",
+      "brand": "",
+      "date": "16:38",
+      "rec": "0",
+      "views": "76"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위갤 리뷰 검색기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1284816&page=1",
+      "brand": "",
+      "date": "25.08.13",
+      "rec": "25",
+      "views": "109,206"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) Strathisla 2005 20Y WhNa & KMSP & Campbeltoun Loch",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891435&page=3",
+      "brand": "",
+      "date": "15:18",
+      "rec": "5",
+      "views": "107"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) Glengoyne 19 Year Old (That Boutique-y Whisky Company)",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891537&page=1",
+      "brand": "",
+      "date": "17:27",
+      "rec": "3",
+      "views": "70"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) Aultmore 2003 22Y Shinanoya 「The Memory of Water Sounds",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891496&page=2",
+      "brand": "",
+      "date": "16:36",
+      "rec": "2",
+      "views": "71"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위나리) 위린이 첫 블라인드 리뷰(요시1님)",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891455&page=3",
+      "brand": "",
+      "date": "15:43",
+      "rec": "2",
+      "views": "64"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위나리) 블라인드 리뷰 002 (샤봇엑스님)",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891460&page=3",
+      "brand": "",
+      "date": "15:49",
+      "rec": "2",
+      "views": "59"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 페넬로페 하바나",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891538&page=1",
+      "brand": "",
+      "date": "17:30",
+      "rec": "2",
+      "views": "40"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 페넬로페 리오",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891539&page=1",
+      "brand": "",
+      "date": "17:31",
+      "rec": "1",
+      "views": "53"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 실버스프링스 라이 8년",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891525&page=1",
+      "brand": "",
+      "date": "17:04",
+      "rec": "1",
+      "views": "47"
+    },
+    {
+      "gallery": "위스키",
+      "title": "둠스데이 후기 스포x",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891459&page=3",
+      "brand": "",
+      "date": "15:49",
+      "rec": "0",
+      "views": "201"
+    },
+    {
+      "gallery": "위스키",
+      "title": "뉴비 짐빔 먹어본 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1891419&page=3",
+      "brand": "",
+      "date": "14:54",
+      "rec": "0",
+      "views": "147"
+    },
+    {
+      "gallery": "향수",
+      "title": "향수갤 시향기 검색기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=553776&page=1",
+      "brand": "",
+      "date": "26.06.17",
+      "rec": "51",
+      "views": "19,941"
+    }
+  ]
+}
