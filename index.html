@@ -1,0 +1,3334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="취향 레이더">
+<meta name="theme-color" content="#FFFFFF">
+<title>취향 레이더 · 개인 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Serif+KR:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1D1F; --sub:#5C6366; --line:#DEDCD6; --bg:#F6F5F1; --card:#FFFFFF;
+    --teal:#0F7C7C; --teal-d:#0B5E5E; --teal-bg:#EAF4F4;
+    --coffee:#8A5A3C; --whisky:#0F7C7C; --perfume:#8A4E7A;
+    --ok:#2E7D4F; --warn:#A33A2A; --warn-bg:#FBEDEA;
+    --grey:#D2D0C9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);font-size:14.5px;line-height:1.5}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 20px}
+  .hdr-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand h1{margin:0;font-size:17px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap}
+  .brand h1 span{color:var(--teal)}
+  .snap-badge{font-size:11.5px;font-family:'IBM Plex Mono',monospace;background:var(--teal-bg);color:var(--teal-d);border:1px solid #C6DFDF;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
+  nav button:hover{border-color:var(--teal)}
+  nav button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+  .cnt-badge{font-size:11px;font-weight:700;background:#EEF2F2;color:var(--teal-d);border-radius:999px;padding:1px 6px}
+  nav button.on .cnt-badge{background:rgba(255,255,255,0.25);color:#fff}
+
+  main{padding:20px;max-width:1360px;margin:0 auto}
+  section.tab{display:none}
+  section.tab.on{display:block}
+
+  /* 공통 패널 & 버튼 */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:7px;font:inherit;font-size:13.5px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+  .btn:hover{border-color:var(--teal)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+  .btn.pri:hover{background:var(--teal-d)}
+  .btn.danger{color:var(--warn);border-color:#E7C3BD}
+  .btn.danger:hover{background:var(--warn-bg);border-color:var(--warn)}
+  .btn.sm{padding:4px 9px;min-height:28px;font-size:12px;border-radius:6px}
+  .btn-arch{border:1px solid #C6DFDF;background:var(--teal-bg);color:var(--teal-d);font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s}
+  .btn-arch:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn-arch.saved{background:#EAF6EE;border-color:#BFE0C9;color:var(--ok)}
+
+  h2{margin:0 0 6px;font-size:17px;font-weight:700;letter-spacing:-0.01em}
+  h2 small{font-weight:400;color:var(--sub);font-size:12.5px;margin-left:6px}
+  h3{margin:0 0 10px;font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  h3 small{color:var(--sub);font-weight:400;font-size:12px}
+  .sub{color:var(--sub);font-size:13px;margin:0 0 10px}
+  .hint{font-size:12.5px;color:var(--sub);margin:6px 0 0;line-height:1.5}
+  .warn-text{color:var(--warn)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .four{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+  .kpi-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi .k{font-size:12px;color:var(--sub)}
+  .kpi .v{font-size:22px;font-weight:900;margin-top:2px;font-family:'IBM Plex Mono','Noto Sans KR',sans-serif}
+
+  label{font-size:12.5px;color:var(--sub);display:block;margin-bottom:4px}
+  input[type=text],input[type=number],input[type=date],input[type=search],textarea,select{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid #9AD0D0;outline-offset:-1px;border-color:var(--teal)}
+  textarea{resize:vertical}
+
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .seg button{border:0;border-right:1px solid var(--line);background:none;padding:5px 13px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;min-height:32px}
+  .seg button:last-child{border-right:0}
+  .seg button.on,.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+
+  /* ================= 레이더 탭 ================= */
+  .radar-hero{background:linear-gradient(135deg,#FFFFFF 0%,#F0F7F7 100%);border:1px solid #D3E1E1;border-radius:14px;padding:20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .radar-hero .lede{font-size:18px;font-weight:500;margin:0 0 6px;max-width:60ch;line-height:1.5;word-break:keep-all}
+  .radar-hero .meta{color:var(--sub);font-size:12.5px;margin:0}
+  .quick-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+  .quick-nav a{font-size:12.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px}
+  .quick-nav a:hover{border-color:var(--teal);color:var(--teal-d)}
+  .rsec{margin-bottom:30px;scroll-margin-top:80px}
+  .key{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-bottom:10px}
+  .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  ol.rank{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .rank li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+  .rank .n{color:var(--sub);font-size:12px;text-align:right;font-family:'IBM Plex Mono',monospace}
+  .rank .nm{font-weight:700;overflow-wrap:anywhere;min-width:0}
+  .rank .nm em{font-style:normal;font-weight:400;color:var(--sub);font-size:11.5px;margin-left:5px}
+  .rank .vrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);white-space:nowrap}
+  .rank .vrow b{color:var(--ink)}
+  .up{color:var(--ok);font-weight:700}.down{color:var(--sub)}
+  .bar{grid-column:2/4;height:6px;border-radius:3px;background:#EAE9E4;position:relative;overflow:hidden}
+  .bar span{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+  .bar .all{background:var(--grey)}.bar .con{background:var(--teal)}
+  .rank .ex{grid-column:2/4;font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rank .ex a{color:inherit;text-decoration:none}.rank .ex a:hover{text-decoration:underline;color:var(--teal-d)}
+
+  ul.sig,ul.nlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .sig li,.nlist li{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:9px;border-bottom:1px dashed #EAE8E3}
+  .sig li:last-child,.nlist li:last-child{border-bottom:0;padding-bottom:0}
+  .item-main{min-width:0;flex:1}
+  .item-main a{color:var(--ink);text-decoration:none;font-weight:500;line-height:1.38}
+  .item-main a:hover{text-decoration:underline;color:var(--teal-d)}
+  .m{display:block;color:var(--sub);font-size:11.5px;margin-top:2px}
+  .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:5px;color:var(--sub);background:#FAFAF7;vertical-align:1px}
+  .tag.g-coffee{border-color:#DFC9BA;color:var(--coffee);background:#FAF3EE}
+  .tag.g-whisky{border-color:#BFDADA;color:var(--whisky);background:#EEF6F6}
+  .tag.g-perfume{border-color:#DFC6D8;color:var(--perfume);background:#F9F1F6}
+  .card.warn h3{color:var(--warn)}
+
+  .conv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0;background:var(--teal-bg);border-color:#C6DFDF}
+  .conv input{width:5.5em;text-align:center;font-weight:700}
+  .conv b.out{font-family:'IBM Plex Mono','Noto Sans KR',serif;font-size:17px;color:var(--teal-d)}
+  .conv p{flex-basis:100%;margin:0;color:var(--sub);font-size:12px}
+
+  /* 테이블 */
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-weight:600;color:var(--sub);font-size:12px;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:8px;border-bottom:1px solid #ECEAE4;vertical-align:top;font-size:13.5px}
+  td a{color:var(--ink);text-decoration:none}td a:hover{text-decoration:underline;color:var(--teal-d)}
+  .num{text-align:right;white-space:nowrap}
+  .big{font-size:15px;font-weight:700;color:var(--teal-d)}
+  .strong{font-weight:700}
+  .muted{color:var(--sub);font-size:12px}
+
+  /* ================= 카드 도구 탭 ================= */
+  .cols{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  .left{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .right{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px;position:sticky;top:76px}
+  .drop{border:2px dashed var(--line);border-radius:8px;padding:16px;text-align:center;color:var(--sub);cursor:pointer;font-size:13.5px}
+  .drop.over{border-color:var(--teal);background:var(--teal-bg)}
+  #preview{display:block;margin:0 auto;width:auto;max-width:100%;max-height:66vh;height:auto;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.12);cursor:grab;background:#fff;touch-action:none}
+  #preview:active{cursor:grabbing}
+  #caption{min-height:170px;font-size:13.5px;line-height:1.5}
+  .src-box{margin-top:8px;padding:8px 10px;background:#F4F8F8;border:1px solid #D3E3E3;border-radius:7px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .src-box a{color:var(--teal-d);font-weight:700;text-decoration:none;white-space:nowrap}
+  .src-box a:hover{text-decoration:underline}
+
+  /* ================= 사진 정리 & 보관함 ================= */
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .th{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .th.sel{outline:3px solid var(--teal)}
+  .th img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#E9ECEC;display:block}
+  .th .meta{padding:8px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+  .th .new{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--teal-d);word-break:break-all}
+  .th .heic{background:var(--warn-bg);color:var(--warn);padding:28px 8px;text-align:center;font-size:12.5px}
+  .pill{display:inline-block;background:#EEF2F2;border-radius:999px;padding:2px 10px;font-size:12px;color:var(--sub)}
+  .kdc-pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap}
+  .arch-empty{text-align:center;padding:40px 16px;color:var(--sub)}
+  .arch-empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+  td input[type=color]{width:42px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:#fff;cursor:pointer}
+
+  /* 모달 & 토스트 */
+  .modal-bg{position:fixed;inset:0;background:rgba(20,24,26,0.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal{background:#fff;border-radius:14px;max-width:520px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.22);max-height:86vh;overflow-y:auto}
+  .modal h3{font-size:17px;margin-bottom:10px}
+  .modal ol{padding-left:20px;margin:8px 0 14px;display:grid;gap:6px;font-size:13.5px}
+  .modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;font-size:13.5px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  #toast.on{opacity:1}
+  [hidden]{display:none!important}
+  .mob-nav{display:none}
+  @media (max-width:760px){
+    body{font-size:14px;-webkit-text-size-adjust:100%}
+    header{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+    header nav{display:none}
+    .brand h1{font-size:16px}
+    main{padding:12px 12px calc(86px + env(safe-area-inset-bottom))}
+    .radar-hero{padding:14px;gap:12px;border-radius:12px}
+    .radar-hero .lede{font-size:15.5px;line-height:1.45}
+    .quick-nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-bottom:16px}
+    .quick-nav a{flex:0 0 auto;padding:6px 12px;font-size:12.5px}
+    .panel,.card{padding:14px;border-radius:11px}
+    .right{position:static}
+    .left,.right{flex:1 1 100%}
+    .cols{gap:14px}
+    .two,.four{grid-template-columns:1fr;gap:12px}
+    .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .kpi{padding:10px 12px}
+    .kpi .v{font-size:19px}
+    /* iOS Safari 입력창 자동 확대 방지 */
+    input[type=text],input[type=number],input[type=date],input[type=search],textarea,select{font-size:16px;padding:10px 11px;min-height:42px}
+    .btn{min-height:42px;padding:9px 13px;font-size:14px}
+    .btn.sm{min-height:34px;padding:5px 10px;font-size:12.5px}
+    .btn-arch{min-height:30px;padding:4px 9px;font-size:12px}
+    .seg button{min-height:36px;padding:6px 11px;font-size:12.5px}
+    .rank li{grid-template-columns:1.3em minmax(0,1fr);gap:3px 6px}
+    .rank .vrow{grid-column:2/3;justify-content:space-between;margin-top:2px}
+    .rank .bar,.rank .ex{grid-column:2/3}
+    #preview{max-height:58vh}
+    /* 아이폰 하단 고정 탭바 */
+    .mob-nav{
+      display:grid;grid-template-columns:repeat(5,1fr);
+      position:fixed;left:0;right:0;bottom:0;z-index:40;
+      background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      border-top:1px solid var(--line);
+      padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .mob-nav button{
+      border:0;background:none;color:var(--sub);font:inherit;font-size:10.5px;font-weight:500;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+      padding:4px 2px;min-height:44px;cursor:pointer;position:relative;border-radius:8px;
+    }
+    .mob-nav button .ico{font-size:18px;line-height:1}
+    .mob-nav button.on{color:var(--teal);font-weight:700}
+    .mob-nav .mbadge{
+      position:absolute;top:2px;right:calc(50% - 20px);
+      background:var(--teal);color:#fff;font-size:10px;font-weight:700;
+      border-radius:999px;padding:0 5px;min-width:16px;height:16px;line-height:16px;text-align:center;
+    }
+    #toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:400px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    .radar-hero .row{width:100%}
+    .radar-hero .row .btn{flex:1}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <div class="brand">
+      <h1>취향 레이더 <span>· 아카이브</span></h1>
+      <span class="snap-badge" id="snapBadge">2026-12-08</span>
+    </div>
+    <nav aria-label="기능 탭">
+      <button type="button" data-tab="radar" class="on">📡 레이더</button>
+      <button type="button" data-tab="card">🃏 카드 만들기</button>
+      <button type="button" data-tab="archive">🗂️ 보관함 <span class="cnt-badge" id="archCount">0</span></button>
+      <button type="button" data-tab="photo">📷 사진 정리</button>
+      <button type="button" data-tab="kdc">⚙️ 분류표 · 갱신</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= ① 레이더 ================= -->
+<section class="tab on" id="tab-radar">
+  <div class="radar-hero">
+    <div style="min-width:0;flex:1 1 320px">
+      <p class="lede" id="rLede"></p>
+      <p class="meta" id="rMeta"></p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn pri" id="btnSyncLive" hidden>최신 동기화</button><button type="button" class="btn pri" id="btnQuickImport">새 레이더 불러오기</button>
+      <input type="file" id="fileRadarQuick" accept=".html,.htm,.json" hidden>
+      <button type="button" class="btn" id="btnGuide">갱신 방법</button>
+    </div>
+  </div>
+
+  <div class="quick-nav" aria-label="바로 가기">
+    <a href="#r-rank">이름 순위</a>
+    <a href="#r-buy">살 때 참고</a>
+    <a href="#r-deals">오늘의 핫딜</a>
+    <a href="#r-grind">케울 분쇄 표</a>
+    <a href="#r-reviews">추천 많은 리뷰</a>
+  </div>
+
+  <div class="rsec" id="r-rank">
+    <h2>지금 많이 오르내리는 이름</h2>
+    <p class="sub">지난 30일 글 제목에 이름이 나온 횟수예요. 개념글은 두 배로 쳐서 순서를 매겼고, <b>+ 카드</b>를 누르면 카드 만들기로 바로 담깁니다.</p>
+    <div class="key"><span><i style="background:var(--grey)"></i>나온 글</span><span><i style="background:var(--teal)"></i>그중 개념글</span></div>
+    <div class="two" id="rankGrid"></div>
+  </div>
+
+  <div class="rsec" id="r-buy">
+    <h2>살 때 참고</h2>
+    <p class="sub">지난 14일 글 가운데 추천이나 조회가 많은 것만 골랐어요. 가격·재고는 가게에서 다시 확인하세요.</p>
+    <div class="seg" id="segBuy" role="group" aria-label="갤러리 고르기" style="margin-bottom:12px">
+      <button type="button" data-fg="" aria-pressed="true">모두</button>
+      <button type="button" data-fg="커피" aria-pressed="false">커피</button>
+      <button type="button" data-fg="위스키" aria-pressed="false">위스키</button>
+      <button type="button" data-fg="향수" aria-pressed="false">향수</button>
+    </div>
+    <div class="four" id="buyGrid"></div>
+  </div>
+
+  <div class="rsec" id="r-deals">
+    <h2>오늘의 핫딜</h2>
+    <p class="sub">어미새·뽐뿌 첫 쪽에서 지난 3일 반응이 큰 순서로 12개씩이에요. <b>+ 카드</b>로 가격까지 자동으로 담아 아카이빙하세요.</p>
+    <div class="two" id="dealGrid"></div>
+  </div>
+
+  <div class="rsec" id="r-grind">
+    <h2>케울 기준 분쇄 표</h2>
+    <p class="sub">다이얼 숫자 1칸이 10클릭, 1바퀴가 100클릭이에요. 7.0은 70클릭이에요.</p>
+    <h3 style="margin-top:12px">내가 자주 마시는 로스터리</h3>
+    <div class="panel" style="padding:10px 14px">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>로스터리</th><th>레시피</th><th class="num">케울 다이얼</th><th class="num">케울 클릭</th><th class="num">코만단테</th><th>물·시간</th><th>근거 / 메모</th><th></th></tr></thead>
+          <tbody id="roasterGrindBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card conv">
+      <label for="cmd" style="margin:0;color:var(--ink)"><b>코만단테 클릭</b></label>
+      <input id="cmd" type="number" min="0" max="50" step="1" value="24" inputmode="numeric">
+      <span aria-hidden="true">→</span>
+      <span>케울 <b class="out" id="convOut">—</b></span>
+      <p>코만단테 18~28은 Pouer.Project 분쇄도 변환표를 따랐고, 그 밖은 케울 ≈ 2.65 × 코만단테 + 13 추정이에요. 시작점으로만 쓰세요.</p>
+    </div>
+    <div class="panel" style="padding:10px 14px">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>추출법</th><th class="num">케울 클릭</th><th class="num">케울 다이얼</th><th class="num">코만단테</th><th>기본 레시피</th><th>메모</th></tr></thead>
+          <tbody id="methodGrindBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="rsec" id="r-reviews">
+    <h2>추천 많은 리뷰</h2>
+    <p class="sub">지난 30일 리뷰·후기 중 추천·조회·댓글이 많은 순이에요.</p>
+    <div class="seg" id="segRev" role="group" aria-label="리뷰 갤러리 고르기" style="margin-bottom:12px">
+      <button type="button" data-rg="커피" aria-pressed="true">커피</button>
+      <button type="button" data-rg="위스키" aria-pressed="false">위스키</button>
+      <button type="button" data-rg="향수" aria-pressed="false">향수</button>
+    </div>
+    <div class="panel" style="padding:10px 14px">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>제목</th><th>이름</th><th>날짜</th><th class="num">추천</th><th class="num">조회</th><th></th></tr></thead>
+          <tbody id="rvBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ② 카드 만들기 ================= -->
+<section class="tab" id="tab-card">
+  <div class="cols">
+    <div class="left">
+      <div class="panel">
+        <h2>1. 시트에서 행 붙여넣기 <small>여러 행도 가능</small></h2>
+        <textarea id="paste" rows="2" placeholder="구글 시트 '아카이브'에서 행을 복사(Ctrl+C) → 여기에 붙여넣기(Ctrl+V)"></textarea>
+        <div class="row" style="margin-top:8px">
+          <select id="rowPick" aria-label="붙여넣은 행 선택" style="display:none;flex:1"></select>
+          <button type="button" class="btn sm" id="btnPrev">◀ 이전 행</button>
+          <button type="button" class="btn sm" id="btnNext">다음 행 ▶</button>
+          <button type="button" class="btn sm" id="btnClearForm">입력 비우기</button>
+        </div>
+        <p class="hint">열 순서: 등록번호 · 날짜 · 분류번호 · 세부 · 품목명 · 장소 · 가격 · 만족도 · 한줄평 · 태그 · 사진파일명 · 업로드</p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="margin:0">2. 내용 확인·수정</h2>
+          <button type="button" class="btn sm" id="btnNextReg">새 등록번호</button>
+        </div>
+        <div class="grid3">
+          <div><label for="f_regNo">등록번호</label><input type="text" id="f_regNo" placeholder="26-001"></div>
+          <div><label for="f_date">날짜</label><input type="text" id="f_date" placeholder="2026-12-17"></div>
+          <div><label for="f_kdc">분류번호</label><input type="text" id="f_kdc" placeholder="573.5"></div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div><label for="f_name">품목명</label><input type="text" id="f_name"></div>
+          <div><label for="f_sub">세부</label><input type="text" id="f_sub" placeholder="위스키 · 셰리"></div>
+          <div><label for="f_place">장소·구매처</label><input type="text" id="f_place"></div>
+          <div><label for="f_price">가격 (숫자)</label><input type="text" id="f_price" inputmode="numeric"></div>
+          <div><label for="f_rating">만족도 (0~5)</label><input type="number" id="f_rating" min="0" max="5" step="0.5"></div>
+          <div><label for="f_tags">태그 (쉼표 구분)</label><input type="text" id="f_tags"></div>
+        </div>
+        <div style="margin-top:10px"><label for="f_note">한줄평</label><input type="text" id="f_note"></div>
+        <div id="srcBox" class="src-box" hidden>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="srcLabel">레이더에서 담은 항목</span>
+          <a id="srcLink" href="#" target="_blank" rel="noopener">원문 열기 ↗</a>
+        </div>
+        <p class="hint" id="kdcInfo"></p>
+      </div>
+
+      <div class="panel">
+        <h2>3. 사진</h2>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="사진 선택 또는 끌어다 놓기">사진을 끌어다 놓거나 클릭해서 선택 (JPG·PNG)</div>
+        <input type="file" id="fileOne" accept="image/*" hidden>
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="btn sm" id="btnFolder">사진 폴더 연결</button>
+          <input type="file" id="fileDir" webkitdirectory multiple hidden>
+          <span class="hint" id="folderInfo" style="margin:0">폴더 연결 시 '사진파일명'으로 자동 매칭</span>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div><label for="zoom">사진 확대</label><input type="range" id="zoom" min="1" max="3" step="0.01" value="1" style="width:100%"></div>
+          <div class="row" style="align-items:flex-end"><button type="button" class="btn sm" id="btnResetPan">위치 초기화</button></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>4. 카드 옵션</h2>
+        <div class="row">
+          <div>
+            <label>스타일</label>
+            <div class="seg" id="segStyle">
+              <button type="button" data-v="A" class="on">A 스펙시트</button>
+              <button type="button" data-v="B">B 영수증</button>
+              <button type="button" data-v="C">C 폴라로이드</button>
+            </div>
+          </div>
+          <div>
+            <label>비율</label>
+            <div class="seg" id="segRatio">
+              <button type="button" data-v="45" class="on">4:5 피드</button>
+              <button type="button" data-v="916">9:16 스토리</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:10px">
+          <div><label for="f_handle">인스타 계정 (카드 하단)</label><input type="text" id="f_handle" placeholder="@my_archive"></div>
+          <div><label for="f_color">포인트 색 (분류표 색 우선)</label><input type="text" id="f_color" placeholder="비우면 분류표 색"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="panel">
+        <canvas id="preview" width="1080" height="1350" aria-label="카드 미리보기"></canvas>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn pri" id="btnSaveArchive">🗂️ 보관함에 저장</button>
+          <button type="button" class="btn pri" id="btnDownload">PNG 다운로드</button>
+          <button type="button" class="btn" id="btnCopy">캡션 복사</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>캡션 <small>시트의 캡션 열이 있으면 그대로, 없으면 자동 조합</small></h2>
+        <textarea id="caption" aria-label="인스타 캡션"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ③ 보관함 ================= -->
+<section class="tab" id="tab-archive">
+  <div class="kpi-row" id="archKpis"></div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <h2 style="margin:0">내 아카이브 보관함 <small>브라우저에 자동 저장</small></h2>
+      <div class="row">
+        <button type="button" class="btn pri sm" id="btnExportTSV">전체 시트용 복사 (TSV)</button>
+        <button type="button" class="btn sm" id="btnExportArchJSON">JSON 백업</button>
+        <button type="button" class="btn sm" id="btnImportArchJSON">JSON 복원</button>
+        <input type="file" id="fileArchJSON" accept=".json" hidden>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <input type="search" id="archSearch" placeholder="품목명, 한줄평, 장소, 태그 검색…" style="max-width:300px">
+      <div class="seg" id="archFilter"></div>
+    </div>
+    <div id="archListWrap"></div>
+  </div>
+</section>
+
+<!-- ================= ④ 사진 정리 ================= -->
+<section class="tab" id="tab-photo">
+  <div class="panel" style="margin-bottom:14px">
+    <h2>사진을 규칙대로 이름 붙여 복사하기 <small>크롬·엣지 전용</small></h2>
+    <p class="hint" style="margin-top:0">
+      폴더 예시: <b>아카이브사진 / 573.5_위스키</b>, <b>573.93_커피</b>, <b>594_향수</b>, <b>816_추억</b> … 폴더 이름 앞의 숫자가 분류번호가 돼요.<br>
+      파일명 규칙: <b>2026-12-17_글렌드로낙12_01.jpg</b> (날짜_품목명_번호). 원본은 그대로 두고, 같은 폴더 안 <b>정리됨</b> 폴더에 복사본을 만들어요.
+    </p>
+    <div class="row">
+      <button type="button" class="btn pri" id="btnPickDir">분류 폴더 고르기</button>
+      <span id="dirInfo" class="pill">선택된 폴더 없음</span>
+    </div>
+    <p class="hint warn-text" id="fsWarn" style="display:none">이 브라우저 환경에서는 폴더 쓰기 기능을 쓸 수 없어요. 파일을 내려받아 크롬이나 엣지에서 직접 열어 주세요.</p>
+  </div>
+
+  <div class="panel" style="margin-bottom:14px">
+    <div class="grid3">
+      <div><label for="p_kdc">분류번호</label><input type="text" id="p_kdc" placeholder="폴더 이름에서 자동"></div>
+      <div><label for="p_name">선택한 사진에 품목명 일괄 입력</label><input type="text" id="p_name" placeholder="예: 글렌드로낙 12"></div>
+      <div class="row" style="align-items:flex-end">
+        <button type="button" class="btn" id="btnApplyName">선택 항목에 적용</button>
+        <button type="button" class="btn" id="btnSelAll">전체 선택/해제</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn pri" id="btnRename">'정리됨' 폴더로 복사</button>
+      <button type="button" class="btn" id="btnRowsCopy">시트용 행 복사</button>
+      <span class="hint" id="renameInfo" style="margin:0"></span>
+    </div>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<!-- ================= ⑤ 분류표 · 갱신 ================= -->
+<section class="tab" id="tab-kdc">
+  <div class="panel" style="margin-bottom:16px">
+    <h2>레이더 데이터 지속 갱신</h2>
+    <p class="hint" style="margin-top:0">
+      커뮤니티(디시·어미새·뽐뿌) 글은 이 파일이 혼자서 실시간으로 긁어올 수 없어요. 대신 새 날짜의 <b>레이더 HTML 파일</b>이나 <b>JSON 파일</b>을 불러오면 순위·살 때 참고·핫딜·리뷰가 통째로 새로 바뀌고 브라우저에 저장됩니다.
+    </p>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn pri" id="btnImportRadar">레이더 파일 불러오기 (.html / .json)</button>
+      <input type="file" id="fileRadar" accept=".html,.htm,.json" hidden>
+      <button type="button" class="btn" id="btnExportRadar">현재 레이더 JSON 내보내기</button>
+      <button type="button" class="btn" id="btnResetRadar">초기 데이터(2026-12-08) 복원</button>
+    </div>
+    <p class="hint" id="radarStatus" style="margin-top:8px"></p>
+  </div>
+
+  <div class="panel">
+    <h2>분류표 관리 <small>KDC 분류번호 · 이름 · 카드 색 · 기본 해시태그</small></h2>
+    <p class="hint" style="margin-top:0">시트의 '분류표' 탭과 같은 내용으로 맞춰 두세요. 분류번호가 표에 없으면 앞자리가 가장 많이 겹치는 번호를 써요 (예: 573.51 → 573.5).</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:110px">분류번호</th><th>분류명</th><th style="width:65px">색</th><th>기본 해시태그</th><th style="width:65px"></th></tr></thead>
+        <tbody id="kdcBody"></tbody>
+      </table>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn" id="btnKdcAdd">+ 행 추가</button>
+      <button type="button" class="btn" id="btnKdcExport">시트용으로 복사</button>
+      <button type="button" class="btn" id="btnKdcReset">기본값으로 되돌리기</button>
+    </div>
+    <h2 style="margin-top:18px;font-size:15px">시트 분류표 붙여넣기</h2>
+    <textarea id="kdcPaste" rows="3" placeholder="시트 '분류표' 탭의 A~D열을 복사해서 붙여넣고 [불러오기]를 누르세요"></textarea>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn" id="btnKdcImport">불러오기</button></div>
+  </div>
+</section>
+</main>
+
+<!-- 아이폰/모바일 하단 탭바 -->
+<nav class="mob-nav" aria-label="모바일 하단 탭">
+  <button type="button" data-tab="radar" class="on"><span class="ico">📡</span><span>레이더</span></button>
+  <button type="button" data-tab="card"><span class="ico">🃏</span><span>카드</span></button>
+  <button type="button" data-tab="archive"><span class="ico">🗂️</span><span>보관함</span><span class="mbadge" id="archCountMob" hidden>0</span></button>
+  <button type="button" data-tab="photo"><span class="ico">📷</span><span>사진</span></button>
+  <button type="button" data-tab="kdc"><span class="ico">⚙️</span><span>관리</span></button>
+</nav>
+
+<!-- 인페이지 모달 -->
+<div class="modal-bg" id="modalBg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" id="modalBox"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   0. 초기 레이더 데이터 (2026-12-08 원본 사본)
+   ===================================================================== */
+const DEFAULT_RADAR = {
+  "snapshotDate": "2026-12-08",
+  "title": "커피·위스키 레이더",
+  "lede": "지난 30일 커피 갤러리에서는 SEY(세이), 위스키 갤러리에서는 쿨일라, 향수 갤러리에서는 디올이 가장 많이 오르내렸어요.",
+  "meta": "이 파일은 12월 8일에 모은 자료로 만든 사본이에요. 인터넷 없이도 열리지만 저절로 새로워지지는 않아요. 지난 30일 글 커피 843개, 위스키 943개, 향수 656개.",
+  "rankings": [
+    {
+      "title": "☕ 로스터리",
+      "meta": "커피 갤러리 · 상위 12",
+      "items": [
+        {
+          "rank": 1,
+          "name": "SEY(세이)",
+          "sub": "로스터리(해외)",
+          "count": 20,
+          "concept": 8,
+          "delta": "▲12",
+          "deltaDir": "up",
+          "barAll": 83.33,
+          "barCon": 33.33,
+          "exTitle": "언페이지 세이 영향 대놓고 받았네",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=784683"
+        },
+        {
+          "rank": 2,
+          "name": "포니익스프레스",
+          "sub": "로스터리",
+          "count": 24,
+          "concept": 2,
+          "delta": "▲23",
+          "deltaDir": "up",
+          "barAll": 100.0,
+          "barCon": 8.33,
+          "exTitle": "포니댁 행사 합니다.",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=768598"
+        },
+        {
+          "rank": 3,
+          "name": "언페이지",
+          "sub": "로스터리",
+          "count": 4,
+          "concept": 4,
+          "delta": "▼2",
+          "deltaDir": "down",
+          "barAll": 16.67,
+          "barCon": 16.67,
+          "exTitle": "언페이지 세이 영향 대놓고 받았네",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=784683"
+        },
+        {
+          "rank": 4,
+          "name": "커마고",
+          "sub": "로스터리",
+          "count": 5,
+          "concept": 3,
+          "delta": "▲3",
+          "deltaDir": "up",
+          "barAll": 20.83,
+          "barCon": 12.5,
+          "exTitle": "그라인더 비교리뷰 S5 vs ZP6S(커마고 압도쉬 네추럴ver2)",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=795518"
+        },
+        {
+          "rank": 5,
+          "name": "로프트샵",
+          "sub": "로스터리",
+          "count": 4,
+          "concept": 3,
+          "delta": "▲1",
+          "deltaDir": "up",
+          "barAll": 16.67,
+          "barCon": 12.5,
+          "exTitle": "카페쇼 1일차후기(32도,APAX,밤비토,아처스품절,로프트샵,화덕피자)",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=766179"
+        },
+        {
+          "rank": 6,
+          "name": "아처스",
+          "sub": "로스터리",
+          "count": 3,
+          "concept": 3,
+          "delta": "▼1",
+          "deltaDir": "down",
+          "barAll": 12.5,
+          "barCon": 12.5,
+          "exTitle": "카페쇼 1일차후기(32도,APAX,밤비토,아처스품절,로프트샵,화덕피자)",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=766179"
+        },
+        {
+          "rank": 7,
+          "name": "클라리",
+          "sub": "로스터리(구독)",
+          "count": 7,
+          "concept": 1,
+          "delta": "▲7",
+          "deltaDir": "up",
+          "barAll": 29.17,
+          "barCon": 4.17,
+          "exTitle": "2주차 클라리 월픽 살만한거 추천",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=797606"
+        },
+        {
+          "rank": 8,
+          "name": "도안",
+          "sub": "카페·로스터리",
+          "count": 8,
+          "concept": 0,
+          "delta": "▲8",
+          "deltaDir": "up",
+          "barAll": 33.33,
+          "barCon": 0.0,
+          "exTitle": "대전인은 도안 단어가 나오면 도안동도 함께 떠올라요",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=798531"
+        },
+        {
+          "rank": 9,
+          "name": "티티랩",
+          "sub": "로스터리",
+          "count": 5,
+          "concept": 1,
+          "delta": "▲5",
+          "deltaDir": "up",
+          "barAll": 20.83,
+          "barCon": 4.17,
+          "exTitle": "아이덴티티커피랩-로스 아구아카토네스 게이샤 워시드",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=794370"
+        },
+        {
+          "rank": 10,
+          "name": "향두헌",
+          "sub": "로스터리",
+          "count": 2,
+          "concept": 2,
+          "delta": "–",
+          "deltaDir": "",
+          "barAll": 8.33,
+          "barCon": 8.33,
+          "exTitle": "향두헌 인형이벤트 참여요",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=774375"
+        },
+        {
+          "rank": 11,
+          "name": "로스톨로지",
+          "sub": "로스터리",
+          "count": 2,
+          "concept": 2,
+          "delta": "▼2",
+          "deltaDir": "down",
+          "barAll": 8.33,
+          "barCon": 8.33,
+          "exTitle": "커핑 스푼 리뷰(feat. 로스톨로지)",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=783282"
+        },
+        {
+          "rank": 12,
+          "name": "행 로스터스",
+          "sub": "로스터리",
+          "count": 2,
+          "concept": 2,
+          "delta": "▼2",
+          "deltaDir": "down",
+          "barAll": 8.33,
+          "barCon": 8.33,
+          "exTitle": "행 로스터스 후기",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=782860"
+        }
+      ]
+    },
+    {
+      "title": "🥃 증류소",
+      "meta": "위스키 갤러리 · 상위 12",
+      "items": [
+        {
+          "rank": 1,
+          "name": "쿨일라",
+          "sub": "증류소 · 아일라",
+          "count": 8,
+          "concept": 7,
+          "delta": "▲8",
+          "deltaDir": "up",
+          "barAll": 61.54,
+          "barCon": 53.85,
+          "exTitle": "위나리) #121 TWF 정문삼국지 도원결의 쿨리 20y",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880303"
+        },
+        {
+          "rank": 2,
+          "name": "사쿠라오",
+          "sub": "증류소 · 일본",
+          "count": 9,
+          "concept": 5,
+          "delta": "▲9",
+          "deltaDir": "up",
+          "barAll": 69.23,
+          "barCon": 38.46,
+          "exTitle": "위나리) 사쿠라오 토고우치 싱글 캐스크 캐카 익스클루시브 52%",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1879046"
+        },
+        {
+          "rank": 3,
+          "name": "라프로익",
+          "sub": "증류소 · 아일라",
+          "count": 13,
+          "concept": 2,
+          "delta": "▲13",
+          "deltaDir": "up",
+          "barAll": 100.0,
+          "barCon": 15.38,
+          "exTitle": "위위리) 라프로익 1985 30년 CS 53.5%",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878159"
+        },
+        {
+          "rank": 4,
+          "name": "카발란",
+          "sub": "증류소 · 대만",
+          "count": 9,
+          "concept": 3,
+          "delta": "▲9",
+          "deltaDir": "up",
+          "barAll": 69.23,
+          "barCon": 23.08,
+          "exTitle": "위위리) 카발란 솔리스트 ex-버번 [56.3%]",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878517"
+        },
+        {
+          "rank": 5,
+          "name": "클라이넬리시",
+          "sub": "증류소 · 하이랜드",
+          "count": 7,
+          "concept": 4,
+          "delta": "▲7",
+          "deltaDir": "up",
+          "barAll": 53.85,
+          "barCon": 30.77,
+          "exTitle": "위나리) 디아지오 SR25 크라이넬리쉬 18년 [51.6%] (garioch님)",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878037"
+        },
+        {
+          "rank": 6,
+          "name": "부나하벤",
+          "sub": "증류소 · 아일라",
+          "count": 6,
+          "concept": 3,
+          "delta": "▲6",
+          "deltaDir": "up",
+          "barAll": 46.15,
+          "barCon": 23.08,
+          "exTitle": "위나리) 부나하벤 1989 36년 타이거초이스 오나르 45.8%_꽁따이 님",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878232"
+        },
+        {
+          "rank": 7,
+          "name": "글렌카담",
+          "sub": "증류소 · 하이랜드",
+          "count": 5,
+          "concept": 3,
+          "delta": "▲5",
+          "deltaDir": "up",
+          "barAll": 38.46,
+          "barCon": 23.08,
+          "exTitle": "위위리)글렌카담 2006 건배회 셰리",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878924"
+        },
+        {
+          "rank": 8,
+          "name": "나가하마(아마하간)",
+          "sub": "증류소 · 일본",
+          "count": 5,
+          "concept": 3,
+          "delta": "▲5",
+          "deltaDir": "up",
+          "barAll": 38.46,
+          "barCon": 23.08,
+          "exTitle": "나가하마 사과문",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881085"
+        },
+        {
+          "rank": 9,
+          "name": "글렌키스",
+          "sub": "증류소 · 스페이사이드",
+          "count": 5,
+          "concept": 3,
+          "delta": "▲5",
+          "deltaDir": "up",
+          "barAll": 38.46,
+          "barCon": 23.08,
+          "exTitle": "위나리) 글렌키스 28년 43% (Rye님)",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880493"
+        },
+        {
+          "rank": 10,
+          "name": "보모어",
+          "sub": "증류소 · 아일라",
+          "count": 8,
+          "concept": 1,
+          "delta": "▲8",
+          "deltaDir": "up",
+          "barAll": 61.54,
+          "barCon": 7.69,
+          "exTitle": "위위리) 보모어 캡티보컬렉션 오크보야지 20년",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880061"
+        },
+        {
+          "rank": 11,
+          "name": "글렌피딕",
+          "sub": "증류소 · 스페이사이드",
+          "count": 6,
+          "concept": 2,
+          "delta": "▲6",
+          "deltaDir": "up",
+          "barAll": 46.15,
+          "barCon": 15.38,
+          "exTitle": "일일음주 리뷰 1187편 『피딕사이드(글렌피딕) 35년 1989 MM』",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881193"
+        },
+        {
+          "rank": 12,
+          "name": "아드벡",
+          "sub": "증류소 · 아일라",
+          "count": 4,
+          "concept": 3,
+          "delta": "▲4",
+          "deltaDir": "up",
+          "barAll": 30.77,
+          "barCon": 23.08,
+          "exTitle": "위위리) 아드벡 모스카텔 17년 대물상회 픽",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880154"
+        }
+      ]
+    },
+    {
+      "title": "🏷️ 병입사·판매처·버번",
+      "meta": "위스키 갤러리 · 상위 12",
+      "items": [
+        {
+          "rank": 1,
+          "name": "위스키내비",
+          "sub": "병입사·판매",
+          "count": 28,
+          "concept": 13,
+          "delta": "▲28",
+          "deltaDir": "up",
+          "barAll": 100.0,
+          "barCon": 46.43,
+          "exTitle": "내비 캐카 영상보고 기억나는 행사",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881305"
+        },
+        {
+          "rank": 2,
+          "name": "산시바",
+          "sub": "병입사",
+          "count": 14,
+          "concept": 13,
+          "delta": "▲14",
+          "deltaDir": "up",
+          "barAll": 50.0,
+          "barCon": 46.43,
+          "exTitle": "로앤히X산시바 마스터클래스",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878781"
+        },
+        {
+          "rank": 3,
+          "name": "로엔히",
+          "sub": "수입·행사",
+          "count": 11,
+          "concept": 9,
+          "delta": "▲11",
+          "deltaDir": "up",
+          "barAll": 39.29,
+          "barCon": 32.14,
+          "exTitle": "로앤히X산시바 마스터클래스",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878781"
+        },
+        {
+          "rank": 4,
+          "name": "위스키테일즈",
+          "sub": "병입사",
+          "count": 7,
+          "concept": 4,
+          "delta": "▲7",
+          "deltaDir": "up",
+          "barAll": 25.0,
+          "barCon": 14.29,
+          "exTitle": "위위리) The Whisky Tales Isle of Jura 15년",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878207"
+        },
+        {
+          "rank": 5,
+          "name": "웰러",
+          "sub": "버번",
+          "count": 4,
+          "concept": 4,
+          "delta": "▲4",
+          "deltaDir": "up",
+          "barAll": 14.29,
+          "barCon": 14.29,
+          "exTitle": "위위리) 웰러 FP WMG #77 (갤 웰러)",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1879823"
+        },
+        {
+          "rank": 6,
+          "name": "칸파이카이(건배회)",
+          "sub": "병입사",
+          "count": 4,
+          "concept": 3,
+          "delta": "▲4",
+          "deltaDir": "up",
+          "barAll": 14.29,
+          "barCon": 10.71,
+          "exTitle": "위위리)글렌카담 2006 건배회 셰리",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878924"
+        },
+        {
+          "rank": 7,
+          "name": "러셀(와일드터키)",
+          "sub": "버번",
+          "count": 6,
+          "concept": 1,
+          "delta": "▲6",
+          "deltaDir": "up",
+          "barAll": 21.43,
+          "barCon": 3.57,
+          "exTitle": "의정부.정말.춥네요 러셀은.끝난듯.합니다.",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881579"
+        },
+        {
+          "rank": 8,
+          "name": "톰슨",
+          "sub": "병입사",
+          "count": 4,
+          "concept": 2,
+          "delta": "▲4",
+          "deltaDir": "up",
+          "barAll": 14.29,
+          "barCon": 7.14,
+          "exTitle": "위위리) 톰슨 오켄토션 28년, 톰슨 무기명 하팤 간단리뷰",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878153"
+        },
+        {
+          "rank": 9,
+          "name": "고든앤맥페일",
+          "sub": "병입사",
+          "count": 3,
+          "concept": 2,
+          "delta": "▲3",
+          "deltaDir": "up",
+          "barAll": 10.71,
+          "barCon": 7.14,
+          "exTitle": "타카오 위스키페스타 G&M 마스터클래스 간단후기",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880829"
+        },
+        {
+          "rank": 10,
+          "name": "부커스",
+          "sub": "버번",
+          "count": 4,
+          "concept": 1,
+          "delta": "▲4",
+          "deltaDir": "up",
+          "barAll": 14.29,
+          "barCon": 3.57,
+          "exTitle": "오 부커스 블랙베리와인배럴 피니시",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881125"
+        },
+        {
+          "rank": 11,
+          "name": "카덴헤드",
+          "sub": "병입사",
+          "count": 2,
+          "concept": 2,
+          "delta": "▲2",
+          "deltaDir": "up",
+          "barAll": 7.14,
+          "barCon": 7.14,
+          "exTitle": "위나리) 카덴헤드 글렌키스 22Y 46%",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880672"
+        },
+        {
+          "rank": 12,
+          "name": "시그나토리",
+          "sub": "병입사",
+          "count": 2,
+          "concept": 1,
+          "delta": "▲2",
+          "deltaDir": "up",
+          "barAll": 7.14,
+          "barCon": 3.57,
+          "exTitle": "위위리) 시그나토리 클라이넬리시 1990 31년 42.6%",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1879223"
+        }
+      ]
+    },
+    {
+      "title": "🌸 향수 브랜드",
+      "meta": "향수 갤러리 · 상위 12",
+      "items": [
+        {
+          "rank": 1,
+          "name": "디올",
+          "sub": "디자이너",
+          "count": 11,
+          "concept": 6,
+          "delta": "▲11",
+          "deltaDir": "up",
+          "barAll": 100.0,
+          "barCon": 54.55,
+          "exTitle": "디올 미니어처 몇가지 나눔",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651107"
+        },
+        {
+          "rank": 2,
+          "name": "르 라보",
+          "sub": "니치",
+          "count": 6,
+          "concept": 5,
+          "delta": "▲6",
+          "deltaDir": "up",
+          "barAll": 54.55,
+          "barCon": 45.45,
+          "exTitle": "이런저런 르라보 6종 시향기",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650629"
+        },
+        {
+          "rank": 3,
+          "name": "겔랑",
+          "sub": "디자이너",
+          "count": 8,
+          "concept": 3,
+          "delta": "▲8",
+          "deltaDir": "up",
+          "barAll": 72.73,
+          "barCon": 27.27,
+          "exTitle": "겔랑 12월 브랜드데이 프로모션 내용",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650029"
+        },
+        {
+          "rank": 4,
+          "name": "메종 프란시스 커정",
+          "sub": "니치",
+          "count": 10,
+          "concept": 1,
+          "delta": "▲10",
+          "deltaDir": "up",
+          "barAll": 90.91,
+          "barCon": 9.09,
+          "exTitle": "시향기) MFK 오우드 사틴무드 EDP",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=649847"
+        },
+        {
+          "rank": 5,
+          "name": "샤넬",
+          "sub": "디자이너",
+          "count": 8,
+          "concept": 2,
+          "delta": "▲8",
+          "deltaDir": "up",
+          "barAll": 72.73,
+          "barCon": 18.18,
+          "exTitle": "그러고보니 요즘 루이비통 샤넬 이런거 들고다니는 사람 많이 안보임",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651592"
+        },
+        {
+          "rank": 6,
+          "name": "입생로랑",
+          "sub": "디자이너",
+          "count": 7,
+          "concept": 1,
+          "delta": "▲7",
+          "deltaDir": "up",
+          "barAll": 63.64,
+          "barCon": 9.09,
+          "exTitle": "YSL 마이셀프 르퍼퓸 - 천상의 오피스 여성향수",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651203"
+        },
+        {
+          "rank": 7,
+          "name": "킬리안",
+          "sub": "니치",
+          "count": 8,
+          "concept": 0,
+          "delta": "▲8",
+          "deltaDir": "up",
+          "barAll": 72.73,
+          "barCon": 0.0,
+          "exTitle": "킬리안사다가파산함",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651775"
+        },
+        {
+          "rank": 8,
+          "name": "메종 마르지엘라 레플리카",
+          "sub": "니치",
+          "count": 4,
+          "concept": 2,
+          "delta": "▲4",
+          "deltaDir": "up",
+          "barAll": 36.36,
+          "barCon": 18.18,
+          "exTitle": "메종 \"마르지엘라\" 시향기",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650236"
+        },
+        {
+          "rank": 9,
+          "name": "아무아쥬",
+          "sub": "니치",
+          "count": 4,
+          "concept": 2,
+          "delta": "▲4",
+          "deltaDir": "up",
+          "barAll": 36.36,
+          "barCon": 18.18,
+          "exTitle": "아무아쥬 그거랑 그거",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651045"
+        },
+        {
+          "rank": 10,
+          "name": "본드 넘버나인",
+          "sub": "니치",
+          "count": 6,
+          "concept": 1,
+          "delta": "▲6",
+          "deltaDir": "up",
+          "barAll": 54.55,
+          "barCon": 9.09,
+          "exTitle": "본드넘버나인 차이나타운",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651544"
+        },
+        {
+          "rank": 11,
+          "name": "톰 포드",
+          "sub": "디자이너",
+          "count": 6,
+          "concept": 1,
+          "delta": "▲6",
+          "deltaDir": "up",
+          "barAll": 54.55,
+          "barCon": 9.09,
+          "exTitle": "톰포드 휘그 에로틱(2026)",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650407"
+        },
+        {
+          "rank": 12,
+          "name": "루이비통",
+          "sub": "디자이너",
+          "count": 5,
+          "concept": 1,
+          "delta": "▲5",
+          "deltaDir": "up",
+          "barAll": 45.45,
+          "barCon": 9.09,
+          "exTitle": "그러고보니 요즘 루이비통 샤넬 이런거 들고다니는 사람 많이 안보임",
+          "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651592"
+        }
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "title": "가격·할인",
+      "warn": false,
+      "items": [
+        {
+          "gallery": "커피",
+          "title": "[나눔|많관부] 2023 KCTC 챔피언이 무료로 비싼 파나마 게이샤를 내려드립니다",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=789869",
+          "meta": "11월 30일 · 추천 26 · 조회 1,198"
+        },
+        {
+          "gallery": "위스키",
+          "title": "유료 시음 라인업 저렴한건 인정해 그걸 누가 몰라",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881330",
+          "meta": "12월 7일 · 추천 18 · 조회 534"
+        },
+        {
+          "gallery": "향수",
+          "title": "2026년 올해의 저렴이 투표",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=647562",
+          "meta": "11월 30일 · 추천 7 · 조회 627"
+        },
+        {
+          "gallery": "위스키",
+          "title": "GS 가격 버그났네 ㅋㅋ",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881128",
+          "meta": "12월 7일 · 추천 0 · 조회 453"
+        },
+        {
+          "gallery": "위스키",
+          "title": "속보 보벙 잔 세일함",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880873",
+          "meta": "12월 7일 · 추천 0 · 조회 414"
+        },
+        {
+          "gallery": "위스키",
+          "title": "트더 아란 25년 가격 계속 떨어짐",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881107",
+          "meta": "12월 7일 · 추천 0 · 조회 344"
+        },
+        {
+          "gallery": "위스키",
+          "title": "와 엔화,달러 더더떨어진다",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881114",
+          "meta": "12월 7일 · 추천 0 · 조회 293"
+        }
+      ]
+    },
+    {
+      "title": "입고·신상",
+      "warn": false,
+      "items": [
+        {
+          "gallery": "향수",
+          "title": "2026년 올해의 신상 투표",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=647554",
+          "meta": "11월 30일 · 추천 7 · 조회 469"
+        },
+        {
+          "gallery": "위스키",
+          "title": "풍물에 파인오크 25년 떴음",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881046",
+          "meta": "12월 7일 · 추천 2 · 조회 414"
+        },
+        {
+          "gallery": "위스키",
+          "title": "옆나라 랜박 판매 예정 12/8",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881093",
+          "meta": "12월 7일 · 추천 0 · 조회 377"
+        },
+        {
+          "gallery": "위스키",
+          "title": "원맥창 러셀13 입고",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880919",
+          "meta": "12월 7일 · 추천 0 · 조회 330"
+        },
+        {
+          "gallery": "위스키",
+          "title": "로엔히 하이코스트 신상 2종",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880987",
+          "meta": "12월 7일 · 추천 2 · 조회 282"
+        },
+        {
+          "gallery": "위스키",
+          "title": "오늘의 입고",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880989",
+          "meta": "12월 7일 · 추천 3 · 조회 261"
+        },
+        {
+          "gallery": "위스키",
+          "title": "유튭에 꿀통 풀렸다",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881077",
+          "meta": "12월 7일 · 추천 0 · 조회 305"
+        }
+      ]
+    },
+    {
+      "title": "행사·예약",
+      "warn": false,
+      "items": [
+        {
+          "gallery": "커피",
+          "title": "루비아에서 좋은 기부 이벤트를 합니다.",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=790676",
+          "meta": "11월 30일 · 추천 26 · 조회 1,551"
+        },
+        {
+          "gallery": "위스키",
+          "title": "1차에 시음 퍼주는 행사라고 타겟팅이 된 상황에서",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881275",
+          "meta": "12월 7일 · 추천 42 · 조회 1,150"
+        },
+        {
+          "gallery": "위스키",
+          "title": "이마트 와인그랩 12/17(목) 버번 데이",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880599",
+          "meta": "12월 7일 · 추천 11 · 조회 1,630"
+        },
+        {
+          "gallery": "커피",
+          "title": "리얼빈 팝업, 역대 로스터들 야차라고 읽습? 암튼 합니다!",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=795999",
+          "meta": "12월 4일 · 추천 24 · 조회 1,278"
+        },
+        {
+          "gallery": "위스키",
+          "title": "내비 캐카 영상보고 기억나는 행사",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881305",
+          "meta": "12월 7일 · 추천 31 · 조회 1,059"
+        },
+        {
+          "gallery": "커피",
+          "title": "커핑 스푼 리뷰(feat. 로스톨로지)",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=783282",
+          "meta": "11월 24일 · 추천 25 · 조회 1,132"
+        },
+        {
+          "gallery": "커피",
+          "title": "전남광주 빙고커피로스터리 커핑 후기",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=789689",
+          "meta": "11월 29일 · 추천 17 · 조회 1,003"
+        },
+        {
+          "gallery": "위스키",
+          "title": "캐카는 사실 행사가 아니었던 거임",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881360",
+          "meta": "12월 7일 · 추천 15 · 조회 774"
+        },
+        {
+          "gallery": "커피",
+          "title": "원두 나눔 이벤트 합니다",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=798799",
+          "meta": "12월 7일 · 추천 17 · 조회 688"
+        },
+        {
+          "gallery": "위스키",
+          "title": "진짜들을 위한 유료 시음 위주 행사는 좋다고 봄",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881326",
+          "meta": "12월 7일 · 추천 19 · 조회 606"
+        },
+        {
+          "gallery": "위스키",
+          "title": "나눔수령인증 (내비이벤트)",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878632",
+          "meta": "12월 5일 · 추천 20 · 조회 377"
+        }
+      ]
+    },
+    {
+      "title": "조심",
+      "warn": true,
+      "items": [
+        {
+          "gallery": "커피",
+          "title": "이번 사태, 7년 2억 박은 장인 노하우 날로 먹으려던 커붕이들 책임은 없나",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=787841",
+          "meta": "11월 28일 · 추천 43 · 조회 2,512"
+        },
+        {
+          "gallery": "커피",
+          "title": "조심해 커피갤 이제 활동 못할 수도 있다",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=790037",
+          "meta": "11월 30일 · 추천 44 · 조회 2,168"
+        },
+        {
+          "gallery": "커피",
+          "title": "이 사태의 책임은 커갤에 있다고 본다.",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=790092",
+          "meta": "11월 30일 · 추천 45 · 조회 1,861"
+        },
+        {
+          "gallery": "위스키",
+          "title": "모 바 1온즈 용량 논란 이제 봤네..",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878911",
+          "meta": "12월 5일 · 추천 40 · 조회 1,399"
+        },
+        {
+          "gallery": "위스키",
+          "title": "언더푸어로 장난치면 걍 사기죄로 형사입건해야됨",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878448",
+          "meta": "12월 5일 · 추천 39 · 조회 1,086"
+        },
+        {
+          "gallery": "커피",
+          "title": "사상 최악으로 못생긴 그라인더를 만들어버렸다 밀.뽕.찜",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=793972",
+          "meta": "12월 3일 · 추천 22 · 조회 1,201"
+        },
+        {
+          "gallery": "커피",
+          "title": "인플루언서 뿌리는거 꼬움+마케팅 짜침+비쌈",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=797404",
+          "meta": "12월 6일 · 추천 22 · 조회 1,116"
+        },
+        {
+          "gallery": "위스키",
+          "title": "용량 문제있었던 바",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1879042",
+          "meta": "12월 5일 · 추천 18 · 조회 1,183"
+        },
+        {
+          "gallery": "위스키",
+          "title": "지난번에도 그랬지만 내비 논란 있을때마다",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881383",
+          "meta": "12월 7일 · 추천 25 · 조회 910"
+        },
+        {
+          "gallery": "위스키",
+          "title": "근데 사실 용량속이기는 이번 캐카가 제일 심했던거 아님?",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1879045",
+          "meta": "12월 5일 · 추천 17 · 조회 951"
+        },
+        {
+          "gallery": "위스키",
+          "title": "내년에는 피트 컨셉 잡으면 모든 문제 해결임",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881365",
+          "meta": "12월 7일 · 추천 27 · 조회 749"
+        },
+        {
+          "gallery": "커피",
+          "title": "순정바스켓 용량을 어떻게 아나요?",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=795121",
+          "meta": "12월 4일 · 추천 15 · 조회 451"
+        },
+        {
+          "gallery": "향수",
+          "title": "백금 이기주의자 향추❤️❤️",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650692",
+          "meta": "12월 5일 · 추천 7 · 조회 188"
+        }
+      ]
+    }
+  ],
+  "deals": [
+    {
+      "title": "어미새",
+      "meta": "지난 3일 · 상위 12",
+      "items": [
+        {
+          "tag": "패션국내",
+          "title": "ssg 룰루레몬 패스트 앤 프리 러닝 쇼츠 5 라이너",
+          "url": "https://eomisae.co.kr/fs/214949147",
+          "meta": "12월 8일 · 좋아요 156 · 댓글 39 · 조회 6,086 · 인기정보"
+        },
+        {
+          "tag": "패션국내",
+          "title": "룰루레몬 페이스 브레이커 쇼츠7 28,000원",
+          "url": "https://eomisae.co.kr/fs/214950667",
+          "meta": "12월 8일 · 좋아요 111 · 댓글 38 · 조회 7,008 · 인기정보"
+        },
+        {
+          "tag": "패션국내",
+          "title": "폴로랄프로렌 빅치노 15.1발 등",
+          "url": "https://eomisae.co.kr/fs/214863149",
+          "meta": "12월 7일 · 좋아요 47 · 댓글 43 · 조회 8,397 · 인기정보"
+        },
+        {
+          "tag": "기타국내",
+          "title": "어벤져스 둠스데이 2D 관람권 8980",
+          "url": "https://eomisae.co.kr/fs/214809561",
+          "meta": "12월 7일 · 좋아요 53 · 댓글 10 · 조회 6,719 · 인기정보"
+        },
+        {
+          "tag": "기타국내",
+          "title": "모던하우스 따뜻한 크리스마스 간식 트레이 4P세...",
+          "url": "https://eomisae.co.kr/fs/214887178",
+          "meta": "12월 7일 · 좋아요 57 · 댓글 10 · 조회 5,369 · 인기정보"
+        },
+        {
+          "tag": "패션국내",
+          "title": "프릭스스토어 M65 코듀로이 모즈코트 6.9발",
+          "url": "https://eomisae.co.kr/fs/214670905",
+          "meta": "12월 6일 · 좋아요 17 · 댓글 15 · 조회 11,879 · 인기정보"
+        },
+        {
+          "tag": "패션국내",
+          "title": "룰루레몬 세일 곡갱이",
+          "url": "https://eomisae.co.kr/fs/214834868",
+          "meta": "12월 7일 · 좋아요 26 · 댓글 24 · 조회 7,294 · 인기정보"
+        },
+        {
+          "tag": "기타국내",
+          "title": "오뚜기 햇반36개 개당 210g흰밥기준 697원",
+          "url": "https://eomisae.co.kr/fs/214914659",
+          "meta": "12월 7일 · 좋아요 43 · 댓글 17 · 조회 2,936 · 인기정보"
+        },
+        {
+          "tag": "기타국내",
+          "title": "통삼겹살, 수육용, 1kg, 2개 14900원 무배",
+          "url": "https://eomisae.co.kr/fs/214843375",
+          "meta": "12월 7일 · 좋아요 32 · 댓글 18 · 조회 4,229 · 인기정보"
+        },
+        {
+          "tag": "기타국내",
+          "title": "오리온 비쵸비 딸기, 125g, 2개 3,820원",
+          "url": "https://eomisae.co.kr/fs/214858793",
+          "meta": "12월 7일 · 좋아요 40 · 댓글 7 · 조회 3,842 · 인기정보"
+        },
+        {
+          "tag": "패션국내",
+          "title": "카키스 ~80% 리스탁",
+          "url": "https://eomisae.co.kr/fs/214899783",
+          "meta": "12월 7일 · 좋아요 26 · 댓글 12 · 조회 6,954 · 인기정보"
+        },
+        {
+          "tag": "패션국내",
+          "title": "호카 본디9 98달러, 마파테2 95달러",
+          "url": "https://eomisae.co.kr/fs/214918251",
+          "meta": "12월 7일 · 좋아요 31 · 댓글 19 · 조회 4,036 · 인기정보"
+        }
+      ]
+    },
+    {
+      "title": "뽐뿌",
+      "meta": "지난 3일 · 상위 12",
+      "items": [
+        {
+          "tag": "식품/건강",
+          "title": "[롯데온]학가산김치 7kg (33,750원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754602",
+          "meta": "12월 7일 · 추천 12 · 댓글 60 · 조회 7,448 · 핫/인기"
+        },
+        {
+          "tag": "가전/가구",
+          "title": "[지마켓]샤오미 Bear 그래핀 발난로 DNQ-C03J1 (42,710원/무료배송)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754682",
+          "meta": "12월 7일 · 추천 3 · 댓글 15 · 조회 13,650 · 핫/인기"
+        },
+        {
+          "tag": "기타",
+          "title": "[네이버]컬쳐랜드 5만원 (46,500원/e쿠폰)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754745",
+          "meta": "12월 8일 · 추천 11 · 댓글 16 · 조회 9,963 · 핫/인기"
+        },
+        {
+          "tag": "의류/잡화",
+          "title": "[G마켓]네파 남녀 하이로프트 플리스 자켓 (34,850원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754630",
+          "meta": "12월 7일 · 추천 1 · 댓글 11 · 조회 13,729 · 핫/인기"
+        },
+        {
+          "tag": "가전/가구",
+          "title": "[쿠팡]폴라도레 철제 가정용 20L 3칸 재활용 분리수거함 (49,900원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754729",
+          "meta": "12월 8일 · 추천 0 · 댓글 22 · 조회 11,371 · 핫/인기"
+        },
+        {
+          "tag": "디지털",
+          "title": "[지마켓]1+1 에너자이저 큐브 멀티탭 납작플러그 3680W 고용량 3구(36,820원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754732",
+          "meta": "12월 8일 · 추천 0 · 댓글 12 · 조회 13,227 · 핫/인기"
+        },
+        {
+          "tag": "식품/건강",
+          "title": "[토스]제주 타이벡 특품 감귤 10kg (13,800원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754626",
+          "meta": "12월 7일 · 추천 3 · 댓글 22 · 조회 10,089 · 핫/인기"
+        },
+        {
+          "tag": "기타",
+          "title": "[G마켓]1+1 소가죽 핀버클 벨트 10종(11,900원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754651",
+          "meta": "12월 7일 · 추천 4 · 댓글 18 · 조회 9,819 · 핫/인기"
+        },
+        {
+          "tag": "의류/잡화",
+          "title": "[쿠팡]아크룬 쿠션 남성 스포츠 발가락양말 중목 5켤레 (14,900원/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754662",
+          "meta": "12월 7일 · 추천 0 · 댓글 25 · 조회 9,219 · 핫/인기"
+        },
+        {
+          "tag": "식품/건강",
+          "title": "[롯데온]국내산 구운계란 60구 대란 외, 담양쌀 새청무 특등급 10kg, 리얼통살 치킨너겟,스윙칩 (다양/무료)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754582",
+          "meta": "12월 7일 · 추천 14 · 댓글 13 · 조회 7,137 · 핫/인기"
+        },
+        {
+          "tag": "식품/건강",
+          "title": "[지마켓]오뚜기밥 210g 36개(25,870원/무배)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754709",
+          "meta": "12월 8일 · 추천 4 · 댓글 20 · 조회 8,569 · 핫/인기"
+        },
+        {
+          "tag": "기타",
+          "title": "[G마켓]폴햄 사방스판 밴딩 청바지(17,600원/2장구매시무료배송)",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=754716",
+          "meta": "12월 7일 · 추천 1 · 댓글 13 · 조회 10,466 · 핫/인기"
+        }
+      ]
+    }
+  ],
+  "roasterGrind": [
+    {
+      "roaster": "타셋 커피로스터스",
+      "recipe": "트리콜레이트 아이스 · 타셋",
+      "dial": "5.3–5.6",
+      "clicks": "약 53–56",
+      "cmd": "15–16 (추정)",
+      "waterTime": "아래 '트리콜레이트 아이스 기본'대로 · 물은 끓는 물(98–100℃)",
+      "source": "트리콜레이트 사용자 기록(밝은 원두 코만단테 14–16)에 아주 밝은 타셋 볶음을 맞춘 추정",
+      "memo": "단단해서 막힐 수 있음 — 4:30 넘게 걸리면 0.2씩 굵게"
+    },
+    {
+      "roaster": "리얼빈",
+      "recipe": "트리콜레이트 아이스 · 리얼빈",
+      "dial": "5.6–5.8",
+      "clicks": "약 56–58",
+      "cmd": "16–17 (추정)",
+      "waterTime": "아래 기본대로 · 96–98℃",
+      "source": "트리콜레이트 사용자 기록에 리얼빈 볶음 정도(브루잉 25클릭)를 맞춘 추정",
+      "memo": ""
+    },
+    {
+      "roaster": "아이덴티티커피랩",
+      "recipe": "트리콜레이트 아이스 · 아이덴티티",
+      "dial": "싱글 5.0–5.6 · 블렌드 6.0–6.6",
+      "clicks": "싱글 약 50–56 / 블렌드 59–68",
+      "cmd": "싱글 14–16 / 블렌드 18–20 (추정)",
+      "waterTime": "아래 기본대로 · 싱글 98–100℃, 블렌드(칠린 등) 92–94℃",
+      "source": "아이덴티티 수단루메 내추럴을 트리콜레이트·코만단테 14클릭으로 내린 구매자 기록 + 블렌드는 볶음이 진해 굵게 잡은 추정",
+      "memo": "블렌드는 곱게 가면 쓴맛이 빨리 올라옴"
+    },
+    {
+      "roaster": "로스터리 향초",
+      "recipe": "트리콜레이트 아이스 · 향초",
+      "dial": "싱글 5.6–5.8 · 블렌드 6.2–7.0",
+      "clicks": "싱글 약 56–58 / 블렌드 62–70",
+      "cmd": "싱글 16–17 / 블렌드·중강배 19–21 (추정)",
+      "waterTime": "아래 기본대로 · 싱글 96–98℃, 블렌드 90–93℃",
+      "source": "트리콜레이트 사용자 기록(중배전 블렌드는 코만단테 23까지 굵게)에 향초 볶음 정도를 맞춘 추정",
+      "memo": "향초는 디게싱 2주 넘겨서. 산미 싱글 중강배는 저항이 적다는 기록 — 빨리 빠지면 곱게"
+    },
+    {
+      "roaster": "트리콜레이트 아이스 기본",
+      "recipe": "트리콜레이트 아이스 기본(공통)",
+      "dial": "5.0–5.6",
+      "clicks": "약 50–56",
+      "cmd": "14–16 (밝은 원두)",
+      "waterTime": "15g · 뜸 45g 45초–1분 → 천천히 150g까지 · 3:30–4:00에 끝 · 서버에 얼음 80–100g 먼저 → 다 빠지면 저어서 얼음 잔에",
+      "source": "트리콜레이트 사용자 레시피(14–15g, 98–100℃, 200–240g, 3:30–5:00, 코만단테 14–20) — 아이스용으로 물을 150g으로 줄이고 얼음으로 채움",
+      "memo": "트리콜레이트는 우려서 한 번에 빠지는 방식이라 원뿔형 드립보다 훨씬 곱게. 너무 오래 걸리면 굵게, 밍밍하면 곱게"
+    },
+    {
+      "roaster": "리얼빈",
+      "recipe": "리얼빈 기본(V60 등 원뿔형)",
+      "dial": "7.8–8.0",
+      "clicks": "78–80",
+      "cmd": "25",
+      "waterTime": "15g · 93℃ · 0:00 30g → 0:30–1:00 150g까지 → 1:15–1:45 240g까지 · 끝나고 20g 가수",
+      "source": "리얼빈이 안내한 레시피(구매자 후기에 옮긴 것)",
+      "memo": ""
+    },
+    {
+      "roaster": "아이덴티티커피랩",
+      "recipe": "핸드드립 Hot(하리오 V60)",
+      "dial": "8.0–8.6",
+      "clicks": "80–86",
+      "cmd": "26–27",
+      "waterTime": "18g · 92℃ · 물 280g(1:15.5) · 아바카 필터",
+      "source": "로스터리 제공 레시피(EK 13–14 = 코만단테 26–27, 1,000–1,100μm) — 구매자 후기에 옮긴 것",
+      "memo": "블렌드(칠린 등) 기준. 밝은 싱글은 8.0 쪽부터"
+    },
+    {
+      "roaster": "로스터리 향초",
+      "recipe": "3456 플랫바텀(타임모어 B75·칼리타 웨이브)",
+      "dial": "8.3–8.9",
+      "clicks": "83–89",
+      "cmd": "약 27–28",
+      "waterTime": "18g · 92℃ · 30초마다 30·40·50·60g(누적 180g, 밖→안 스파이럴, 마지막은 센터) · 2:10–2:30 끝 · 핫 100g / 아이스 50g 가수",
+      "source": "향초 공식 레시피(스마트스토어 쇼핑스토리). 분쇄도는 공식 값이 없어 사용자 기록(K6 100클릭 ≈ 코만단테 28)으로 잡음",
+      "memo": "평바닥이라 원뿔형보다 조금 굵게. 향초는 디게싱 2주 넘겨서"
+    },
+    {
+      "roaster": "로스터리 향초",
+      "recipe": "하리오 네오 레시피(100g씩 2번)",
+      "dial": "7.5–8.9",
+      "clicks": "75–89",
+      "cmd": "24–28",
+      "waterTime": "도징 10–12g · 뜸 물을 많이 · 100g + 100g 두 번 붓기 · 약 2:30–2:45 끝",
+      "source": "향초 제공 레시피. 분쇄도는 사용자 기록(코만단테 24로 무난, 23–30 시험 중 내추럴 27·게이샤 워시드 28이 좋았음)",
+      "memo": "7.8에서 시작해 시면 곱게, 쓰면 굵게"
+    },
+    {
+      "roaster": "타셋 커피로스터스",
+      "recipe": "V60 원뿔형(공식 레시피 못 찾음)",
+      "dial": "7.5–8.0",
+      "clicks": "75–80",
+      "cmd": "24–25",
+      "waterTime": "20g · 93–95℃ · 물 40g 뜸 → 100g → 50g(약 190g) 후 50g 이상 가수",
+      "source": "공식 레시피는 못 찾음. 구매자 기록(코만단테 MK4 24–25로 V60) 기준",
+      "memo": "아주 밝게(노르딕) 볶아 단단함 — 평소보다 1~2클릭 굵어야 시간이 맞는다는 기록. 2주 이상 쉬었다가"
+    },
+    {
+      "roaster": "타셋 커피로스터스",
+      "recipe": "오리가미·스위치 등 길게 우리기",
+      "dial": "8.3–9.0",
+      "clicks": "83–약 90",
+      "cmd": "27–29",
+      "waterTime": "18–20g · 94–95℃ · 물 200–300g",
+      "source": "구매자 기록(오리가미 27, 스위치 27–29)",
+      "memo": "95℃ 이상 뜨겁게가 잘 맞는다는 기록이 많음"
+    }
+  ],
+  "methodGrind": [
+    {
+      "method": "에스프레소",
+      "clicks": "24–50",
+      "dial": "2.4–5.0",
+      "cmd": "7–13",
+      "recipe": "18g → 36g(1:2), 25–30초",
+      "memo": "라이트 로스팅일수록 곱게"
+    },
+    {
+      "method": "모카포트",
+      "clicks": "48–86",
+      "dial": "4.8–8.6",
+      "cmd": "14–24",
+      "recipe": "바스켓 가득(평평하게), 뜨거운 물",
+      "memo": ""
+    },
+    {
+      "method": "V60·하리오 계열",
+      "clicks": "53–92",
+      "dial": "5.3–9.2",
+      "cmd": "15–25",
+      "recipe": "15g : 250g(1:16.7), 92–96℃, 2:30–3:00",
+      "memo": "처음엔 7.0(70클릭)에서 시작해 쓰면 굵게, 시면 곱게"
+    },
+    {
+      "method": "핸드드립 전반(칼리타·오리가미 등)",
+      "clicks": "54–100",
+      "dial": "5.4–10.0",
+      "cmd": "16–34",
+      "recipe": "15g : 240–250g, 92–94℃",
+      "memo": "평바닥(칼리타 웨이브)은 V60보다 0.3~0.5 굵게"
+    },
+    {
+      "method": "4:6 메서드(카스야 테츠)",
+      "clicks": "약 100–118",
+      "dial": "10.0–11.8",
+      "cmd": "약 28–32",
+      "recipe": "20g : 300g, 5번 나눠 붓기(앞 2번=맛, 뒤 3번=진하기)",
+      "memo": "굵게 가는 레시피라 1바퀴를 넘김(추정값)"
+    },
+    {
+      "method": "에어로프레스",
+      "clicks": "43–100",
+      "dial": "4.3–10.0",
+      "cmd": "12–35",
+      "recipe": "15g : 220g, 1:30–2:00 우려 누르기",
+      "memo": "레시피 폭이 매우 넓음 — 짧게 우리면 곱게"
+    },
+    {
+      "method": "침출(스위치·클레버)",
+      "clicks": "60–100",
+      "dial": "6.0–10.0",
+      "cmd": "17–30",
+      "recipe": "15g : 240g, 2:00 우리고 열기",
+      "memo": ""
+    },
+    {
+      "method": "사이폰",
+      "clicks": "50–100",
+      "dial": "5.0–10.0",
+      "cmd": "14–29",
+      "recipe": "",
+      "memo": ""
+    },
+    {
+      "method": "커핑",
+      "clicks": "61–100",
+      "dial": "6.1–10.0",
+      "cmd": "17–31",
+      "recipe": "8.25g : 150g(SCA 기준)",
+      "memo": ""
+    },
+    {
+      "method": "프렌치프레스",
+      "clicks": "약 96–148",
+      "dial": "9.6–14.8",
+      "cmd": "26–40",
+      "recipe": "15g : 250g, 4분",
+      "memo": "1바퀴를 넘는 쪽은 추정값"
+    },
+    {
+      "method": "콜드브루",
+      "clicks": "약 111–148",
+      "dial": "11.1–14.8",
+      "cmd": "30–40",
+      "recipe": "1:8–1:10, 찬물 12–18시간",
+      "memo": "추정값"
+    }
+  ],
+  "reviews": [
+    {
+      "gallery": "커피",
+      "title": "카페쇼 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=770998",
+      "brand": "",
+      "date": "11월 15일",
+      "rec": "38",
+      "views": "1,841"
+    },
+    {
+      "gallery": "커피",
+      "title": "서울 카페 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=790384",
+      "brand": "",
+      "date": "11월 30일",
+      "rec": "35",
+      "views": "2,164"
+    },
+    {
+      "gallery": "커피",
+      "title": "언페이지 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=784649",
+      "brand": "언페이지",
+      "date": "11월 25일",
+      "rec": "32",
+      "views": "2,061"
+    },
+    {
+      "gallery": "커피",
+      "title": "카페쇼 후기(사진 스압!!!!) 기록용",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=766130",
+      "brand": "",
+      "date": "11월 12일",
+      "rec": "20",
+      "views": "2,053"
+    },
+    {
+      "gallery": "커피",
+      "title": "그래 다들 콩산다 이거지",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=791242",
+      "brand": "",
+      "date": "12월 1일",
+      "rec": "24",
+      "views": "1,655"
+    },
+    {
+      "gallery": "커피",
+      "title": "커피에서 참외향이 난다고?",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=774567",
+      "brand": "",
+      "date": "11월 17일",
+      "rec": "17",
+      "views": "1,921"
+    },
+    {
+      "gallery": "커피",
+      "title": "짬 ❗❗뽕 ❗❗찜 ❗❗개조 후기 ❗❗❗♿️♿️♿️♿️",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=776387",
+      "brand": "",
+      "date": "11월 19일",
+      "rec": "48",
+      "views": "1,301"
+    },
+    {
+      "gallery": "커피",
+      "title": "카페쇼 1일차후기(32도,APAX,밤비토,아처스품절,로프트샵,화덕피자)",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=766179",
+      "brand": "로프트샵",
+      "date": "11월 12일",
+      "rec": "16",
+      "views": "2,194"
+    },
+    {
+      "gallery": "커피",
+      "title": "신로이 알파 비교후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=778520",
+      "brand": "",
+      "date": "11월 20일",
+      "rec": "15",
+      "views": "2,025"
+    },
+    {
+      "gallery": "커피",
+      "title": "커린이 카페쇼 후기랑 잡담",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=769161",
+      "brand": "",
+      "date": "11월 13일",
+      "rec": "28",
+      "views": "1,664"
+    },
+    {
+      "gallery": "커피",
+      "title": "카페쇼 간단 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=765999",
+      "brand": "",
+      "date": "11월 11일",
+      "rec": "16",
+      "views": "1,867"
+    },
+    {
+      "gallery": "커피",
+      "title": "카페쇼 루리커피 가챠 1?등상 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=765281",
+      "brand": "루리커피",
+      "date": "11월 11일",
+      "rec": "19",
+      "views": "1,869"
+    },
+    {
+      "gallery": "커피",
+      "title": "포니익스프레스 방문후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=792075",
+      "brand": "포니익스프레스",
+      "date": "12월 1일",
+      "rec": "28",
+      "views": "1,256"
+    },
+    {
+      "gallery": "커피",
+      "title": "그라인더 비교리뷰 S5 vs ZP6S(커마고 압도쉬 네추럴ver2)",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=795518",
+      "brand": "커마고",
+      "date": "12월 4일",
+      "rec": "21",
+      "views": "1,198"
+    },
+    {
+      "gallery": "커피",
+      "title": "세이스메랄다 허니",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=775311",
+      "brand": "SEY(세이)",
+      "date": "11월 18일",
+      "rec": "17",
+      "views": "1,358"
+    },
+    {
+      "gallery": "위스키",
+      "title": "12.4 대물상회 리뷰",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880274",
+      "brand": "",
+      "date": "12월 6일",
+      "rec": "19",
+      "views": "1,239"
+    },
+    {
+      "gallery": "위스키",
+      "title": "도쿄 당일치기 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878286",
+      "brand": "",
+      "date": "12월 5일",
+      "rec": "15",
+      "views": "994"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 패피 밴 윙클 15y",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880086",
+      "brand": "패피 밴 윙클",
+      "date": "12월 6일",
+      "rec": "14",
+      "views": "621"
+    },
+    {
+      "gallery": "위스키",
+      "title": "[달달위스키_2회] 이벤트 리뷰 모음집",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1851357",
+      "brand": "",
+      "date": "11월 11일",
+      "rec": "8",
+      "views": "666"
+    },
+    {
+      "gallery": "위스키",
+      "title": "[SCK_2회] 이벤트 리뷰 모음집",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1861470",
+      "brand": "",
+      "date": "11월 20일",
+      "rec": "10",
+      "views": "668"
+    },
+    {
+      "gallery": "위스키",
+      "title": "캐카 후기, 건의 (장문주의)",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881624",
+      "brand": "",
+      "date": "12월 8일",
+      "rec": "11",
+      "views": "607"
+    },
+    {
+      "gallery": "위스키",
+      "title": "2026 캐스크 카니발 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1881612",
+      "brand": "",
+      "date": "12월 8일",
+      "rec": "10",
+      "views": "674"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 카발란 솔리스트 ex-버번 [56.3%]",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878517",
+      "brand": "카발란",
+      "date": "12월 5일",
+      "rec": "12",
+      "views": "386"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 라프로익 1985 30년 CS 53.5%",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878159",
+      "brand": "라프로익",
+      "date": "12월 4일",
+      "rec": "14",
+      "views": "412"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 맥캘란 18년 1990 빈티지",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1880428",
+      "brand": "맥캘란",
+      "date": "12월 7일",
+      "rec": "12",
+      "views": "479"
+    },
+    {
+      "gallery": "위스키",
+      "title": "증류소리뷰: 치치부 증류소 투어 후기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1879918",
+      "brand": "치치부",
+      "date": "12월 6일",
+      "rec": "15",
+      "views": "380"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리)글렌카담 2006 건배회 셰리",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878924",
+      "brand": "글렌카담",
+      "date": "12월 5일",
+      "rec": "15",
+      "views": "379"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 옥토모어 4.2 코뮤스",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1878085",
+      "brand": "옥토모어",
+      "date": "12월 4일",
+      "rec": "13",
+      "views": "307"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 웰러 FP WMG #77 (갤 웰러)",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1879823",
+      "brand": "웰러",
+      "date": "12월 6일",
+      "rec": "16",
+      "views": "345"
+    },
+    {
+      "gallery": "위스키",
+      "title": "위위리) 웰러 풀프루프 싱글배럴 wmg",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1879159",
+      "brand": "웰러",
+      "date": "12월 5일",
+      "rec": "14",
+      "views": "390"
+    },
+    {
+      "gallery": "향수",
+      "title": "향린이 듀프 20+종 간단 후기들",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650689",
+      "brand": "",
+      "date": "12월 5일",
+      "rec": "14",
+      "views": "700"
+    },
+    {
+      "gallery": "향수",
+      "title": "시향기) 거의 20년 동안 봉인되어 있었던 향수는 어떨까? - 울트라 바이올렛 맨",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650254",
+      "brand": "",
+      "date": "12월 5일",
+      "rec": "11",
+      "views": "387"
+    },
+    {
+      "gallery": "향수",
+      "title": "이런저런 르라보 6종 시향기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650629",
+      "brand": "르 라보",
+      "date": "12월 5일",
+      "rec": "11",
+      "views": "373"
+    },
+    {
+      "gallery": "향수",
+      "title": "나샹기)그레이프 프루트 드립 aka.로벤투스",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650841",
+      "brand": "",
+      "date": "12월 6일",
+      "rec": "17",
+      "views": "202"
+    },
+    {
+      "gallery": "향수",
+      "title": "2년간 백화점 방문, 샘플 시향, 향갤 시향기를 참고하며 향질을 졸업합니다",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650495",
+      "brand": "",
+      "date": "12월 5일",
+      "rec": "11",
+      "views": "384"
+    },
+    {
+      "gallery": "향수",
+      "title": "메종 \"마르지엘라\" 시향기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650236",
+      "brand": "메종 마르지엘라 레플리카",
+      "date": "12월 5일",
+      "rec": "9",
+      "views": "359"
+    },
+    {
+      "gallery": "향수",
+      "title": "시향기) 마르와엑뜨vs이마지 비교시향",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651669",
+      "brand": "",
+      "date": "12월 7일",
+      "rec": "8",
+      "views": "216"
+    },
+    {
+      "gallery": "향수",
+      "title": "[눔나발표] 비교시향기 3종세트 당첨자",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651099",
+      "brand": "",
+      "date": "12월 6일",
+      "rec": "10",
+      "views": "175"
+    },
+    {
+      "gallery": "향수",
+      "title": "나샹기🎁) 르라보 플레르 도란줴 27",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651296",
+      "brand": "르 라보",
+      "date": "12월 7일",
+      "rec": "11",
+      "views": "222"
+    },
+    {
+      "gallery": "향수",
+      "title": "샹기) 오늘 가장 충격은 디옴인임",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650902",
+      "brand": "디올",
+      "date": "12월 6일",
+      "rec": "8",
+      "views": "251"
+    },
+    {
+      "gallery": "향수",
+      "title": "시향기) 바이레도 - 하바나 통카 (Havana Tonka)",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650750",
+      "brand": "바이레도",
+      "date": "12월 6일",
+      "rec": "11",
+      "views": "256"
+    },
+    {
+      "gallery": "향수",
+      "title": "[털향수 눔나 시향기 1] 보카 - 지벨리털",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651140",
+      "brand": "",
+      "date": "12월 6일",
+      "rec": "11",
+      "views": "141"
+    },
+    {
+      "gallery": "향수",
+      "title": "시향기) MFK 오우드 사틴무드 EDP",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=649847",
+      "brand": "메종 프란시스 커정",
+      "date": "12월 4일",
+      "rec": "8",
+      "views": "270"
+    },
+    {
+      "gallery": "향수",
+      "title": "더현대서울 시향기",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=650130",
+      "brand": "",
+      "date": "12월 4일",
+      "rec": "7",
+      "views": "281"
+    },
+    {
+      "gallery": "향수",
+      "title": "나눔시향기) 메종크리벨리 머스크 누라사나",
+      "url": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=651801",
+      "brand": "",
+      "date": "12월 8일",
+      "rec": "8",
+      "views": "217"
+    }
+  ]
+};
+
+/* =====================================================================
+   1. 공통 유틸리티
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('on'), 2100);
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand('copy'); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+const safeName = s => String(s||'').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'').trim();
+function downloadText(filename, text, mime){
+  const blob = new Blob([text], {type:mime||'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+}
+function showModal(html){
+  $('#modalBox').innerHTML = html;
+  $('#modalBg').hidden = false;
+}
+function closeModal(){ $('#modalBg').hidden = true; }
+$('#modalBg').addEventListener('click', e => { if(e.target.id === 'modalBg') closeModal(); });
+function confirmModal(title, message, onConfirm){
+  showModal(`<h3>${esc(title)}</h3><p style="margin:0;color:var(--sub);font-size:14px">${esc(message)}</p>
+    <div class="actions">
+      <button type="button" class="btn" id="mCancel">취소</button>
+      <button type="button" class="btn pri" id="mOk">확인</button>
+    </div>`);
+  $('#mCancel').onclick = closeModal;
+  $('#mOk').onclick = () => { closeModal(); onConfirm(); };
+}
+
+function switchTab(name){
+  $$('nav button').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
+  $$('section.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + name));
+  if(name === 'card') refreshCard();
+  if(name === 'archive') renderArchive();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+$$('nav button').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+/* =====================================================================
+   2. KDC 분류표
+   ===================================================================== */
+const DEFAULT_KDC = [
+  {no:'573.5',  name:'증류주',         color:'#0F7C7C', tags:'#위스키 #whisky #위스키기록'},
+  {no:'573.93', name:'커피',           color:'#8A5A3C', tags:'#커피 #coffee #커피기록'},
+  {no:'594',    name:'향수',           color:'#8A4E7A', tags:'#향수 #perfume #시향기'},
+  {no:'573.94', name:'차',             color:'#4F7A3A', tags:'#차 #tea'},
+  {no:'573.4',  name:'양조주',         color:'#8C5F12', tags:'#맥주 #전통주'},
+  {no:'573.2',  name:'과일주',         color:'#8E2F4B', tags:'#와인 #wine'},
+  {no:'816',    name:'일기·서간·기행', color:'#B5485D', tags:'#기록 #추억 #일상'}
+];
+let KDC = store.get('archive.kdc', DEFAULT_KDC);
+
+function findKdc(no){
+  no = String(no||'').trim(); if(!no) return null;
+  let best = null;
+  for(const k of KDC){
+    const kn = String(k.no).trim();
+    if(kn === no) return k;
+    if(no.startsWith(kn) && (!best || kn.length > String(best.no).length)) best = k;
+  }
+  return best;
+}
+function kdcForGallery(g){
+  if(!g) return '';
+  if(g.includes('커피') || g.includes('로스터리')) return '573.93';
+  if(g.includes('위스키') || g.includes('증류소') || g.includes('병입') || g.includes('버번')) return '573.5';
+  if(g.includes('향수')) return '594';
+  return '816';
+}
+function saveKdc(){ store.set('archive.kdc', KDC); refreshCard(); renderArchive(); }
+function renderKdc(){
+  const tb = $('#kdcBody'); tb.innerHTML = '';
+  KDC.forEach((k, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input type="text" aria-label="분류번호" value="${esc(k.no)}"></td>
+      <td><input type="text" aria-label="분류명" value="${esc(k.name)}"></td>
+      <td><input type="color" aria-label="색" value="${esc(k.color||'#0F7C7C')}"></td>
+      <td><input type="text" aria-label="해시태그" value="${esc(k.tags)}"></td>
+      <td><button type="button" class="btn sm danger">삭제</button></td>`;
+    const [a,b,c,d] = tr.querySelectorAll('input');
+    a.oninput = () => { k.no = a.value.trim(); saveKdc(); };
+    b.oninput = () => { k.name = b.value; saveKdc(); };
+    c.oninput = () => { k.color = c.value; saveKdc(); };
+    d.oninput = () => { k.tags = d.value; saveKdc(); };
+    tr.querySelector('button').onclick = () => { KDC.splice(i,1); saveKdc(); renderKdc(); };
+    tb.appendChild(tr);
+  });
+}
+$('#btnKdcAdd').onclick = () => { KDC.push({no:'', name:'', color:'#0F7C7C', tags:''}); saveKdc(); renderKdc(); };
+$('#btnKdcReset').onclick = () => confirmModal('분류표 초기화', '분류표를 기본값(위스키·커피·향수 등 7개)으로 되돌릴까요?', () => {
+  KDC = JSON.parse(JSON.stringify(DEFAULT_KDC)); saveKdc(); renderKdc(); toast('분류표를 기본값으로 되돌렸어요');
+});
+$('#btnKdcExport').onclick = async () => {
+  const tsv = ['분류번호\t분류명\t색\t기본 해시태그', ...KDC.map(k => [k.no,k.name,k.color,k.tags].join('\t'))].join('\n');
+  toast(await copyText(tsv) ? '복사됨 — 시트 분류표 A1에 붙여넣으세요' : '복사 실패');
+};
+$('#btnKdcImport').onclick = () => {
+  const rows = parseTSV($('#kdcPaste').value).filter(r => r[0] && r[0] !== '분류번호');
+  if(!rows.length){ toast('붙여넣은 내용이 없어요'); return; }
+  KDC = rows.map(r => ({no:String(r[0]).trim(), name:r[1]||'', color:/^#[0-9a-f]{6}$/i.test(r[2]||'') ? r[2] : '#0F7C7C', tags:r[3]||''}));
+  saveKdc(); renderKdc(); toast(`${KDC.length}개 분류를 불러왔어요`);
+};
+
+/* =====================================================================
+   3. 레이더 렌더링 & 파일 갱신
+   ===================================================================== */
+let RADAR = store.get('radar.data', null) || JSON.parse(JSON.stringify(DEFAULT_RADAR));
+let buyFilter = '';
+let revFilter = '커피';
+
+function gTagClass(g){
+  if(g === '커피') return 'g-coffee';
+  if(g === '위스키') return 'g-whisky';
+  if(g === '향수') return 'g-perfume';
+  return '';
+}
+function extractPrice(title){
+  const s = String(title||'');
+  let m = s.match(/([\d,]{3,})\s*원/);
+  if(m) return m[1].replace(/,/g,'');
+  m = s.match(/(\d+(?:\.\d+)?)\s*발/);
+  if(m) return String(Math.round(parseFloat(m[1]) * 10000));
+  return '';
+}
+function parseKoDate(s, fallback){
+  const m = String(s||'').match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+  if(!m) return fallback || '2026-12-08';
+  const y = (fallback || '2026-12-08').slice(0,4);
+  return `${y}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+}
+function nextRegNo(){
+  const yr = (new Date().getFullYear() % 100).toString().padStart(2,'0');
+  let max = 0;
+  for(const it of ARCHIVE){
+    const m = String(it.regNo||'').match(/(\d+)$/);
+    if(m) max = Math.max(max, parseInt(m[1], 10));
+  }
+  return `${yr}-${String(max + 1).padStart(3,'0')}`;
+}
+function sendToCard(payload){
+  currentSourceUrl = payload.url || '';
+  currentSourceLabel = payload.sourceLabel || '';
+  $('#f_regNo').value = payload.regNo || nextRegNo();
+  $('#f_date').value = payload.date || RADAR.snapshotDate || '2026-12-08';
+  $('#f_kdc').value = payload.kdc || '';
+  $('#f_name').value = payload.name || '';
+  $('#f_sub').value = payload.sub || '';
+  $('#f_place').value = payload.place || '';
+  $('#f_price').value = payload.price || '';
+  $('#f_rating').value = payload.rating !== undefined ? payload.rating : '';
+  $('#f_tags').value = payload.tags || '';
+  $('#f_note').value = payload.note || '';
+  pastedCaption = '';
+  pastedPhoto = '';
+  updateSourceBox();
+  switchTab('card');
+  toast(`'${(payload.name||'항목').slice(0,22)}'을(를) 카드로 담았어요`);
+}
+function updateSourceBox(){
+  if(currentSourceUrl){
+    $('#srcBox').hidden = false;
+    $('#srcLabel').textContent = currentSourceLabel || currentSourceUrl;
+    $('#srcLink').href = currentSourceUrl;
+  }else{
+    $('#srcBox').hidden = true;
+  }
+}
+
+function renderRadar(){
+  $('#snapBadge').textContent = RADAR.snapshotDate || '기준일';
+  $('#rLede').textContent = RADAR.lede || '';
+  $('#rMeta').textContent = RADAR.meta || '';
+  $('#radarStatus').textContent = `현재 표시 중: ${RADAR.snapshotDate || '미지정'} · 순위 ${RADAR.rankings.reduce((a,b)=>a+b.items.length,0)}개 · 핫딜 ${RADAR.deals.reduce((a,b)=>a+b.items.length,0)}개 · 리뷰 ${(RADAR.reviews||[]).length}개`;
+
+  // 순위
+  const rg = $('#rankGrid'); rg.innerHTML = '';
+  (RADAR.rankings||[]).forEach(group => {
+    const kdc = kdcForGallery(group.title + ' ' + group.meta);
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<h3>${esc(group.title)} <small>${esc(group.meta)}</small></h3><ol class="rank"></ol>`;
+    const ol = card.querySelector('ol');
+    group.items.forEach(it => {
+      const li = document.createElement('li');
+      const dCls = it.deltaDir === 'up' ? 'up' : (it.deltaDir === 'down' ? 'down' : '');
+      li.innerHTML = `
+        <span class="n">${it.rank}</span>
+        <span class="nm">${esc(it.name)}${it.sub ? `<em>${esc(it.sub)}</em>` : ''}</span>
+        <span class="vrow"><span><b>${it.count}</b>개 · 개념 ${it.concept} <span class="${dCls}">${esc(it.delta)}</span></span><button type="button" class="btn-arch">+ 카드</button></span>
+        <span class="bar" aria-hidden="true"><span class="all" style="width:${it.barAll}%"></span><span class="con" style="width:${it.barCon}%"></span></span>
+        <span class="ex">${it.exTitle ? `“<a href="${esc(it.exUrl)}" target="_blank" rel="noopener">${esc(it.exTitle)}</a>”` : ''}</span>`;
+      li.querySelector('.btn-arch').onclick = () => sendToCard({
+        kdc, name: it.name, sub: it.sub || group.title.replace(/^[^\w가-힣]+/,'').trim(),
+        date: RADAR.snapshotDate, place: (group.meta||'').split('·')[0].trim(),
+        note: it.exTitle ? `${it.exTitle} (30일 ${it.count}회 · 개념 ${it.concept})` : `30일 언급 ${it.count}회`,
+        tags: '레이더,트렌드', url: it.exUrl, sourceLabel: `${group.title} #${it.rank} · ${it.name}`
+      });
+      ol.appendChild(li);
+    });
+    rg.appendChild(card);
+  });
+
+  // 살 때 참고
+  renderBuySignals();
+
+  // 핫딜
+  const dg = $('#dealGrid'); dg.innerHTML = '';
+  (RADAR.deals||[]).forEach(group => {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<h3>${esc(group.title)} <small>${esc(group.meta)}</small></h3><ul class="nlist"></ul>`;
+    const ul = card.querySelector('ul');
+    group.items.forEach(it => {
+      const li = document.createElement('li');
+      const price = extractPrice(it.title);
+      li.innerHTML = `<div class="item-main"><span class="tag">${esc(it.tag)}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="m">${esc(it.meta)}</span></div><button type="button" class="btn-arch">+ 카드</button>`;
+      li.querySelector('.btn-arch').onclick = () => sendToCard({
+        kdc: '816', name: it.title, sub: `${group.title} 핫딜 · ${it.tag}`,
+        date: parseKoDate(it.meta, RADAR.snapshotDate), place: group.title,
+        price, note: it.meta, tags: `핫딜,${group.title},${it.tag}`,
+        url: it.url, sourceLabel: `${group.title} 핫딜`
+      });
+      ul.appendChild(li);
+    });
+    dg.appendChild(card);
+  });
+
+  // 케울 분쇄 표
+  const rb = $('#roasterGrindBody'); rb.innerHTML = '';
+  (RADAR.roasterGrind||[]).forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="strong">${esc(r.roaster)}</td>
+      <td>${esc(r.recipe)}</td>
+      <td class="num big">${esc(r.dial)}</td>
+      <td class="num">${esc(r.clicks)}</td>
+      <td class="num">${esc(r.cmd)}</td>
+      <td>${esc(r.waterTime)}</td>
+      <td class="muted">${esc(r.source)}${r.memo ? `<br><b>메모:</b> ${esc(r.memo)}` : ''}</td>
+      <td><button type="button" class="btn-arch">+ 카드</button></td>`;
+    tr.querySelector('.btn-arch').onclick = () => sendToCard({
+      kdc: '573.93', name: r.roaster, sub: r.recipe,
+      date: RADAR.snapshotDate, place: '홈카페 레시피',
+      note: `케울 ${r.dial} (${r.clicks}) · ${r.waterTime}`,
+      tags: '레시피,케울,분쇄도', sourceLabel: '케울 분쇄 표'
+    });
+    rb.appendChild(tr);
+  });
+
+  const mb = $('#methodGrindBody'); mb.innerHTML = '';
+  (RADAR.methodGrind||[]).forEach(m => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="strong">${esc(m.method)}</td>
+      <td class="num">${esc(m.clicks)}</td>
+      <td class="num">${esc(m.dial)}</td>
+      <td class="num">${esc(m.cmd)}</td>
+      <td>${esc(m.recipe)}</td>
+      <td class="muted">${esc(m.memo)}</td>`;
+    mb.appendChild(tr);
+  });
+
+  // 추천 많은 리뷰
+  renderReviews();
+}
+
+function renderBuySignals(){
+  const bg = $('#buyGrid'); bg.innerHTML = '';
+  (RADAR.signals||[]).forEach(group => {
+    const card = document.createElement('div'); card.className = 'card' + (group.warn ? ' warn' : '');
+    const filtered = group.items.filter(it => !buyFilter || it.gallery === buyFilter).slice(0, 8);
+    card.innerHTML = `<h3>${esc(group.title)} <small>${filtered.length}건</small></h3>`;
+    if(!filtered.length){
+      card.innerHTML += `<p class="muted" style="margin:0">해당 갤러리 글이 없어요.</p>`;
+    }else{
+      const ul = document.createElement('ul'); ul.className = 'sig';
+      filtered.forEach(it => {
+        const li = document.createElement('li');
+        li.innerHTML = `<div class="item-main"><span class="tag ${gTagClass(it.gallery)}">${esc(it.gallery)}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="m">${esc(it.meta)}</span></div><button type="button" class="btn-arch">+ 카드</button>`;
+        li.querySelector('.btn-arch').onclick = () => sendToCard({
+          kdc: kdcForGallery(it.gallery), name: it.title, sub: `${group.title} · ${it.gallery}`,
+          date: parseKoDate(it.meta, RADAR.snapshotDate), place: `${it.gallery} 갤러리`,
+          price: extractPrice(it.title), note: it.meta, tags: `${it.gallery},${group.title}`,
+          url: it.url, sourceLabel: `${it.gallery} · ${group.title}`
+        });
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    bg.appendChild(card);
+  });
+}
+
+function renderReviews(){
+  const body = $('#rvBody'); body.innerHTML = '';
+  const list = (RADAR.reviews||[]).filter(r => r.gallery === revFilter);
+  if(!list.length){
+    body.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;padding:18px">해당 갤러리 리뷰가 없어요.</td></tr>`;
+    return;
+  }
+  list.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></td>
+      <td>${esc(r.brand)}</td>
+      <td style="white-space:nowrap">${esc(r.date)}</td>
+      <td class="num">${esc(r.rec)}</td>
+      <td class="num">${esc(r.views)}</td>
+      <td class="num"><button type="button" class="btn-arch">+ 카드</button></td>`;
+    tr.querySelector('.btn-arch').onclick = () => sendToCard({
+      kdc: kdcForGallery(r.gallery), name: r.brand || r.title, sub: `${r.gallery} 리뷰`,
+      date: parseKoDate(r.date, RADAR.snapshotDate), place: `${r.gallery} 갤러리`,
+      note: `${r.title} (추천 ${r.rec} · 조회 ${r.views})`, tags: `${r.gallery},리뷰`,
+      url: r.url, sourceLabel: `${r.gallery} 리뷰`
+    });
+    body.appendChild(tr);
+  });
+}
+
+// 필터 세그먼트
+$$('#segBuy button').forEach(b => b.onclick = () => {
+  $$('#segBuy button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  buyFilter = b.dataset.fg; renderBuySignals();
+});
+$$('#segRev button').forEach(b => b.onclick = () => {
+  $$('#segRev button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  revFilter = b.dataset.rg; renderReviews();
+});
+
+// 코만단테 → 케울 변환기
+(function(){
+  const P = {18:[59,63],19:[62,65],20:[64,68],21:[66,70],22:[69,72],23:[72,75],24:[75,77],25:[78,80],26:[80,83],27:[83,86],28:[86,89]};
+  const dial = k => { const t = Math.floor(k/100), r = k%100; return (t ? t+'바퀴 + ' : '') + (r/10).toFixed(1); };
+  const inp = $('#cmd'), out = $('#convOut');
+  function conv(){
+    const c = Number(inp.value);
+    if(inp.value === '' || !isFinite(c) || c < 0){ out.textContent = '—'; return; }
+    const ci = Math.round(c);
+    if(P[ci]){ const [a,b] = P[ci]; out.textContent = `${a}–${b}클릭 (다이얼 ${dial(a)}–${dial(b)})`; return; }
+    const k = Math.max(0, Math.round(2.65*c + 13.3));
+    out.textContent = `약 ${k}클릭 (다이얼 ${dial(k)}) · 추정`;
+  }
+  inp.addEventListener('input', conv); conv();
+})();
+
+// 레이더 HTML/JSON 파서 (새 날짜 레이더 파일 불러오기)
+function parseRadarHTML(htmlText, fileName){
+  const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+  const dm = (fileName||'').match(/(\d{4}-\d{2}-\d{2})/) || (doc.title||'').match(/(\d{4}-\d{2}-\d{2})/);
+  const snapshotDate = dm ? dm[1] : ymd(new Date());
+  const lede = doc.querySelector('header .lede')?.textContent.trim() || RADAR.lede;
+  const meta = doc.querySelector('header .meta')?.textContent.trim() || RADAR.meta;
+
+  const rankings = [];
+  doc.querySelectorAll('#rank .card').forEach(card => {
+    const h3 = card.querySelector('h3');
+    const small = h3?.querySelector('small')?.textContent.trim() || '';
+    const title = (h3?.textContent||'').replace(small,'').trim();
+    const items = [];
+    card.querySelectorAll('ol.rank li').forEach(li => {
+      const n = parseInt(li.querySelector('.n')?.textContent || '0', 10);
+      const nmEl = li.querySelector('.nm');
+      const em = nmEl?.querySelector('em');
+      const sub = em?.textContent.trim() || '';
+      const name = (nmEl?.textContent||'').replace(sub,'').trim();
+      const vt = li.querySelector('.v')?.textContent || '';
+      const count = parseInt((vt.match(/(\d+)\s*개/)||[])[1]||'0', 10);
+      const concept = parseInt((vt.match(/개념\s*(\d+)/)||[])[1]||'0', 10);
+      const dEl = li.querySelector('.up,.down');
+      const bars = li.querySelectorAll('.bar span');
+      const barAll = parseFloat(((bars[0]?.getAttribute('style')||'').match(/width:([\d.]+)%/)||[])[1]||'0');
+      const barCon = parseFloat(((bars[1]?.getAttribute('style')||'').match(/width:([\d.]+)%/)||[])[1]||'0');
+      const a = li.querySelector('.ex a');
+      items.push({rank:n, name, sub, count, concept, delta:dEl?.textContent.trim()||'–', deltaDir:dEl?.className||'', barAll, barCon, exTitle:a?.textContent.trim()||'', exUrl:a?.getAttribute('href')||''});
+    });
+    if(items.length) rankings.push({title, meta:small, items});
+  });
+
+  const signals = [];
+  doc.querySelectorAll('#buy .card').forEach(card => {
+    const title = card.querySelector('h3')?.textContent.trim() || '';
+    const warn = card.classList.contains('warn');
+    const items = [];
+    card.querySelectorAll('ul.sig li').forEach(li => {
+      const a = li.querySelector('a');
+      items.push({gallery:li.getAttribute('data-g')||'', title:a?.textContent.trim()||'', url:a?.getAttribute('href')||'', meta:li.querySelector('.m')?.textContent.trim()||''});
+    });
+    signals.push({title, warn, items});
+  });
+
+  const deals = [];
+  doc.querySelectorAll('#deals .card').forEach(card => {
+    const h3 = card.querySelector('h3');
+    const small = h3?.querySelector('small')?.textContent.trim() || '';
+    const title = (h3?.textContent||'').replace(small,'').trim();
+    const items = [];
+    card.querySelectorAll('ul.nlist li').forEach(li => {
+      const a = li.querySelector('a');
+      items.push({tag:li.querySelector('.tag')?.textContent.trim()||'', title:a?.textContent.trim()||'', url:a?.getAttribute('href')||'', meta:li.querySelector('.m')?.textContent.trim()||''});
+    });
+    deals.push({title, meta:small, items});
+  });
+
+  const reviews = [];
+  doc.querySelectorAll('#rv tr').forEach(tr => {
+    const tds = tr.querySelectorAll('td');
+    const a = tds[0]?.querySelector('a');
+    if(tds.length >= 5) reviews.push({gallery:tr.getAttribute('data-rg')||'', title:a?.textContent.trim()||'', url:a?.getAttribute('href')||'', brand:tds[1].textContent.trim(), date:tds[2].textContent.trim(), rec:tds[3].textContent.trim(), views:tds[4].textContent.trim()});
+  });
+
+  const tables = doc.querySelectorAll('#grind table');
+  const roasterGrind = tables[0] ? Array.from(tables[0].querySelectorAll('tbody tr')).map(tr => {
+    const t = Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim());
+    return {roaster:t[0]||'', recipe:t[1]||'', dial:t[2]||'', clicks:t[3]||'', cmd:t[4]||'', waterTime:t[5]||'', source:t[6]||'', memo:t[7]||''};
+  }) : RADAR.roasterGrind;
+  const methodGrind = tables[1] ? Array.from(tables[1].querySelectorAll('tbody tr')).map(tr => {
+    const t = Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim());
+    return {method:t[0]||'', clicks:t[1]||'', dial:t[2]||'', cmd:t[3]||'', recipe:t[4]||'', memo:t[5]||''};
+  }) : RADAR.methodGrind;
+
+  if(!rankings.length && !deals.length && !reviews.length) return null;
+  return {snapshotDate, title:'커피·위스키 레이더', lede, meta, rankings, signals, deals, roasterGrind, methodGrind, reviews};
+}
+
+async function handleRadarFile(file){
+  if(!file) return;
+  try{
+    const txt = await file.text();
+    let parsed = null;
+    if(/\.json$/i.test(file.name)){
+      const obj = JSON.parse(txt);
+      if(obj && (obj.rankings || obj.deals || obj.reviews)) parsed = obj;
+    }else{
+      parsed = parseRadarHTML(txt, file.name);
+    }
+    if(!parsed){ toast('레이더 형식을 인식하지 못했어요 (.html 또는 .json)'); return; }
+    RADAR = parsed;
+    store.set('radar.data', RADAR);
+    renderRadar();
+    toast(`${RADAR.snapshotDate} 레이더로 갱신했어요`);
+  }catch(e){
+    toast('파일을 읽는 중 오류가 났어요');
+  }
+}
+$('#btnQuickImport').onclick = () => $('#fileRadarQuick').click();
+$('#fileRadarQuick').onchange = e => { handleRadarFile(e.target.files[0]); e.target.value = ''; };
+$('#btnImportRadar').onclick = () => $('#fileRadar').click();
+$('#fileRadar').onchange = e => { handleRadarFile(e.target.files[0]); e.target.value = ''; };
+$('#btnExportRadar').onclick = () => {
+  downloadText(`radar_${RADAR.snapshotDate||'snapshot'}.json`, JSON.stringify(RADAR, null, 2));
+  toast('현재 레이더 JSON을 내려받았어요');
+};
+$('#btnResetRadar').onclick = () => confirmModal('초기 데이터 복원', '2026-12-08 기본 레이더 데이터로 되돌릴까요?', () => {
+  RADAR = JSON.parse(JSON.stringify(DEFAULT_RADAR));
+  store.del('radar.data');
+  renderRadar();
+  toast('2026-12-08 기본 데이터로 복원했어요');
+});
+$('#btnGuide').onclick = () => showModal(`
+  <h3>지속적으로 정보를 얻고 아카이빙하는 방법</h3>
+  <ol>
+    <li><b>새 스냅샷 받아오기:</b> 주기적으로 새 날짜의 <b>레이더 HTML</b> 또는 <b>JSON 파일</b>을 만들어 상단의 <b>[새 레이더 불러오기]</b> 버튼으로 올려 주세요. (이 파일만으로는 커뮤니티 사이트를 직접 긁어오지 못합니다.)</li>
+    <li><b>원클릭 카드 담기:</b> 레이더의 순위·살 때 참고·핫딜·분쇄 표·리뷰 옆 <b>+ 카드</b> 버튼을 누르면 분류번호(KDC)·품목명·가격·출처 링크가 채워진 채 <b>카드 만들기</b>로 이동합니다.</li>
+    <li><b>아카이빙 저장:</b> 사진과 한줄평을 다듬고 <b>[보관함에 저장]</b>을 누르면 브라우저에 기록이 쌓이고, <b>[PNG 다운로드]</b>와 <b>[캡션 복사]</b>로 바로 공유할 수 있습니다.</li>
+    <li><b>백업·시트 연동:</b> <b>보관함</b> 탭에서 전체 기록을 <b>TSV(구글 시트 붙여넣기용)</b>로 복사하거나 <b>JSON</b>으로 백업해 두세요.</li>
+  </ol>
+  <div class="actions"><button type="button" class="btn pri" id="mCloseGuide">닫기</button></div>
+`);
+$('#modalBox').addEventListener('click', e => { if(e.target.id === 'mCloseGuide') closeModal(); });
+
+/* =====================================================================
+   4. TSV 파싱 & 카드 만들기
+   ===================================================================== */
+function parseTSV(text){
+  const rows = []; let row = [], cell = '', q = false;
+  text = String(text||'').replace(/\r\n?/g,'\n');
+  for(let i=0;i<text.length;i++){
+    const ch = text[i];
+    if(q){
+      if(ch === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    }else{
+      if(ch === '"' && cell === '') q = true;
+      else if(ch === '\t'){ row.push(cell); cell = ''; }
+      else if(ch === '\n'){ row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+  }
+  if(cell !== '' || row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+const KEYS = ['regNo','date','kdc','sub','name','place','price','rating','note','tags','photo','uploaded','kdcName','callNo','caption'];
+let rows = [], rowIdx = 0;
+let pastedCaption = '', pastedPhoto = '', currentSourceUrl = '', currentSourceLabel = '';
+
+$('#paste').addEventListener('input', () => {
+  rows = parseTSV($('#paste').value)
+    .filter(r => String(r[0]).trim() !== '등록번호')
+    .map(r => Object.fromEntries(KEYS.map((k,i) => [k, (r[i]??'').trim()])));
+  const sel = $('#rowPick'); sel.innerHTML = '';
+  rows.forEach((r,i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${r.regNo||'-'} · ${r.name||'(품목명 없음)'}`; sel.appendChild(o); });
+  sel.style.display = rows.length > 1 ? 'block' : 'none';
+  if(rows.length){ rowIdx = 0; loadRow(); }
+});
+$('#rowPick').onchange = e => { rowIdx = +e.target.value; loadRow(); };
+$('#btnPrev').onclick = () => { if(rowIdx > 0){ rowIdx--; $('#rowPick').value = rowIdx; loadRow(); } };
+$('#btnNext').onclick = () => { if(rowIdx < rows.length-1){ rowIdx++; $('#rowPick').value = rowIdx; loadRow(); } };
+$('#btnNextReg').onclick = () => { $('#f_regNo').value = nextRegNo(); refreshCard(); };
+$('#btnClearForm').onclick = () => {
+  F.forEach(k => $('#f_'+k).value = '');
+  pastedCaption = ''; pastedPhoto = ''; currentSourceUrl = ''; currentSourceLabel = '';
+  updateSourceBox(); refreshCard();
+};
+
+const F = ['regNo','date','kdc','sub','name','place','price','rating','note','tags'];
+function loadRow(){
+  const r = rows[rowIdx]; if(!r) return;
+  F.forEach(k => $('#f_'+k).value = r[k] || '');
+  pastedCaption = r.caption || '';
+  pastedPhoto = r.photo || '';
+  currentSourceUrl = ''; currentSourceLabel = ''; updateSourceBox();
+  state.img = null; state.pan = {x:0,y:0}; $('#zoom').value = 1; state.zoom = 1;
+  tryPhotoFromFolder();
+  refreshCard();
+}
+F.forEach(k => $('#f_'+k).addEventListener('input', () => { pastedCaption = ''; refreshCard(); }));
+
+function data(){
+  const d = {}; F.forEach(k => d[k] = $('#f_'+k).value.trim());
+  const k = findKdc(d.kdc);
+  d.kdcName = k ? k.name : '';
+  d.color = $('#f_color').value.trim() || (k && k.color) || '#0F7C7C';
+  d.kdcTags = k ? k.tags : '';
+  d.callNo = [d.kdc, d.regNo].filter(Boolean).join(' / ');
+  d.handle = $('#f_handle').value.trim();
+  return d;
+}
+function fmtDate(s){
+  s = String(s||'').trim();
+  const m = s.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m ? `${m[1]}.${m[2].padStart(2,'0')}.${m[3].padStart(2,'0')}` : s;
+}
+function isoDate(s){ const f = fmtDate(s); return /^\d{4}\.\d{2}\.\d{2}$/.test(f) ? f.replace(/\./g,'-') : safeName(s); }
+function fmtPrice(s){
+  const n = String(s||'').replace(/[^\d]/g,'');
+  return n ? '₩' + Number(n).toLocaleString('ko-KR') : '';
+}
+function stars(v){
+  const n = parseFloat(v); if(isNaN(n)) return '';
+  const full = Math.max(0, Math.min(5, Math.floor(n)));
+  return '★'.repeat(full) + '☆'.repeat(5-full);
+}
+function buildCaption(d){
+  const L = [];
+  if(d.name) L.push(d.name);
+  const line2 = [fmtDate(d.date), d.place].filter(Boolean).join(' · ');
+  if(line2) L.push(line2);
+  if(d.rating !== '' && !isNaN(parseFloat(d.rating))) L.push(stars(d.rating) + ' ' + Number(d.rating).toFixed(1));
+  if(d.note) L.push('“' + d.note + '”');
+  L.push('', '청구기호 ' + (d.callNo || '—'), '');
+  let tags = d.kdcTags || '';
+  if(d.name) tags += ' #' + d.name.replace(/\s+/g,'').replace(/[^\w가-힣]/g,'');
+  if(d.tags) tags += ' #' + d.tags.replace(/\s+/g,'').replace(/,+/g,' #');
+  L.push(tags.trim());
+  return L.join('\n');
+}
+
+/* =====================================================================
+   5. 사진 불러오기 & 캔버스 그리기
+   ===================================================================== */
+const state = { img:null, zoom:1, pan:{x:0,y:0}, style:'A', ratio:'45', photoBox:null };
+let folderMap = new Map();
+
+async function loadImageFile(file){
+  if(/\.hei[cf]$/i.test(file.name)){ toast('HEIC 사진은 JPG로 바꿔서 넣어 주세요'); return; }
+  try{ state.img = await createImageBitmap(file, {imageOrientation:'from-image'}); }
+  catch(e){
+    state.img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(file); });
+  }
+  state.pan = {x:0,y:0}; state.zoom = 1; $('#zoom').value = 1;
+  refreshCard();
+}
+const drop = $('#drop');
+drop.onclick = () => $('#fileOne').click();
+drop.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('#fileOne').click(); } };
+$('#fileOne').onchange = e => { const f = e.target.files[0]; if(f) loadImageFile(f); e.target.value = ''; };
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if(f) loadImageFile(f); });
+
+$('#btnFolder').onclick = () => $('#fileDir').click();
+$('#fileDir').onchange = e => {
+  folderMap = new Map();
+  for(const f of e.target.files) if(/\.(jpe?g|png|webp)$/i.test(f.name)) folderMap.set(f.name.toLowerCase(), f);
+  $('#folderInfo').textContent = `사진 ${folderMap.size}장 연결됨`;
+  tryPhotoFromFolder();
+};
+function tryPhotoFromFolder(){
+  if(!pastedPhoto || !folderMap.size) return;
+  const f = folderMap.get(pastedPhoto.toLowerCase());
+  if(f) loadImageFile(f); else toast(`폴더에서 '${pastedPhoto}'를 못 찾았어요`);
+}
+$('#zoom').oninput = e => { state.zoom = +e.target.value; refreshCard(); };
+$('#btnResetPan').onclick = () => { state.pan = {x:0,y:0}; state.zoom = 1; $('#zoom').value = 1; refreshCard(); };
+
+(function(){
+  const cv = $('#preview'); let last = null;
+  cv.addEventListener('pointerdown', e => { if(!state.img) return; last = {x:e.clientX, y:e.clientY}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if(!last || !state.photoBox) return;
+    const k = cv.width / cv.clientWidth;
+    const b = state.photoBox;
+    const ox = Math.max(1, (b.dw - b.w)/2), oy = Math.max(1, (b.dh - b.h)/2);
+    state.pan.x = Math.max(-1, Math.min(1, state.pan.x + (e.clientX-last.x)*k/ox));
+    state.pan.y = Math.max(-1, Math.min(1, state.pan.y + (e.clientY-last.y)*k/oy));
+    last = {x:e.clientX, y:e.clientY}; draw();
+  });
+  ['pointerup','pointercancel'].forEach(ev => cv.addEventListener(ev, () => last = null));
+})();
+
+const SANS = "'Noto Sans KR','Malgun Gothic',sans-serif";
+const MONO = "'IBM Plex Mono','Consolas',monospace";
+const CODE = "'Nanum Gothic Coding','D2Coding','Consolas',monospace";
+const SERIF = "'Noto Serif KR','Batang',serif";
+const PEN = "'Nanum Pen Script','Malgun Gothic',cursive";
+
+function font(ctx, w, size, fam){ ctx.font = `${w} ${size}px ${fam}`; }
+function fitFont(ctx, text, maxW, size, min, w, fam){
+  for(let s = size; s >= min; s--){ font(ctx, w, s, fam); if(ctx.measureText(text).width <= maxW) return s; }
+  font(ctx, w, min, fam); return min;
+}
+function wrap(ctx, text, maxW, maxLines){
+  const words = String(text||'').split(/(\s+)/); const lines = []; let cur = '';
+  const push = () => { lines.push(cur.trim()); cur = ''; };
+  for(const w of words){
+    if(ctx.measureText(cur + w).width <= maxW){ cur += w; continue; }
+    if(cur.trim()) push();
+    if(ctx.measureText(w).width <= maxW){ cur = w.trimStart(); continue; }
+    for(const ch of w){ if(ctx.measureText(cur + ch).width > maxW){ push(); } cur += ch; }
+  }
+  if(cur.trim()) push();
+  if(maxLines && lines.length > maxLines){
+    const cut = lines.slice(0, maxLines); let l = cut[maxLines-1];
+    while(l && ctx.measureText(l + '…').width > maxW) l = l.slice(0,-1);
+    cut[maxLines-1] = l + '…'; return cut;
+  }
+  return lines;
+}
+function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawPhoto(ctx, x, y, w, h, r, emptyBg, emptyFg){
+  ctx.save(); rrect(ctx, x, y, w, h, r); ctx.clip();
+  if(state.img){
+    const iw = state.img.width, ih = state.img.height;
+    const s = Math.max(w/iw, h/ih) * state.zoom;
+    const dw = iw*s, dh = ih*s;
+    const dx = x + (w-dw)/2 + state.pan.x*(dw-w)/2;
+    const dy = y + (h-dh)/2 + state.pan.y*(dh-h)/2;
+    ctx.drawImage(state.img, dx, dy, dw, dh);
+    state.photoBox = {w, h, dw, dh};
+  }else{
+    ctx.fillStyle = emptyBg; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = emptyFg; font(ctx, 400, 28, SANS); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('사진을 넣어 주세요', x+w/2, y+h/2); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    state.photoBox = null;
+  }
+  ctx.restore();
+}
+function pill(ctx, text, xRight, yTop, bg, size){
+  font(ctx, 700, size, SANS);
+  const tw = ctx.measureText(text).width, ph = size + 18, pw = tw + 40;
+  ctx.fillStyle = bg; rrect(ctx, xRight-pw, yTop, pw, ph, ph/2); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.textBaseline = 'middle'; ctx.fillText(text, xRight-pw+20, yTop+ph/2+1); ctx.textBaseline = 'alphabetic';
+  return pw;
+}
+
+function drawA(ctx, d, W, H){
+  const P = 64, IW = W - P*2, C = d.color;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#1A1D1F'; fitFont(ctx, d.callNo || '청구기호', IW*0.6, 30, 18, 500, MONO);
+  ctx.fillText(d.callNo || '청구기호', P, P+32);
+  if(d.kdcName) pill(ctx, d.kdcName, W-P, P, C, 22);
+  ctx.fillStyle = C; ctx.fillRect(P, P+58, IW, 3);
+  const photoY = P + 89, photoH = H === 1350 ? 660 : 1250;
+  drawPhoto(ctx, P, photoY, IW, photoH, 8, '#EEF2F2', '#5C6366');
+  let y = photoY + photoH + 28;
+  ctx.fillStyle = '#1A1D1F';
+  const ts = fitFont(ctx, d.name || '품목명', IW, 64, 34, 900, SANS);
+  ctx.fillText(d.name || '품목명', P, y + ts);
+  y += ts + 18;
+  font(ctx, 400, 28, SANS); ctx.fillStyle = '#5C6366';
+  ctx.fillText([d.sub, d.kdc && `${d.kdc} ${d.kdcName}`].filter(Boolean).join('  ·  '), P, y + 28);
+  y += 58;
+  const ratingStr = (d.rating !== '' && !isNaN(parseFloat(d.rating))) ? stars(d.rating) + ' ' + Number(d.rating).toFixed(1) : '—';
+  const cells = [['DATE', fmtDate(d.date) || '—'], ['PLACE', d.place || '—'], ['PRICE', fmtPrice(d.price) || '—'], ['RATING', ratingStr]];
+  const cw = IW/4, gh = 108;
+  ctx.fillStyle = '#D5DADB'; ctx.fillRect(P, y, IW, 1); ctx.fillRect(P, y+gh, IW, 1);
+  cells.forEach(([lab, val], i) => {
+    const cx = P + i*cw, pad = i === 0 ? 0 : 16;
+    if(i) { ctx.fillStyle = '#D5DADB'; ctx.fillRect(cx, y, 1, gh); }
+    ctx.fillStyle = '#5C6366'; font(ctx, 500, 18, MONO); ctx.fillText(lab, cx+pad, y+40);
+    ctx.fillStyle = i === 3 ? C : '#1A1D1F';
+    fitFont(ctx, val, cw - pad - 14, 28, 16, 700, SANS);
+    ctx.fillText(val, cx+pad, y+84);
+  });
+  y += gh + 34;
+  if(d.note){
+    font(ctx, 500, 34, SANS); ctx.fillStyle = '#1A1D1F';
+    wrap(ctx, '“' + d.note + '”', IW, 2).forEach((l, i) => ctx.fillText(l, P, y + 34 + i*50));
+  }
+  font(ctx, 500, 20, MONO); ctx.fillStyle = '#5C6366';
+  ctx.fillText(d.handle || '', P, H - P);
+  ctx.textAlign = 'right'; ctx.fillText('PERSONAL ARCHIVE · ' + (fmtDate(d.date).slice(0,4) || ''), W - P, H - P); ctx.textAlign = 'left';
+}
+function drawB(ctx, d, W, H){
+  const C = d.color;
+  ctx.fillStyle = '#E4E1DA'; ctx.fillRect(0,0,W,H);
+  const PX = 180, PW = 720, PY = 56, PH = H - 112, IP = 48, IX = PX + IP, IW = PW - IP*2;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.14)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  ctx.fillStyle = '#FCFBF8'; ctx.fillRect(PX, PY, PW, PH); ctx.restore();
+  const dash = y => { ctx.save(); ctx.strokeStyle = '#9A968E'; ctx.lineWidth = 2; ctx.setLineDash([10,8]); ctx.beginPath(); ctx.moveTo(IX, y); ctx.lineTo(IX+IW, y); ctx.stroke(); ctx.restore(); };
+  let y = PY + 44;
+  ctx.fillStyle = '#222'; ctx.textAlign = 'center';
+  font(ctx, 700, 34, CODE); ctx.fillText('PERSONAL ARCHIVE', W/2, y + 32);
+  font(ctx, 400, 22, CODE); ctx.fillStyle = '#555'; ctx.fillText('기록 영수증 · ' + (d.callNo || ''), W/2, y + 70);
+  ctx.textAlign = 'left'; y += 92; dash(y); y += 18;
+  const ph = H === 1350 ? 380 : 940;
+  drawPhoto(ctx, IX, y, IW, ph, 0, '#ECEAE5', '#555555');
+  ctx.save(); ctx.translate(IX + IW - 70, y + ph - 40); ctx.rotate(-14*Math.PI/180); ctx.globalAlpha = 0.88;
+  ctx.strokeStyle = C; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 72, 0, Math.PI*2); ctx.fillStyle = 'rgba(252,251,248,0.75)'; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C; ctx.textAlign = 'center'; font(ctx, 700, 20, CODE); ctx.fillText(d.kdc || '', 0, -8); font(ctx, 700, 22, CODE); ctx.fillText('ARCHIVED', 0, 22);
+  ctx.restore(); ctx.textAlign = 'left';
+  y += ph + 18; dash(y); y += 14;
+  const rowsB = [['일자', fmtDate(d.date)], ['품목', d.name], ['분류', [d.kdc, d.kdcName].filter(Boolean).join(' ')], ['구매처', d.place], ['만족도', (d.rating !== '' && !isNaN(parseFloat(d.rating))) ? stars(d.rating) : '']];
+  rowsB.forEach(([k, v], i) => {
+    const by = y + 30 + i*38;
+    font(ctx, 400, 26, CODE); ctx.fillStyle = '#222'; ctx.fillText(k, IX, by);
+    ctx.fillStyle = i === 4 ? C : '#222';
+    fitFont(ctx, v || '—', IW - 130, i === 4 ? 30 : 26, 16, i === 1 ? 700 : 400, i === 4 ? SANS : CODE);
+    ctx.textAlign = 'right'; ctx.fillText(v || '—', IX + IW, by); ctx.textAlign = 'left';
+  });
+  y += 30 + 38*4 + 20; dash(y); y += 14;
+  font(ctx, 700, 34, CODE); ctx.fillStyle = '#222'; ctx.fillText('합계', IX, y + 36);
+  ctx.textAlign = 'right'; ctx.fillText(fmtPrice(d.price) || '—', IX + IW, y + 36); ctx.textAlign = 'left';
+  y += 56; dash(y); y += 14;
+  if(d.note){
+    font(ctx, 400, 20, CODE); ctx.fillStyle = '#555'; ctx.fillText('한줄평', IX, y + 22);
+    font(ctx, 400, 26, CODE); ctx.fillStyle = '#222';
+    wrap(ctx, d.note, IW, H === 1350 ? 3 : 6).forEach((l, i) => ctx.fillText(l, IX, y + 62 + i*39));
+  }
+  const by = PY + PH - IP;
+  ctx.fillStyle = '#555'; ctx.textAlign = 'center'; font(ctx, 400, 18, CODE);
+  ctx.fillText((d.kdc||'') + '-' + (d.regNo||'') + '  ·  ' + (d.handle || 'THANK YOU'), W/2, by);
+  ctx.fillText('* 소중한 기억을 보관했습니다 *', W/2, by - 104);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#222'; const seed = (d.regNo + d.name).split('').reduce((a,c)=>a + c.charCodeAt(0), 7);
+  for(let x = IX, i = 0; x < IX + IW; i++){ const w = 1 + ((seed*(i+3)) % 4); ctx.fillRect(x, by - 86, w, 56); x += w + 2 + ((seed+i) % 3); }
+}
+function drawC(ctx, d, W, H){
+  const C = d.color;
+  ctx.fillStyle = '#ECE8E1'; ctx.fillRect(0,0,W,H);
+  const fw = 700, phH = H === 1350 ? 640 : 1100, fh = 30 + phH + 128, fx = (W-fw)/2, fy = 80;
+  ctx.save(); ctx.translate(W/2, fy + fh/2); ctx.rotate(-2*Math.PI/180); ctx.translate(-W/2, -(fy + fh/2));
+  ctx.save(); ctx.shadowColor = 'rgba(40,30,20,0.18)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 20;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(fx, fy, fw, fh); ctx.restore();
+  drawPhoto(ctx, fx+30, fy+30, fw-60, phH, 0, '#E6E2DA', '#5E574F');
+  ctx.fillStyle = '#2A2622'; ctx.textAlign = 'center';
+  const ps = fitFont(ctx, d.name || '품목명', fw - 80, 68, 36, 400, PEN);
+  ctx.fillText(d.name || '품목명', W/2, fy + 30 + phH + 64 + ps*0.35); ctx.textAlign = 'left';
+  ctx.fillStyle = 'rgba(214,200,160,0.78)'; ctx.save(); ctx.translate(W/2, fy - 2); ctx.rotate(3*Math.PI/180); ctx.fillRect(-90, -22, 180, 46); ctx.restore();
+  ctx.restore();
+  const IX = 110, IW = W - 220; let y = fy + fh + 56;
+  font(ctx, 700, 44, SERIF); ctx.fillStyle = '#2A2622'; ctx.fillText(fmtDate(d.date).replace(/\./g, '. ') || '', IX, y + 40);
+  if(d.kdcName) pill(ctx, d.kdcName, IX + IW, y, C, 22);
+  y += 64;
+  if(d.rating !== '' && !isNaN(parseFloat(d.rating))){ font(ctx, 400, 34, SERIF); ctx.fillStyle = C; ctx.fillText(stars(d.rating), IX, y + 34); y += 52; }
+  if(d.note){
+    font(ctx, 400, 32, SERIF); ctx.fillStyle = '#2A2622';
+    const ls = wrap(ctx, d.note, IW, H === 1350 ? 2 : 4); ls.forEach((l, i) => ctx.fillText(l, IX, y + 34 + i*48)); y += ls.length*48 + 12;
+  }
+  font(ctx, 400, 22, SANS); ctx.fillStyle = '#5E574F';
+  ctx.fillText([d.place, fmtPrice(d.price)].filter(Boolean).join(' · '), IX, y + 26);
+  ctx.textAlign = 'right'; font(ctx, 500, 20, MONO); ctx.fillText(d.callNo, IX + IW, H - 56); ctx.textAlign = 'left';
+  if(d.handle){ font(ctx, 500, 20, MONO); ctx.fillText(d.handle, IX, H - 56); }
+}
+
+function draw(){
+  const cv = $('#preview'), W = 1080, H = state.ratio === '45' ? 1350 : 1920;
+  if(cv.height !== H){ cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d'); ctx.clearRect(0,0,W,H);
+  ({A:drawA, B:drawB, C:drawC})[state.style](ctx, data(), W, H);
+}
+function refreshCard(){
+  const d = data();
+  const k = findKdc(d.kdc);
+  $('#kdcInfo').textContent = d.kdc ? (k ? `분류: ${k.no} ${k.name}` + (k.no !== d.kdc ? ` (${d.kdc}의 상위 번호)` : '') : `⚠ 분류표에 없는 번호예요 — [분류표 · 갱신] 탭에서 추가하세요`) : '';
+  $('#caption').value = pastedCaption || buildCaption(d);
+  draw();
+}
+
+function seg(id, key){ $$(id + ' button').forEach(b => b.onclick = () => { $$(id + ' button').forEach(x => x.classList.toggle('on', x === b)); state[key] = b.dataset.v; store.set('archive.' + key, b.dataset.v); refreshCard(); }); }
+seg('#segStyle', 'style'); seg('#segRatio', 'ratio');
+$('#f_handle').value = store.get('archive.handle', '');
+$('#f_handle').addEventListener('input', e => { store.set('archive.handle', e.target.value); refreshCard(); });
+$('#f_color').addEventListener('input', refreshCard);
+
+$('#btnDownload').onclick = () => {
+  const d = data();
+  const name = `${isoDate(d.date) || 'card'}_${safeName(d.name) || 'archive'}.png`;
+  $('#preview').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); toast(name + ' 저장'); }, 'image/png');
+};
+$('#btnCopy').onclick = async () => toast(await copyText($('#caption').value) ? '캡션 복사됨' : '복사 실패 — 캡션 칸에서 직접 복사해 주세요');
+
+/* =====================================================================
+   6. 로컬 보관함 (Archive Library)
+   ===================================================================== */
+let ARCHIVE = store.get('archive.items', []);
+let archFilter = '';
+
+function updateArchCount(){
+  $('#archCount').textContent = ARCHIVE.length;
+  const mb = $('#archCountMob');
+  if(mb){ mb.textContent = ARCHIVE.length; mb.hidden = ARCHIVE.length === 0; }
+}
+function saveArchiveState(){ store.set('archive.items', ARCHIVE); updateArchCount(); }
+
+$('#btnSaveArchive').onclick = () => {
+  const d = data();
+  if(!d.name){ toast('품목명을 먼저 입력해 주세요'); $('#f_name').focus(); return; }
+  const regNo = d.regNo || nextRegNo();
+  const item = {
+    id: 'arc_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    regNo, date: d.date || ymd(new Date()), kdc: d.kdc, sub: d.sub,
+    name: d.name, place: d.place, price: d.price, rating: d.rating,
+    note: d.note, tags: d.tags, photo: pastedPhoto || '',
+    kdcName: d.kdcName, callNo: [d.kdc, regNo].filter(Boolean).join(' / '),
+    caption: $('#caption').value, sourceUrl: currentSourceUrl,
+    savedAt: new Date().toISOString()
+  };
+  const idx = ARCHIVE.findIndex(x => x.regNo && x.regNo === regNo && x.name === d.name);
+  if(idx >= 0){ ARCHIVE[idx] = {...ARCHIVE[idx], ...item, id: ARCHIVE[idx].id}; toast(`'${d.name}' 기록을 업데이트했어요`); }
+  else { ARCHIVE.unshift(item); toast(`보관함에 '${d.name}' 저장 완료!`); }
+  $('#f_regNo').value = regNo;
+  saveArchiveState();
+  renderArchive();
+};
+
+function renderArchive(){
+  updateArchCount();
+  // KPI
+  const kpiBox = $('#archKpis');
+  const cntCoffee = ARCHIVE.filter(x => String(x.kdc||'').startsWith('573.93')).length;
+  const cntWhisky = ARCHIVE.filter(x => String(x.kdc||'').startsWith('573.5')).length;
+  const cntPerfume = ARCHIVE.filter(x => String(x.kdc||'').startsWith('594')).length;
+  kpiBox.innerHTML = `
+    <div class="kpi"><div class="k">전체 기록</div><div class="v">${ARCHIVE.length}</div></div>
+    <div class="kpi"><div class="k">커피 (573.93)</div><div class="v" style="color:var(--coffee)">${cntCoffee}</div></div>
+    <div class="kpi"><div class="k">위스키 (573.5)</div><div class="v" style="color:var(--whisky)">${cntWhisky}</div></div>
+    <div class="kpi"><div class="k">향수 (594)</div><div class="v" style="color:var(--perfume)">${cntPerfume}</div></div>`;
+
+  // 필터 버튼
+  const af = $('#archFilter'); af.innerHTML = '';
+  const opts = [['','전체'], ['573.93','커피'], ['573.5','위스키'], ['594','향수'], ['816','일상·핫딜']];
+  opts.forEach(([v, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+    b.setAttribute('aria-pressed', String(archFilter === v));
+    b.onclick = () => { archFilter = v; renderArchive(); };
+    af.appendChild(b);
+  });
+
+  // 목록 필터
+  const q = ($('#archSearch').value||'').trim().toLowerCase();
+  const filtered = ARCHIVE.filter(it => {
+    if(archFilter && !String(it.kdc||'').startsWith(archFilter)) return false;
+    if(q){
+      const hay = [it.name, it.sub, it.place, it.note, it.tags, it.callNo, it.kdcName].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const wrap = $('#archListWrap');
+  if(!filtered.length){
+    wrap.innerHTML = `<div class="arch-empty"><b>${ARCHIVE.length ? '검색 결과가 없어요' : '아직 보관한 기록이 없어요'}</b><span>레이더에서 <b>+ 카드</b>를 누르거나 카드 만들기에서 <b>[보관함에 저장]</b>을 눌러 첫 기록을 남겨 보세요.</span></div>`;
+    return;
+  }
+  const tbl = document.createElement('div'); tbl.className = 'tbl-wrap';
+  tbl.innerHTML = `<table><thead><tr><th>청구기호</th><th>분류</th><th>품목명</th><th>날짜</th><th>장소·출처</th><th class="num">가격</th><th class="num">만족도</th><th>한줄평</th><th></th></tr></thead><tbody></tbody></table>`;
+  const tb = tbl.querySelector('tbody');
+  filtered.forEach(it => {
+    const k = findKdc(it.kdc);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:nowrap">${esc(it.callNo || it.regNo)}</td>
+      <td><span class="kdc-pill" style="background:${esc(k?.color||'#0F7C7C')}">${esc(k?.name||it.kdc||'기타')}</span></td>
+      <td class="strong">${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>` : esc(it.name)}</td>
+      <td style="white-space:nowrap">${esc(fmtDate(it.date))}</td>
+      <td>${esc(it.place)}</td>
+      <td class="num">${esc(fmtPrice(it.price))}</td>
+      <td class="num" style="color:var(--teal-d)">${(it.rating !== '' && !isNaN(parseFloat(it.rating))) ? esc(Number(it.rating).toFixed(1)) : ''}</td>
+      <td class="muted" style="max-width:240px">${esc(it.note)}</td>
+      <td style="white-space:nowrap;text-align:right">
+        <button type="button" class="btn sm" data-act="open">열기</button>
+        <button type="button" class="btn sm" data-act="copy">복사</button>
+        <button type="button" class="btn sm danger" data-act="del">삭제</button>
+      </td>`;
+    tr.querySelector('[data-act="open"]').onclick = () => sendToCard({
+      regNo: it.regNo, date: it.date, kdc: it.kdc, sub: it.sub, name: it.name,
+      place: it.place, price: it.price, rating: it.rating, note: it.note, tags: it.tags,
+      url: it.sourceUrl, sourceLabel: '보관함 기록'
+    });
+    tr.querySelector('[data-act="copy"]').onclick = async () => {
+      toast(await copyText(itemToTSV(it)) ? '한 행이 시트 형식으로 복사됐어요' : '복사 실패');
+    };
+    tr.querySelector('[data-act="del"]').onclick = () => confirmModal('기록 삭제', `'${it.name}' 기록을 보관함에서 삭제할까요?`, () => {
+      ARCHIVE = ARCHIVE.filter(x => x.id !== it.id);
+      saveArchiveState(); renderArchive(); toast('삭제했어요');
+    });
+    tb.appendChild(tr);
+  });
+  wrap.innerHTML = ''; wrap.appendChild(tbl);
+}
+function itemToTSV(it){
+  const cap = String(it.caption||'').replace(/"/g,'""');
+  return [it.regNo, it.date, it.kdc, it.sub, it.name, it.place, it.price, it.rating, it.note, it.tags, it.photo||'', '', it.kdcName||'', it.callNo||'', cap ? `"${cap}"` : ''].join('\t');
+}
+$('#archSearch').addEventListener('input', renderArchive);
+$('#btnExportTSV').onclick = async () => {
+  if(!ARCHIVE.length){ toast('복사할 기록이 없어요'); return; }
+  const head = ['등록번호','날짜','분류번호','세부','품목명','장소','가격','만족도','한줄평','태그','사진파일명','업로드','분류명','청구기호','캡션'].join('\t');
+  const text = [head, ...ARCHIVE.map(itemToTSV)].join('\n');
+  toast(await copyText(text) ? `${ARCHIVE.length}건 복사됨 — 구글 시트 A1에 붙여넣으세요` : '복사 실패');
+};
+$('#btnExportArchJSON').onclick = () => {
+  downloadText(`archive_backup_${ymd(new Date())}.json`, JSON.stringify(ARCHIVE, null, 2));
+  toast('보관함 JSON 백업을 내려받았어요');
+};
+$('#btnImportArchJSON').onclick = () => $('#fileArchJSON').click();
+$('#fileArchJSON').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  try{
+    const arr = JSON.parse(await f.text());
+    if(!Array.isArray(arr)){ toast('올바른 보관함 JSON 파일이 아니에요'); return; }
+    const ids = new Set(ARCHIVE.map(x => x.id));
+    let added = 0;
+    arr.forEach(x => { if(x && x.name && !ids.has(x.id)){ ARCHIVE.push(x); added++; } });
+    saveArchiveState(); renderArchive();
+    toast(`${added}건의 기록을 복원했어요`);
+  }catch(err){ toast('JSON 파일을 읽지 못했어요'); }
+};
+
+/* =====================================================================
+   7. 사진 정리 (File System Access API: 크롬·엣지)
+   ===================================================================== */
+let dirHandle = null, photos = [];
+if(!('showDirectoryPicker' in window)){ $('#fsWarn').style.display = 'block'; $('#btnPickDir').disabled = true; }
+
+async function exifDate(file){
+  try{
+    const buf = await file.slice(0, 256*1024).arrayBuffer(); const v = new DataView(buf);
+    if(v.getUint16(0) !== 0xFFD8) return null;
+    let o = 2;
+    while(o < v.byteLength - 4){
+      const mk = v.getUint16(o), len = v.getUint16(o+2);
+      if(mk === 0xFFE1 && v.getUint32(o+4) === 0x45786966){
+        const t = o + 10, le = v.getUint16(t) === 0x4949;
+        const u16 = p => v.getUint16(p, le), u32 = p => v.getUint32(p, le);
+        const readIFD = (ifd, tag) => { const n = u16(t+ifd); for(let i=0;i<n;i++){ const e = t+ifd+2+i*12; if(u16(e) === tag) return e; } return null; };
+        const str = e => { const off = t + u32(e+8); let s = ''; for(let i=0;i<19;i++) s += String.fromCharCode(v.getUint8(off+i)); return s; };
+        const ifd0 = u32(t+4);
+        const ex = readIFD(ifd0, 0x8769);
+        if(ex){ const e = readIFD(u32(ex+8), 0x9003); if(e) return str(e); }
+        const e = readIFD(ifd0, 0x0132); if(e) return str(e);
+        return null;
+      }
+      o += 2 + len;
+    }
+  }catch(e){}
+  return null;
+}
+function ymd(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+
+$('#btnPickDir').onclick = async () => {
+  try{ dirHandle = await window.showDirectoryPicker({mode:'readwrite'}); }catch(e){ return; }
+  $('#dirInfo').textContent = dirHandle.name;
+  const m = dirHandle.name.match(/^(\d{3}(?:\.\d+)?)/);
+  $('#p_kdc').value = m ? m[1] : '';
+  photos.forEach(p => p.url && URL.revokeObjectURL(p.url)); photos = [];
+  for await (const [nm, h] of dirHandle.entries()){
+    if(h.kind !== 'file' || !/\.(jpe?g|png|webp|hei[cf])$/i.test(nm)) continue;
+    const file = await h.getFile();
+    const heic = /\.hei[cf]$/i.test(nm);
+    const ex = heic ? null : await exifDate(file);
+    const date = ex ? ex.slice(0,10).replace(/:/g,'-') : ymd(new Date(file.lastModified));
+    photos.push({file, url: heic ? '' : URL.createObjectURL(file), date, name:'', sel:false, heic});
+  }
+  photos.sort((a,b) => a.date.localeCompare(b.date) || a.file.name.localeCompare(b.file.name));
+  renderThumbs();
+};
+function newNames(){
+  const cnt = {};
+  return photos.map(p => {
+    if(!p.name || p.heic) return '';
+    const key = p.date + '_' + safeName(p.name); cnt[key] = (cnt[key]||0) + 1;
+    const ext = (p.file.name.match(/\.[^.]+$/)||['.jpg'])[0].toLowerCase().replace('.jpeg','.jpg');
+    return `${key}_${String(cnt[key]).padStart(2,'0')}${ext}`;
+  });
+}
+function renderThumbs(){
+  const box = $('#thumbs'); box.innerHTML = ''; const nn = newNames();
+  photos.forEach((p, i) => {
+    const el = document.createElement('div'); el.className = 'th' + (p.sel ? ' sel' : '');
+    el.innerHTML = (p.heic ? `<div class="heic">HEIC 파일은 건너뛰어요<br>JPG로 받아 주세요</div>` : `<img alt="" src="${p.url}" loading="lazy">`) +
+      `<div class="meta">
+         <label style="display:flex;gap:6px;align-items:center;margin:0;color:inherit"><input type="checkbox" ${p.sel?'checked':''}> ${esc(p.file.name)}</label>
+         <input type="text" aria-label="날짜" value="${p.date}">
+         <input type="text" aria-label="품목명" placeholder="품목명" value="${esc(p.name)}">
+         <span class="new">${nn[i] ? '→ ' + esc(nn[i]) : ''}</span>
+       </div>`;
+    const [cb, di, ni] = el.querySelectorAll('input');
+    cb.onchange = () => { p.sel = cb.checked; el.classList.toggle('sel', p.sel); };
+    di.onchange = () => { p.date = di.value.trim(); renderThumbs(); };
+    ni.onchange = () => { p.name = ni.value.trim(); renderThumbs(); };
+    box.appendChild(el);
+  });
+  $('#renameInfo').textContent = photos.length ? `사진 ${photos.length}장 · 이름 정해진 사진 ${nn.filter(Boolean).length}장` : '';
+}
+$('#btnApplyName').onclick = () => { const n = $('#p_name').value.trim(); if(!n) return; photos.forEach(p => { if(p.sel){ p.name = n; p.sel = false; } }); renderThumbs(); };
+$('#btnSelAll').onclick = () => { const all = photos.every(p => p.sel); photos.forEach(p => p.sel = !all); renderThumbs(); };
+$('#btnRename').onclick = async () => {
+  if(!dirHandle){ toast('먼저 폴더를 고르세요'); return; }
+  const nn = newNames(); if(!nn.some(Boolean)){ toast('품목명을 입력한 사진이 없어요'); return; }
+  const out = await dirHandle.getDirectoryHandle('정리됨', {create:true});
+  let done = 0, skip = 0;
+  for(let i=0;i<photos.length;i++){
+    if(!nn[i]) continue;
+    try{ await out.getFileHandle(nn[i]); skip++; continue; }catch(e){}
+    const fh = await out.getFileHandle(nn[i], {create:true}); const w = await fh.createWritable();
+    await w.write(photos[i].file); await w.close(); done++;
+  }
+  toast(`${done}장 복사` + (skip ? ` · 이미 있는 ${skip}장 건너뜀` : ''));
+};
+$('#btnRowsCopy').onclick = async () => {
+  const nn = newNames(), kdc = $('#p_kdc').value.trim(), seen = new Set(), out = [];
+  photos.forEach((p, i) => {
+    if(!nn[i]) return; const key = p.date + '|' + p.name; if(seen.has(key)) return; seen.add(key);
+    out.push(['', p.date, kdc, '', p.name, '', '', '', '', '', nn[i]].join('\t'));
+  });
+  if(!out.length){ toast('품목명을 입력한 사진이 없어요'); return; }
+  toast(await copyText(out.join('\n')) ? `${out.length}행 복사됨 — 시트 A열에 붙여넣기` : '복사 실패');
+};
+
+/* =====================================================================
+   8. 초기화
+   ===================================================================== */
+state.style = store.get('archive.style', 'A'); state.ratio = store.get('archive.ratio', '45');
+$$('#segStyle button').forEach(b => b.classList.toggle('on', b.dataset.v === state.style));
+$$('#segRatio button').forEach(b => b.classList.toggle('on', b.dataset.v === state.ratio));
+async function syncHostedRadar(silent){
+  if(!/^https?:/i.test(location.protocol)) return;
+  try{
+    const url = new URL('radar.json', location.href);
+    url.searchParams.set('t', String(Date.now()));
+    const resp = await fetch(url.toString(), {cache:'no-store'});
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    const obj = await resp.json();
+    if(obj && (obj.rankings || obj.deals || obj.reviews)){
+      RADAR = obj;
+      store.set('radar.data', RADAR);
+      renderRadar();
+      const btnSync = $('#btnSyncLive');
+      if(btnSync){ btnSync.hidden = false; btnSync.onclick = () => syncHostedRadar(false); }
+      if(!silent) toast(`${RADAR.snapshotDate || '최신'} 레이더로 동기화했어요`);
+    }
+  }catch(e){
+    if(!silent) toast('같은 경로에 radar.json이 아직 없어요');
+  }
+}
+syncHostedRadar(true);
+
+renderRadar();
+renderKdc();
+renderArchive();
+refreshCard();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(refreshCard);
+</script>
+</body>
+</html>
