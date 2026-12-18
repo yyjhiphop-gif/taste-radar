@@ -72,11 +72,12 @@
   .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
   .four{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
   .kpi-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;justify-content:space-between;min-height:70px}
   .kpi .k{font-size:12px;color:var(--sub)}
-  .kpi .v{font-size:22px;font-weight:900;margin-top:2px;font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+  .kpi .v{font-size:22px;font-weight:900;margin-top:4px;line-height:1.15;font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums}
 
   label{font-size:12.5px;color:var(--sub);display:block;margin-bottom:4px;font-weight:500}
   input[type=text],input[type=number],input[type=date],input[type=search],textarea,select{width:100%;font:inherit;font-size:14px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
@@ -84,7 +85,8 @@
   textarea{resize:vertical}
 
   .seg{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:999px;background:#ECEAE3;flex-wrap:wrap;max-width:100%}
-  .seg button{border:0;background:transparent;padding:5px 13px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:500;color:var(--sub);cursor:pointer;min-height:30px;transition:all .15s;white-space:nowrap}
+  .seg::-webkit-scrollbar,.quick-nav::-webkit-scrollbar{display:none}
+  .seg button{border:0;background:transparent;padding:5px 13px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:500;color:var(--sub);cursor:pointer;min-height:30px;transition:all .15s;white-space:nowrap;flex:0 0 auto}
   .seg button:hover{color:var(--ink)}
   .seg button.on,.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(24,27,29,.12)}
 
@@ -100,10 +102,11 @@
   }
   .radar-hero .lede{font-size:18.5px;font-weight:700;margin:0 0 8px;max-width:58ch;line-height:1.48;letter-spacing:-0.015em;word-break:keep-all}
   .radar-hero .meta{color:var(--sub);font-size:12.5px;margin:0;line-height:1.5}
-  .quick-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .quick-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;scrollbar-width:none}
   .quick-nav a{font-size:12.5px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;box-shadow:0 1px 2px rgba(24,27,29,.03);transition:all .15s;display:inline-flex;align-items:center;gap:5px}
-  .quick-nav a:hover{border-color:var(--teal-line);background:var(--teal-bg);color:var(--teal-d)}
-  .rsec{margin-bottom:38px;scroll-margin-top:80px}
+  .quick-nav a:hover,.quick-nav a.on{border-color:var(--teal-line);background:var(--teal-bg);color:var(--teal-d);font-weight:600}
+  .rsec{margin-bottom:32px;scroll-margin-top:86px}
+  .rsec + .rsec{padding-top:26px;border-top:1px solid var(--line)}
   .key{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-bottom:10px}
   .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
   ol.rank{list-style:none;margin:0;padding:0;display:grid;gap:13px}
@@ -112,7 +115,8 @@
   .rank li:nth-child(-n+3) .n{color:var(--teal-d);font-weight:700}
   .rank .nm{font-weight:700;overflow-wrap:anywhere;min-width:0}
   .rank .nm em{font-style:normal;font-weight:400;color:var(--sub);font-size:11.5px;margin-left:5px}
-  .rank .vrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);white-space:nowrap}
+  .rank .vrow{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--sub);white-space:nowrap}
+  .rank .vacts{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
   .rank .vrow b{color:var(--ink)}
   .up{color:var(--ok);font-weight:700}.down{color:var(--sub)}
   .bar{grid-column:2/4;height:7px;border-radius:999px;background:#ECEAE4;position:relative;overflow:hidden}
@@ -154,7 +158,7 @@
   .dose-step span{font-size:12.5px;font-weight:700;color:var(--sub)}
   .dose-hint{font-size:12px;color:var(--sub);line-height:1.4}
   .g-brew-spec{display:flex;flex-wrap:wrap;gap:6px}
-  .g-sp{flex:1 1 78px;min-width:0;background:#FAF8F4;border:1px solid var(--line-soft);border-radius:9px;padding:6px 8px}
+  .g-sp{flex:1 1 64px;min-width:0;background:#FAF8F4;border:1px solid var(--line-soft);border-radius:9px;padding:6px 8px}
   .g-sp .k{font-size:10.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:3px;white-space:nowrap}
   .g-sp .v{font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:1px;line-height:1.25;white-space:nowrap}
   .g-sp.bean{background:var(--coffee-bg);border-color:var(--coffee-line)}
@@ -165,15 +169,18 @@
   .g-sp.ice .v{color:var(--ice)}
   .g-sp .mult{font-size:9.5px;font-weight:700;color:var(--coffee-d);background:#fff;border:1px solid var(--coffee-line);border-radius:4px;padding:0 4px}
   mark.g-sc{background:#FFF1D6;color:var(--ink);font-weight:700;padding:0 3px;border-radius:4px}
-  .rev-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  .whrv-form{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px;box-shadow:var(--shadow-sm);max-width:100%}
-  .whrv-form input{border:0;background:transparent;padding:4px 2px;font-size:13px;min-height:28px;width:185px;box-shadow:none}
-  .whrv-form input:focus{outline:none;box-shadow:none}
-  .whrv-form button{border-radius:999px;min-height:28px;padding:4px 11px;font-size:12px;white-space:nowrap}
   .btn-whrv{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--coffee-d);background:var(--coffee-bg);border:1px solid var(--coffee-line);border-radius:999px;padding:2px 7px;text-decoration:none;white-space:nowrap;transition:all .15s}
   .btn-whrv:hover{background:var(--coffee);border-color:var(--coffee);color:#fff;text-decoration:none}
-  .quick-nav a.ext{border-color:var(--coffee-line);background:var(--coffee-bg);color:var(--coffee-d)}
-  .quick-nav a.ext:hover{background:var(--coffee);border-color:var(--coffee);color:#fff}
+  .tools-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+  .tool-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+  .tool-card h3{margin:0;font-size:15px}
+  .tool-card p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.5}
+  .whrv-form{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .whrv-form input[type=search]{flex:1 1 170px;min-width:0;min-height:36px;padding:6px 10px;font-size:13.5px}
+  .whrv-form input.age-in{width:76px;flex:0 0 76px;min-height:36px;padding:6px 8px;font-size:13.5px;text-align:center}
+  .tool-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tool-links a{font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#FAF9F6;border-radius:999px;padding:5px 11px;transition:all .15s}
+  .tool-links a:hover{border-color:var(--teal-line);background:var(--teal-bg);color:var(--teal-d)}
   .grind-subhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:16px 0 10px}
   .grind-subhead h3{margin:0;font-size:15.5px;font-weight:800}
   .grind-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -366,10 +373,10 @@
   .stat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
   .st-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#F8F7F3;color:var(--sub);cursor:pointer;transition:all .15s;white-space:nowrap}
   .st-pill:hover{border-color:#BFB9AC}
-  .st-pill.st-watch{background:var(--ice-bg);border-color:var(--ice-line);color:var(--ice)}
-  .st-pill.st-tried{background:var(--teal-bg);border-color:var(--teal-line);color:var(--teal-d)}
-  .st-pill.st-fav{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
-  .st-pill.st-pass{background:#F2F1ED;border-color:#DCD9D0;color:var(--muted)}
+  .st-pill.st-watch,.st-select.st-watch{background:var(--ice-bg);border-color:var(--ice-line);color:var(--ice)}
+  .st-pill.st-tried,.st-select.st-tried{background:var(--teal-bg);border-color:var(--teal-line);color:var(--teal-d)}
+  .st-pill.st-fav,.st-select.st-fav{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+  .st-pill.st-pass,.st-select.st-pass{background:#F2F1ED;border-color:#DCD9D0;color:var(--muted)}
   .kw-cloud{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .kw-chip{border:1px solid var(--line);background:#FAFAF7;color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s}
   .kw-chip:hover{border-color:var(--teal);background:var(--teal-bg);color:var(--teal-d)}
@@ -407,6 +414,9 @@
   .modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;font-size:13.5px;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
   #toast.on{opacity:1}
+  .btn-top{position:fixed;right:20px;bottom:24px;z-index:35;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-md);display:inline-flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:all .18s;backdrop-filter:blur(8px)}
+  .btn-top.on{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .btn-top:hover{border-color:var(--teal);color:var(--teal-d);background:#fff}
   [hidden]{display:none!important}
   .mob-nav{display:none}
   @media (max-width:760px){
@@ -423,16 +433,18 @@
     .right{position:static}
     .left,.right{flex:1 1 100%}
     .cols{gap:14px}
-    .two,.four{grid-template-columns:1fr;gap:12px}
+    .two,.three,.four{grid-template-columns:1fr;gap:12px}
     .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
     .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .kpi{padding:10px 12px}
     .kpi .v{font-size:19px}
     /* iOS Safari 입력창 자동 확대 방지 */
     input[type=text],input[type=number],input[type=date],input[type=search],textarea,select{font-size:16px;padding:10px 11px;min-height:42px}
+    .st-select{font-size:12px;padding:4px 8px;min-height:30px}
     .btn{min-height:42px;padding:9px 13px;font-size:14px}
     .btn.sm{min-height:34px;padding:5px 10px;font-size:12.5px}
     .btn-arch{min-height:30px;padding:4px 9px;font-size:12px}
+    .seg{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .seg button{min-height:34px;padding:5px 11px;font-size:12px}
     .rank li{grid-template-columns:1.3em minmax(0,1fr);gap:3px 6px}
     .rank .vrow{grid-column:2/3;justify-content:space-between;margin-top:2px}
@@ -460,8 +472,11 @@
     .taste-summary{font-size:14.5px}
     .dose-bar{padding:11px 13px}
     .dose-step input{min-height:36px;font-size:16px}
-    .whrv-form{width:100%}
-    .whrv-form input{flex:1;width:auto;min-width:0;min-height:34px;font-size:15px}
+    .whrv-form input[type=search]{flex:1 1 100%;min-height:40px}
+    .whrv-form input.age-in{flex:0 0 84px;min-height:40px}
+    .whrv-form button{flex:1}
+    .rsec{margin-bottom:24px}
+    .rsec + .rsec{padding-top:20px}
     #preview{max-height:58vh}
     /* 아이폰 하단 고정 탭바 */
     .mob-nav{
@@ -484,6 +499,7 @@
       border-radius:999px;padding:0 5px;min-width:16px;height:16px;line-height:16px;text-align:center;
     }
     #toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+    .btn-top{right:14px;bottom:calc(74px + env(safe-area-inset-bottom))}
   }
   @media (max-width:400px){
     .grid2,.grid3{grid-template-columns:1fr}
@@ -530,14 +546,14 @@
     <a href="#r-grind">⚙️ 케울 분쇄 표</a>
     <a href="#r-reviews">📝 추천 많은 리뷰</a>
     <a href="#r-kla">📚 도서관협회 뉴스</a>
-    <a href="https://whrv.sytes.net/" target="_blank" rel="noopener" class="ext">🥃 위스키 리뷰 검색기 ↗</a>
+    <a href="#r-tools">🔗 참고 도구</a>
   </div>
 
   <div class="rsec" id="r-rank">
     <h2>지금 많이 오르내리는 이름</h2>
     <p class="sub">지난 30일 글 제목에 이름이 나온 횟수예요. 개념글은 두 배로 쳐서 순서를 매겼고, <b>☆ 담기</b>를 누르면 화면 이동 없이 보관함에 쌓여 취향 분석에 반영됩니다.</p>
     <div class="key"><span><i style="background:var(--grey)"></i>나온 글</span><span><i style="background:var(--teal)"></i>그중 개념글</span></div>
-    <div class="two" id="rankGrid"></div>
+    <div class="three" id="rankGrid"></div>
   </div>
 
   <div class="rsec" id="r-buy">
@@ -684,23 +700,16 @@
 
   <div class="rsec" id="r-reviews">
     <h2>추천 많은 리뷰</h2>
-    <p class="sub">지난 30일 리뷰·후기 중 추천·조회·댓글이 많은 순이에요. 위스키 과거 리뷰·테이스팅 노트는 <b>위스키 리뷰 검색기</b>에서 바로 찾아볼 수 있어요.</p>
-    <div class="rev-bar">
-      <div class="seg" id="segRev" role="group" aria-label="리뷰 갤러리 고르기">
-        <button type="button" data-rg="커피" aria-pressed="true">커피</button>
-        <button type="button" data-rg="위스키" aria-pressed="false">위스키</button>
-        <button type="button" data-rg="향수" aria-pressed="false">향수</button>
-      </div>
-      <form class="whrv-form" id="whrvForm" aria-label="위스키 리뷰 검색기 바로 검색">
-        <span aria-hidden="true">🥃</span>
-        <input type="search" id="whrvQuery" placeholder="위스키 이름 검색 (whrv)…" aria-label="위스키 검색어">
-        <button type="submit" class="btn pri sm">리뷰 검색 ↗</button>
-      </form>
+    <p class="sub">지난 30일 리뷰·후기 중 추천·조회·댓글이 많은 순이에요.</p>
+    <div class="seg" id="segRev" role="group" aria-label="리뷰 갤러리 고르기" style="margin-bottom:12px">
+      <button type="button" data-rg="커피" aria-pressed="true">커피</button>
+      <button type="button" data-rg="위스키" aria-pressed="false">위스키</button>
+      <button type="button" data-rg="향수" aria-pressed="false">향수</button>
     </div>
     <div class="panel" style="padding:10px 14px">
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>제목</th><th>이름</th><th>날짜</th><th class="num">추천</th><th class="num">조회</th><th></th></tr></thead>
+          <thead><tr><th>제목</th><th id="rvBrandTh">이름</th><th>날짜</th><th class="num">추천</th><th class="num">조회</th><th></th></tr></thead>
           <tbody id="rvBody"></tbody>
         </table>
       </div>
@@ -718,6 +727,37 @@
       <button type="button" data-kb="성명서·입장문" aria-pressed="false">성명서</button>
     </div>
     <div class="two kla-grid" id="klaGrid"></div>
+  </div>
+
+  <div class="rsec" id="r-tools">
+    <h2>🔗 참고 도구 · 외부 검색</h2>
+    <p class="sub">자주 찾아보는 외부 검색기와 공식 사이트를 한곳에 모아 두었어요.</p>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <h3>🥃 위스키 리뷰 검색 · 작성기 <small>whrv.sytes.net</small></h3>
+        <p>디시 위스키·주류 갤러리의 과거 테이스팅 노트를 키워드와 숙성 연수로 검색하거나, 직접 리뷰 이미지를 만들 수 있어요.</p>
+        <form class="whrv-form" id="whrvForm" aria-label="위스키 리뷰 검색기 바로 검색">
+          <input type="search" id="whrvQuery" placeholder="예: 쿨일라, 글렌드로낙…" aria-label="위스키 검색어">
+          <input type="text" id="whrvAge" class="age-in" placeholder="연수" inputmode="numeric" aria-label="숙성 연수 (선택)">
+          <button type="submit" class="btn pri">검색 ↗</button>
+        </form>
+        <div class="tool-links">
+          <a href="https://whrv.sytes.net/" target="_blank" rel="noopener">위스키 검색 홈 ↗</a>
+          <a href="https://whrv.sytes.net/?type=other" target="_blank" rel="noopener">기타 주류 리뷰 ↗</a>
+        </div>
+      </div>
+      <div class="tool-card">
+        <h3>📚 한국도서관협회 바로가기 <small>kla.kr</small></h3>
+        <p>도서관 소식·공지사항과 주요 사업·자격 안내 페이지로 바로 이동합니다.</p>
+        <div class="tool-links">
+          <a href="https://www.kla.kr/" target="_blank" rel="noopener">공식 홈페이지 ↗</a>
+          <a href="https://www.kla.kr/menus/9/boards/2/list?menuIds=1,9" target="_blank" rel="noopener">최신 도서관 뉴스 ↗</a>
+          <a href="https://www.kla.kr/menus/7/boards/6/list?menuIds=1,7" target="_blank" rel="noopener">협회소식 ↗</a>
+          <a href="https://conference.kla.kr/" target="_blank" rel="noopener">전국도서관대회 ↗</a>
+          <a href="https://www.liblicense.kr/main.do" target="_blank" rel="noopener">사서자격증 ↗</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -846,6 +886,7 @@
       <input type="search" id="archSearch" placeholder="품목명, 키워드, 한줄평, 태그 검색…" style="max-width:260px">
       <div class="seg" id="archFilter" aria-label="분류 필터"></div>
       <div class="seg" id="archStatusFilter" aria-label="상태 필터"></div>
+      <button type="button" class="btn sm" id="btnArchReset" hidden>초기화</button>
     </div>
     <div id="archListWrap"></div>
   </div>
@@ -944,6 +985,7 @@
   <div class="modal" role="dialog" aria-modal="true" id="modalBox"></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<button type="button" class="btn-top" id="btnTop" aria-label="맨 위로 이동">↑</button>
 
 <script>
 /* =====================================================================
@@ -2663,6 +2705,7 @@ function showModal(html){
 }
 function closeModal(){ $('#modalBg').hidden = true; }
 $('#modalBg').addEventListener('click', e => { if(e.target.id === 'modalBg') closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('#modalBg').hidden) closeModal(); });
 function confirmModal(title, message, onConfirm){
   showModal(`<h3>${esc(title)}</h3><p style="margin:0;color:var(--sub);font-size:14px">${esc(message)}</p>
     <div class="actions">
@@ -2945,7 +2988,7 @@ function renderRadar(){
       li.innerHTML = `
         <span class="n">${it.rank}</span>
         <span class="nm">${esc(it.name)}${it.sub ? `<em>${esc(it.sub)}</em>` : ''}</span>
-        <span class="vrow"><span><b>${it.count}</b>개 · 개념 ${it.concept} <span class="${dCls}">${esc(it.delta)}</span></span>${kdc === '573.5' ? `<a class="btn-whrv" href="${whrvUrl(it.name)}" target="_blank" rel="noopener" title="whrv.sytes.net에서 위스키 리뷰 검색">리뷰 ↗</a>` : ''}<button type="button" class="btn-arch">☆ 담기</button></span>
+        <span class="vrow"><span><b>${it.count}</b>개 · 개념 ${it.concept} <span class="${dCls}">${esc(it.delta)}</span></span><span class="vacts">${kdc === '573.5' ? `<a class="btn-whrv" href="${whrvUrl(it.name)}" target="_blank" rel="noopener" title="whrv.sytes.net에서 위스키 리뷰 검색">리뷰 ↗</a>` : ''}<button type="button" class="btn-arch">☆ 담기</button></span></span>
         <span class="bar" aria-hidden="true"><span class="all" style="width:${it.barAll}%"></span><span class="con" style="width:${it.barCon}%"></span></span>
         <span class="ex">${it.exTitle ? `“<a href="${esc(it.exUrl)}" target="_blank" rel="noopener">${esc(it.exTitle)}</a>”` : ''}</span>`;
       bindArchiveBtn(li.querySelector('.btn-arch'), {
@@ -3023,15 +3066,18 @@ function renderBuySignals(){
 function renderReviews(){
   const body = $('#rvBody'); body.innerHTML = '';
   const list = (RADAR.reviews||[]).filter(r => r.gallery === revFilter);
+  const hasBrand = list.some(r => String(r.brand||'').trim());
+  const bTh = $('#rvBrandTh');
+  if(bTh) bTh.hidden = !hasBrand;
   if(!list.length){
-    body.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;padding:18px">해당 갤러리 리뷰가 없어요.</td></tr>`;
+    body.innerHTML = `<tr><td colspan="${hasBrand ? 6 : 5}" class="muted" style="text-align:center;padding:18px">해당 갤러리 리뷰가 없어요.</td></tr>`;
     return;
   }
   list.forEach(r => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></td>
-      <td>${esc(r.brand)}</td>
+      ${hasBrand ? `<td>${esc(r.brand)}</td>` : ''}
       <td style="white-space:nowrap">${esc(r.date)}</td>
       <td class="num">${esc(r.rec)}</td>
       <td class="num">${esc(r.views)}</td>
@@ -3095,14 +3141,20 @@ $$('#segKla button').forEach(b => b.onclick = () => {
   klaFilter = b.dataset.kb; renderKlaNews();
 });
 
-function whrvUrl(q){
+function whrvUrl(q, age){
+  const params = new URLSearchParams();
   const s = String(q||'').trim();
-  return s ? `https://whrv.sytes.net/?andWords=${encodeURIComponent(s)}` : 'https://whrv.sytes.net/';
+  const a = String(age||'').trim();
+  if(s) params.set('andWords', s);
+  if(a) params.set('age', a);
+  const qs = params.toString();
+  return qs ? `https://whrv.sytes.net/?${qs}` : 'https://whrv.sytes.net/';
 }
 $('#whrvForm')?.addEventListener('submit', e => {
   e.preventDefault();
   const q = ($('#whrvQuery')?.value || '').trim();
-  window.open(whrvUrl(q), '_blank', 'noopener');
+  const a = ($('#whrvAge')?.value || '').trim();
+  window.open(whrvUrl(q, a), '_blank', 'noopener');
 });
 
 // 케울 분쇄 표 & 코만단테 ↔ 케울 변환기
@@ -4567,6 +4619,9 @@ function renderArchive(){
 
   // 목록 필터
   const q = ($('#archSearch').value||'').trim().toLowerCase();
+  const hasFilter = Boolean(q || archFilter || archStatusFilter);
+  const resetBtn = $('#btnArchReset');
+  if(resetBtn) resetBtn.hidden = !hasFilter;
   const filtered = ARCHIVE.filter(it => {
     if(archFilter && !String(it.kdc||'').startsWith(archFilter)) return false;
     if(archStatusFilter && itemStatus(it) !== archStatusFilter) return false;
@@ -4632,6 +4687,12 @@ $('#btnAddManual')?.addEventListener('click', () => openArchiveEditModal(null));
 $('#btnCopyTaste')?.addEventListener('click', async () => {
   if(!lastTasteSummaryPlain){ toast('복사할 분석 내용이 없어요'); return; }
   toast(await copyText(lastTasteSummaryPlain) ? '취향 요약이 복사됐어요' : '복사 실패');
+});
+$('#btnArchReset')?.addEventListener('click', () => {
+  $('#archSearch').value = '';
+  archFilter = '';
+  archStatusFilter = '';
+  renderArchive();
 });
 function itemToTSV(it){
   const cap = String(it.caption||'').replace(/"/g,'""');
@@ -4801,6 +4862,30 @@ renderKdc();
 renderArchive();
 refreshCard();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(refreshCard);
+
+// 맨 위로 버튼 & 퀵 네비 현재 섹션 표시
+(function(){
+  const topBtn = $('#btnTop');
+  if(topBtn){
+    const toggle = () => topBtn.classList.toggle('on', window.scrollY > 450);
+    window.addEventListener('scroll', toggle, {passive:true});
+    topBtn.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+    toggle();
+  }
+  const links = $$('.quick-nav a[href^="#"]');
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window && secs.length){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if(en.isIntersecting){
+          const id = '#' + en.target.id;
+          links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === id));
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(s => io.observe(s));
+  }
+})();
 </script>
 </body>
 </html>
