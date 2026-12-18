@@ -4,6 +4,8 @@ on:
   schedule:
     # 매일 한국시간(KST) 오전 9시 (UTC 0시)
     - cron: "0 0 * * *"
+    # 매일 한국시간(KST) 낮 12시 (UTC 3시)
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
