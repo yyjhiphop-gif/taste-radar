@@ -82,6 +82,13 @@ BUY_RULES = {
     "조심": ["논란", "사태", "조심", "용량", "사기", "주의", "환불"],
 }
 
+KLA_BOARDS = [
+    ("최신 도서관 뉴스", 2, "1,9", 12),
+    ("협회소식", 6, "1,7", 10),
+    ("도서관계 소식", 1, "1,8", 8),
+    ("성명서·입장문", 3, "1,10", 5),
+]
+
 
 def fetch_html(url: str) -> str | None:
     try:
@@ -179,6 +186,69 @@ def scrape_ppomppu() -> list[dict]:
     return items
 
 
+def scrape_kla_news() -> list[dict]:
+    groups = []
+    for label, board_id, menu_ids, limit in KLA_BOARDS:
+        api_url = (
+            f"https://www.kla.kr/api/boards/{board_id}/posts"
+            f"?currentPageNo=1&pageSize=10&recordCountPerPage={limit}"
+        )
+        menu_id = menu_ids.split(",")[1]
+        board_url = f"https://www.kla.kr/menus/{menu_id}/boards/{board_id}/list?menuIds={menu_ids}"
+        try:
+            resp = requests.get(api_url, headers={**HEADERS, "Accept": "application/json"}, timeout=15)
+            resp.raise_for_status()
+            data = resp.json()
+        except Exception as e:
+            print(f"[WARN] kla fetch failed ({label}): {e}")
+            continue
+
+        items = []
+        seen = set()
+        for raw in (data.get("items") or [])[:limit]:
+            post_id = raw.get("id")
+            title = re.sub(r"\s+", " ", str(raw.get("title") or "")).strip()
+            if not post_id or not title or post_id in seen:
+                continue
+            seen.add(post_id)
+
+            media = ""
+            report_day = ""
+            for col in raw.get("postColumnValues") or []:
+                cname = col.get("columnName")
+                cval = str(col.get("columnValue") or "").strip()
+                if cname == "report_media" and cval:
+                    media = cval
+                elif cname == "report_day" and cval:
+                    report_day = cval[:10]
+
+            add_dt = str(raw.get("addDateTime") or "").strip().replace(".", "-")
+            date_str = report_day or add_dt
+            link_url = str(raw.get("linkUrl") or "").strip()
+            url = (
+                link_url
+                if link_url.startswith(("http://", "https://"))
+                else f"https://www.kla.kr/boards/{board_id}/posts/{post_id}?menuIds={menu_ids}"
+            )
+            views = int(raw.get("viewCount") or 0)
+            meta_parts = [p for p in [media, date_str] if p]
+            if not media and views:
+                meta_parts.append(f"조회 {views:,}")
+
+            items.append({
+                "tag": label,
+                "media": media,
+                "title": title,
+                "url": url,
+                "date": date_str,
+                "meta": " · ".join(meta_parts),
+            })
+
+        if items:
+            groups.append({"board": label, "boardUrl": board_url, "items": items})
+    return groups
+
+
 def rank_keywords(posts: list[dict], keywords: list[tuple[str, list[str], str]]) -> list[dict]:
     stats = []
     for display, aliases, sub in keywords:
@@ -256,18 +326,22 @@ def build_reviews(posts_by_g: dict[str, list[dict]]) -> list[dict]:
 
 def main():
     base = json.load(open(BASE_PATH, encoding="utf-8")) if os.path.exists(BASE_PATH) else {}
+    prev = json.load(open(OUT_PATH, encoding="utf-8")) if os.path.exists(OUT_PATH) else {}
 
     coffee_posts = scrape_dcinside("coffee", pages=3)
     whisky_posts = scrape_dcinside("whiskey", pages=3)
     hyang_posts = scrape_dcinside("hyang", pages=3)
     eomisae = scrape_eomisae()
     ppomppu = scrape_ppomppu()
+    kla_news = scrape_kla_news()
+    prev_kla = prev.get("klaNews") or base.get("klaNews", [])
 
     # 수집이 하나도 안 된 경우 기존 데이터 유지 (실패 시 덮어쓰기 방지)
-    if not (coffee_posts or whisky_posts or hyang_posts or eomisae or ppomppu):
+    if not (coffee_posts or whisky_posts or hyang_posts or eomisae or ppomppu or kla_news):
         print("[WARN] No live posts fetched; keeping base snapshot.")
-        base["snapshotDate"] = TODAY
-        json.dump(base, open(OUT_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        fallback = prev if (prev.get("rankings") or prev.get("deals") or prev.get("reviews")) else base
+        fallback["snapshotDate"] = TODAY
+        json.dump(fallback, open(OUT_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         return
 
     rankings = []
@@ -286,11 +360,13 @@ def main():
     top_w = rankings[1]["items"][0]["name"] if len(rankings) > 1 and rankings[1]["items"] else "—"
     top_h = rankings[2]["items"][0]["name"] if len(rankings) > 2 and rankings[2]["items"] else "—"
 
+    final_kla = kla_news if kla_news else prev_kla
+    kla_cnt = sum(len(g.get("items", [])) for g in final_kla)
     result = {
         "snapshotDate": TODAY,
         "title": "커피·위스키 레이더",
         "lede": f"최근 커피 갤러리에서는 {top_c}, 위스키 갤러리에서는 {top_w}, 향수 갤러리에서는 {top_h}이(가) 많이 언급됐어요.",
-        "meta": f"{TODAY} 자동 수집 스냅샷이에요. 커피 {len(coffee_posts)}개, 위스키 {len(whisky_posts)}개, 향수 {len(hyang_posts)}개 글 기준.",
+        "meta": f"{TODAY} 자동 수집 스냅샷이에요. 커피 {len(coffee_posts)}개, 위스키 {len(whisky_posts)}개, 향수 {len(hyang_posts)}개 글 기준" + (f" · 한국도서관협회 {kla_cnt}건." if kla_cnt else "."),
         "rankings": rankings if rankings else base.get("rankings", []),
         "signals": signals if any(s["items"] for s in signals) else base.get("signals", []),
         "deals": [
@@ -300,6 +376,7 @@ def main():
         "roasterGrind": base.get("roasterGrind", []),
         "methodGrind": base.get("methodGrind", []),
         "reviews": reviews if reviews else base.get("reviews", []),
+        "klaNews": final_kla,
     }
 
     with open(OUT_PATH, "w", encoding="utf-8") as f:

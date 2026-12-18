@@ -2,7 +2,7 @@
   "snapshotDate": "2026-12-18",
   "title": "커피·위스키 레이더",
   "lede": "최근 커피 갤러리에서는 SEY(세이), 위스키 갤러리에서는 쿨일라, 향수 갤러리에서는 메종 프란시스 커정이(가) 많이 언급됐어요.",
-  "meta": "2026-12-18 자동 수집 스냅샷이에요. 커피 149개, 위스키 149개, 향수 150개 글 기준.",
+  "meta": "2026-12-18 자동 수집 스냅샷이에요. 커피 149개, 위스키 149개, 향수 150개 글 기준 · 한국도서관협회 35건.",
   "rankings": [
     {
       "title": "☕ 로스터리",
@@ -19,8 +19,8 @@
           "exTitle": "세이 이번달 6백 구독 에스메랄다 파게이 준다고????",
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=810425&page=2",
           "rank": 1,
-          "barAll": 100.0,
-          "barCon": 0.0
+          "barAll": 100,
+          "barCon": 0
         },
         {
           "name": "클라리",
@@ -34,7 +34,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=coffee&no=810438&page=2",
           "rank": 2,
           "barAll": 22.22,
-          "barCon": 0.0
+          "barCon": 0
         },
         {
           "name": "리얼빈",
@@ -67,8 +67,8 @@
           "exTitle": "위나리) #110 쿨일라 2015 11년 WhNa",
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1892126&page=3",
           "rank": 1,
-          "barAll": 100.0,
-          "barCon": 0.0
+          "barAll": 100,
+          "barCon": 0
         },
         {
           "name": "보모어",
@@ -81,8 +81,8 @@
           "exTitle": "보모어 19나 사야겠다",
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1892164&page=2",
           "rank": 2,
-          "barAll": 100.0,
-          "barCon": 0.0
+          "barAll": 100,
+          "barCon": 0
         },
         {
           "name": "카발란",
@@ -96,7 +96,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1892149&page=2",
           "rank": 3,
           "barAll": 66.67,
-          "barCon": 0.0
+          "barCon": 0
         },
         {
           "name": "사쿠라오",
@@ -110,7 +110,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1892125&page=3",
           "rank": 4,
           "barAll": 33.33,
-          "barCon": 0.0
+          "barCon": 0
         },
         {
           "name": "아드벡",
@@ -124,7 +124,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=whiskey&no=1892153&page=2",
           "rank": 5,
           "barAll": 33.33,
-          "barCon": 0.0
+          "barCon": 0
         }
       ]
     },
@@ -143,8 +143,8 @@
           "exTitle": "롯본 커정 팝업",
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657565&page=2",
           "rank": 1,
-          "barAll": 100.0,
-          "barCon": 0.0
+          "barAll": 100,
+          "barCon": 0
         },
         {
           "name": "아무아쥬",
@@ -158,7 +158,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657547&page=2",
           "rank": 2,
           "barAll": 33.33,
-          "barCon": 0.0
+          "barCon": 0
         },
         {
           "name": "바이레도",
@@ -172,7 +172,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657533&page=2",
           "rank": 3,
           "barAll": 33.33,
-          "barCon": 0.0
+          "barCon": 0
         },
         {
           "name": "디올",
@@ -200,7 +200,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657603&page=1",
           "rank": 5,
           "barAll": 16.67,
-          "barCon": 0.0
+          "barCon": 0
         },
         {
           "name": "샤넬",
@@ -214,7 +214,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657605&page=1",
           "rank": 6,
           "barAll": 16.67,
-          "barCon": 0.0
+          "barCon": 0
         },
         {
           "name": "킬리안",
@@ -228,7 +228,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657543&page=2",
           "rank": 7,
           "barAll": 16.67,
-          "barCon": 0.0
+          "barCon": 0
         },
         {
           "name": "루이비통",
@@ -242,7 +242,7 @@
           "exUrl": "https://gall.dcinside.com/mgallery/board/view/?id=hyang&no=657617&page=1",
           "rank": 8,
           "barAll": 16.67,
-          "barCon": 0.0
+          "barCon": 0
         }
       ]
     }
@@ -864,6 +864,312 @@
       "date": "01:42",
       "rec": "1",
       "views": "204"
+    }
+  ],
+  "klaNews": [
+    {
+      "board": "최신 도서관 뉴스",
+      "boardUrl": "https://www.kla.kr/menus/9/boards/2/list?menuIds=1,9",
+      "items": [
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "인천일보",
+          "title": "최승태 하남시의원, “AI시대일수록 비판적 사고력 중요”…‘책 읽는 도시 하남’ 제안",
+          "url": "https://www.incheonilbo.com/news/articleView.html?idxno=1339719",
+          "date": "2026-12-18",
+          "meta": "인천일보 · 2026-12-18"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "충남일보",
+          "title": "이정문 의원, 도서관 서지정보 구축 비용, 서점에 떠넘기는 관행 끊는다",
+          "url": "https://www.chungnamilbo.co.kr/news/articleView.html?idxno=927720",
+          "date": "2026-12-18",
+          "meta": "충남일보 · 2026-12-18"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "KBS뉴스",
+          "title": "구미 형곡동 도서관 화재…인명피해 없어",
+          "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8741614",
+          "date": "2026-12-17",
+          "meta": "KBS뉴스 · 2026-12-17"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "연합뉴스",
+          "title": "하남시 어린이영어도서관 29일 개관…한시적 방문예약제 운영",
+          "url": "https://www.yna.co.kr/view/AKR20261217112100061",
+          "date": "2026-12-17",
+          "meta": "연합뉴스 · 2026-12-17"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "서울특별시",
+          "title": "올겨울 서울의 도서관은 핫하다! 에너지 줄이고 지식은 채우고",
+          "url": "https://mediahub.seoul.go.kr/archives/2020299",
+          "date": "2026-12-17",
+          "meta": "서울특별시 · 2026-12-17"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "경기신문",
+          "title": "첫 도서관 발걸음부터 달랐다…소득 따라 벌어지는 아이들 독서 격차",
+          "url": "https://www.kgnews.co.kr/news/article.html?no=924279",
+          "date": "2026-12-17",
+          "meta": "경기신문 · 2026-12-17"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "파이낸셜투데이",
+          "title": "“3시간마다 AI라고 밝혀라”…국회도서관, 美 주정부 AI 규제 동향 분석",
+          "url": "https://www.ftoday.co.kr/news/articleView.html?idxno=372300",
+          "date": "2026-12-17",
+          "meta": "파이낸셜투데이 · 2026-12-17"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "동양일보",
+          "title": "이정문 의원, 도서관 마크 작업 분리발주 법안 대표발의",
+          "url": "https://www.dynews.co.kr/news/articleView.html?idxno=879038",
+          "date": "2026-12-17",
+          "meta": "동양일보 · 2026-12-17"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "조선비즈",
+          "title": "'300억 기부' 김병주도서관, 명칭 변경 서명운동… 개관도 2028년으로 연기",
+          "url": "https://biz.chosun.com/topics/topics_social/2026/12/17/LNV4YET4Q5DP5ID2U4FYKR5J2Q/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+          "date": "2026-12-17",
+          "meta": "조선비즈 · 2026-12-17"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "연합뉴스TV",
+          "title": "미군에 팔렸던 정도전 문집 '삼봉집' 판목, 50여 년 만에 귀환",
+          "url": "https://www.yonhapnewstv.co.kr/news/AKR202612171411493fd",
+          "date": "2026-12-17",
+          "meta": "연합뉴스TV · 2026-12-17"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "매일일보",
+          "title": "인천도서관, 어린이 명예 사서 8명 배출…1기 활동 마무리",
+          "url": "https://www.m-i.kr/news/articleView.html?idxno=2031729",
+          "date": "2026-12-16",
+          "meta": "매일일보 · 2026-12-16"
+        },
+        {
+          "tag": "최신 도서관 뉴스",
+          "media": "TV조선",
+          "title": "국립중앙도서관, '선세언독' 등 고문헌 281점 구입",
+          "url": "https://news.tvchosun.com/site/data/html_dir/2026/12/16/2026121690097.html",
+          "date": "2026-12-16",
+          "meta": "TV조선 · 2026-12-16"
+        }
+      ]
+    },
+    {
+      "board": "협회소식",
+      "boardUrl": "https://www.kla.kr/menus/7/boards/6/list?menuIds=1,7",
+      "items": [
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "[인사] (공고 제2026-08호)한국도서관협회 계약직 직원 및 연구원 서류전형 합격자 공고",
+          "url": "https://www.kla.kr/boards/6/posts/1114726?menuIds=1,7",
+          "date": "2026-12-17",
+          "meta": "2026-12-17 · 조회 28"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "2026 부산 WLIC 주요 발표자료 및 영상 안내",
+          "url": "https://www.kla.kr/boards/6/posts/1114717?menuIds=1,7",
+          "date": "2026-12-15",
+          "meta": "2026-12-15 · 조회 31"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "[모집] 큰글자책을 원하는 도서관을 찾습니다!(~12/16(수))",
+          "url": "https://www.kla.kr/boards/6/posts/1114692?menuIds=1,7",
+          "date": "2026-12-11",
+          "meta": "2026-12-11 · 조회 306"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "2026년 《도서관문화》 12월호 발간 안내",
+          "url": "https://www.kla.kr/boards/6/posts/1114684?menuIds=1,7",
+          "date": "2026-12-09",
+          "meta": "2026-12-09 · 조회 58"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "[인사] (공고 제2026-08호) 한국도서관협회 계약직 직원 채용 공고 (~12/15 화 17:00)",
+          "url": "https://www.kla.kr/boards/6/posts/1114673?menuIds=1,7",
+          "date": "2026-12-07",
+          "meta": "2026-12-07 · 조회 490"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "2026년 한국도서관협회 회원정보 갱신 및 점검에 따른 협조요청 (~12/18(금))",
+          "url": "https://www.kla.kr/boards/6/posts/1114664?menuIds=1,7",
+          "date": "2026-12-04",
+          "meta": "2026-12-04 · 조회 399"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "[발표] 2027 도서관의 날·도서관주간 공식주제 공모전 당선작 발표 / 기프티콘 지급 이벤트 당첨자 안내",
+          "url": "https://www.kla.kr/boards/6/posts/1114649?menuIds=1,7",
+          "date": "2026-12-03",
+          "meta": "2026-12-03 · 조회 812"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "[안내] 제59회(2027년) 한국도서관상 수상후보자 추천(~2027.01.08.)",
+          "url": "https://www.kla.kr/boards/6/posts/1114647?menuIds=1,7",
+          "date": "2026-12-02",
+          "meta": "2026-12-02 · 조회 258"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "2026 길 위의 인문학·지혜학교 인터뷰집 Vol.3",
+          "url": "https://www.kla.kr/boards/6/posts/1114643?menuIds=1,7",
+          "date": "2026-12-02",
+          "meta": "2026-12-02 · 조회 126"
+        },
+        {
+          "tag": "협회소식",
+          "media": "",
+          "title": "2026 부산 WLIC 국내 도서관 성과 및 국제교류 활성화 사례 설문조사 참여 요청",
+          "url": "https://www.kla.kr/boards/6/posts/1114641?menuIds=1,7",
+          "date": "2026-12-01",
+          "meta": "2026-12-01 · 조회 53"
+        }
+      ]
+    },
+    {
+      "board": "도서관계 소식",
+      "boardUrl": "https://www.kla.kr/menus/8/boards/1/list?menuIds=1,8",
+      "items": [
+        {
+          "tag": "도서관계 소식",
+          "media": "",
+          "title": "국내외 도서관계 동향 (12/14)",
+          "url": "https://www.kla.kr/boards/1/posts/1114711?menuIds=1,8",
+          "date": "2026-12-14",
+          "meta": "2026-12-14 · 조회 63"
+        },
+        {
+          "tag": "도서관계 소식",
+          "media": "",
+          "title": "국내외 도서관계 동향 (12/7)",
+          "url": "https://www.kla.kr/boards/1/posts/1114672?menuIds=1,8",
+          "date": "2026-12-07",
+          "meta": "2026-12-07 · 조회 64"
+        },
+        {
+          "tag": "도서관계 소식",
+          "media": "",
+          "title": "국내외 도서관계 동향 (12/1)",
+          "url": "https://www.kla.kr/boards/1/posts/1114640?menuIds=1,8",
+          "date": "2026-12-01",
+          "meta": "2026-12-01 · 조회 101"
+        },
+        {
+          "tag": "도서관계 소식",
+          "media": "",
+          "title": "국내외 도서관계 동향 (11/23)",
+          "url": "https://www.kla.kr/boards/1/posts/1114516?menuIds=1,8",
+          "date": "2026-11-23",
+          "meta": "2026-11-23 · 조회 138"
+        },
+        {
+          "tag": "도서관계 소식",
+          "media": "",
+          "title": "국내외 도서관계 동향 (11/16)",
+          "url": "https://www.kla.kr/boards/1/posts/1114481?menuIds=1,8",
+          "date": "2026-11-16",
+          "meta": "2026-11-16 · 조회 146"
+        },
+        {
+          "tag": "도서관계 소식",
+          "media": "",
+          "title": "[아이들과미래재단] KB창작동화집 「동화는 내 친구 35호」 배분 신청 안내",
+          "url": "https://www.kla.kr/boards/1/posts/1114470?menuIds=1,8",
+          "date": "2026-11-13",
+          "meta": "2026-11-13 · 조회 105"
+        },
+        {
+          "tag": "도서관계 소식",
+          "media": "",
+          "title": "국내외 도서관계 동향 (11/11)",
+          "url": "https://www.kla.kr/boards/1/posts/1114459?menuIds=1,8",
+          "date": "2026-11-11",
+          "meta": "2026-11-11 · 조회 167"
+        },
+        {
+          "tag": "도서관계 소식",
+          "media": "",
+          "title": "[국립중앙도서관] 2027년 문화예술기관 소장자료 디지털화 사업 참여기관 수요조사",
+          "url": "https://www.kla.kr/boards/1/posts/1114452?menuIds=1,8",
+          "date": "2026-11-10",
+          "meta": "2026-11-10 · 조회 69"
+        }
+      ]
+    },
+    {
+      "board": "성명서·입장문",
+      "boardUrl": "https://www.kla.kr/menus/10/boards/3/list?menuIds=1,10",
+      "items": [
+        {
+          "tag": "성명서·입장문",
+          "media": "",
+          "title": "공공도서관 자료구입비 삭감 철회와 안정적 예산 확보를 위한 연대성명서 (2026.11.25.)",
+          "url": "https://www.kla.kr/boards/3/posts/1114611?menuIds=1,10",
+          "date": "2026-11-25",
+          "meta": "2026-11-25 · 조회 731"
+        },
+        {
+          "tag": "성명서·입장문",
+          "media": "",
+          "title": "대출데이터를 활용한 작가 지원 제도 추진은 즉각 중단되어야 합니다",
+          "url": "https://www.kla.kr/boards/3/posts/1113804?menuIds=1,10",
+          "date": "2026-07-13",
+          "meta": "2026-07-13 · 조회 782"
+        },
+        {
+          "tag": "성명서·입장문",
+          "media": "",
+          "title": "지역 문화 생태계 파트너인 도서관과 지역서점의 상생을 위한 정책을 촉구합니다",
+          "url": "https://www.kla.kr/boards/3/posts/1113485?menuIds=1,10",
+          "date": "2026-05-15",
+          "meta": "2026-05-15 · 조회 548"
+        },
+        {
+          "tag": "성명서·입장문",
+          "media": "",
+          "title": "국가도서관위원회 소속을 변경하는 도서관법 개정을 즉각 철회하라",
+          "url": "https://www.kla.kr/boards/3/posts/1113108?menuIds=1,10",
+          "date": "2026-03-19",
+          "meta": "2026-03-19 · 조회 1,729"
+        },
+        {
+          "tag": "성명서·입장문",
+          "media": "",
+          "title": "군포시 「공공도서관 역사왜곡자료 관리 및 이용 안내 조례」의 즉각적인 폐기 요구와 도서관 지적자유 수호를 위한 성명서",
+          "url": "https://www.kla.kr/boards/3/posts/1112876?menuIds=1,10",
+          "date": "2025-12-22",
+          "meta": "2025-12-22 · 조회 1,573"
+        }
+      ]
     }
   ]
 }

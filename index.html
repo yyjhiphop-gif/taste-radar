@@ -18,6 +18,7 @@
     --whisky:#0F7C7C; --perfume:#8A4E7A;
     --amber:#B36824; --amber-bg:#FDF6EC; --amber-line:#EED8BC;
     --ice:#1E607A; --ice-bg:#ECF4F8; --ice-line:#C5DCE7;
+    --lib:#35567E; --lib-bg:#EEF3F8; --lib-line:#C6D4E4;
     --ok:#237A48; --warn:#A83828; --warn-bg:#FBECE9;
     --grey:#D4D1C9;
     --shadow-sm:0 1px 2px rgba(24,27,29,.04), 0 4px 12px rgba(24,27,29,.03);
@@ -131,6 +132,10 @@
   .tag.g-coffee{border-color:var(--coffee-line);color:var(--coffee);background:var(--coffee-bg)}
   .tag.g-whisky{border-color:var(--teal-line);color:var(--whisky);background:var(--teal-bg)}
   .tag.g-perfume{border-color:#DFC6D8;color:var(--perfume);background:#F9F1F6}
+  .tag.g-kla{border-color:var(--lib-line);color:var(--lib);background:var(--lib-bg)}
+  .kla-more{font-size:12px;font-weight:600;color:var(--lib);text-decoration:none;white-space:nowrap}
+  .kla-more:hover{text-decoration:underline}
+  .kla-grid.single{grid-template-columns:1fr}
   .card.warn{border-color:#E8C9C3}
   .card.warn h3{color:var(--warn)}
 
@@ -524,6 +529,7 @@
     <a href="#r-deals">💸 오늘의 핫딜</a>
     <a href="#r-grind">⚙️ 케울 분쇄 표</a>
     <a href="#r-reviews">📝 추천 많은 리뷰</a>
+    <a href="#r-kla">📚 도서관협회 뉴스</a>
     <a href="https://whrv.sytes.net/" target="_blank" rel="noopener" class="ext">🥃 위스키 리뷰 검색기 ↗</a>
   </div>
 
@@ -699,6 +705,19 @@
         </table>
       </div>
     </div>
+  </div>
+
+  <div class="rsec" id="r-kla">
+    <h2>📚 한국도서관협회 소식 <a href="https://www.kla.kr/" target="_blank" rel="noopener" class="kla-more" style="margin-left:auto">kla.kr 바로가기 ↗</a></h2>
+    <p class="sub">한국도서관협회(KLA)의 최신 도서관 뉴스·협회소식·도서관계 소식·성명서를 매일 오전 9시·낮 12시(KST) 자동 수집해요. <b>☆ 담기</b>로 관심 기사를 보관함에 모아 둘 수 있습니다.</p>
+    <div class="seg" id="segKla" role="group" aria-label="도서관협회 게시판 선택" style="margin-bottom:12px">
+      <button type="button" data-kb="" aria-pressed="true">전체</button>
+      <button type="button" data-kb="최신 도서관 뉴스" aria-pressed="false">최신 뉴스</button>
+      <button type="button" data-kb="협회소식" aria-pressed="false">협회소식</button>
+      <button type="button" data-kb="도서관계 소식" aria-pressed="false">도서관계 소식</button>
+      <button type="button" data-kb="성명서·입장문" aria-pressed="false">성명서</button>
+    </div>
+    <div class="two kla-grid" id="klaGrid"></div>
   </div>
 </section>
 
@@ -2674,7 +2693,8 @@ const DEFAULT_KDC = [
   {no:'573.94', name:'차',             color:'#4F7A3A', tags:'#차 #tea'},
   {no:'573.4',  name:'양조주',         color:'#8C5F12', tags:'#맥주 #전통주'},
   {no:'573.2',  name:'과일주',         color:'#8E2F4B', tags:'#와인 #wine'},
-  {no:'816',    name:'일기·서간·기행', color:'#B5485D', tags:'#기록 #추억 #일상'}
+  {no:'816',    name:'일기·서간·기행', color:'#B5485D', tags:'#기록 #추억 #일상'},
+  {no:'020',    name:'도서관·문헌정보', color:'#35567E', tags:'#도서관 #한국도서관협회'}
 ];
 let KDC = store.get('archive.kdc', DEFAULT_KDC);
 
@@ -2685,6 +2705,9 @@ function findKdc(no){
     const kn = String(k.no).trim();
     if(kn === no) return k;
     if(no.startsWith(kn) && (!best || kn.length > String(best.no).length)) best = k;
+  }
+  if(!best){
+    best = DEFAULT_KDC.find(k => String(k.no).trim() === no) || null;
   }
   return best;
 }
@@ -2965,6 +2988,9 @@ function renderRadar(){
 
   // 추천 많은 리뷰
   renderReviews();
+
+  // 한국도서관협회 소식
+  renderKlaNews();
 }
 
 function renderBuySignals(){
@@ -3028,6 +3054,45 @@ $$('#segBuy button').forEach(b => b.onclick = () => {
 $$('#segRev button').forEach(b => b.onclick = () => {
   $$('#segRev button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   revFilter = b.dataset.rg; renderReviews();
+});
+
+let klaFilter = '';
+function renderKlaNews(){
+  const grid = $('#klaGrid');
+  if(!grid) return;
+  const groups = RADAR.klaNews || [];
+  const filtered = klaFilter ? groups.filter(g => g.board === klaFilter) : groups;
+  grid.classList.toggle('single', Boolean(klaFilter));
+  grid.innerHTML = '';
+  if(!filtered.length){
+    grid.classList.add('single');
+    grid.innerHTML = `<div class="card"><p class="muted" style="margin:0;text-align:center;padding:18px 8px">아직 불러온 한국도서관협회 소식이 없어요. 상단 <b>최신 동기화</b>를 누르거나 <a href="https://www.kla.kr/" target="_blank" rel="noopener" class="kla-more">kla.kr 바로가기 ↗</a></p></div>`;
+    return;
+  }
+  filtered.forEach(g => {
+    const items = klaFilter ? (g.items || []) : (g.items || []).slice(0, 8);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<h3><span>${esc(g.board)} <small>${(g.items||[]).length}건</small></span>${g.boardUrl ? `<a href="${esc(g.boardUrl)}" target="_blank" rel="noopener" class="kla-more">더보기 ↗</a>` : ''}</h3><ul class="nlist"></ul>`;
+    const ul = card.querySelector('ul');
+    items.forEach(it => {
+      const li = document.createElement('li');
+      const badge = it.media || (it.tag === '최신 도서관 뉴스' ? '뉴스' : it.tag);
+      li.innerHTML = `<div class="item-main"><span class="tag g-kla">${esc(badge)}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="m">${esc(it.meta || it.date || '')}</span></div><button type="button" class="btn-arch">☆ 담기</button>`;
+      bindArchiveBtn(li.querySelector('.btn-arch'), {
+        kind: 'kla', kdc: '020', name: it.title, brand: '', sub: `한국도서관협회 · ${g.board}`,
+        date: it.date || RADAR.snapshotDate, place: it.media ? `한국도서관협회 (${it.media})` : '한국도서관협회',
+        note: it.meta || '', tags: `도서관협회,${g.board}`,
+        url: it.url, sourceLabel: `한국도서관협회 · ${g.board}`
+      });
+      ul.appendChild(li);
+    });
+    grid.appendChild(card);
+  });
+}
+$$('#segKla button').forEach(b => b.onclick = () => {
+  $$('#segKla button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  klaFilter = b.dataset.kb; renderKlaNews();
 });
 
 function whrvUrl(q){
@@ -3661,7 +3726,7 @@ function parseRadarHTML(htmlText, fileName){
   }) : RADAR.methodGrind;
 
   if(!rankings.length && !deals.length && !reviews.length) return null;
-  return {snapshotDate, title:'커피·위스키 레이더', lede, meta, rankings, signals, deals, roasterGrind, methodGrind, reviews};
+  return {snapshotDate, title:'커피·위스키 레이더', lede, meta, rankings, signals, deals, roasterGrind, methodGrind, reviews, klaNews: RADAR.klaNews || []};
 }
 
 async function handleRadarFile(file){
@@ -3671,7 +3736,7 @@ async function handleRadarFile(file){
     let parsed = null;
     if(/\.json$/i.test(file.name)){
       const obj = JSON.parse(txt);
-      if(obj && (obj.rankings || obj.deals || obj.reviews)) parsed = obj;
+      if(obj && (obj.rankings || obj.deals || obj.reviews || obj.klaNews)) parsed = obj;
     }else{
       parsed = parseRadarHTML(txt, file.name);
     }
@@ -4104,7 +4169,7 @@ const TASTE_DICT = [
   {k:'레더·인센스', cat:'perfume', re:/레더|가죽|인센스|우드|oud|오우드/i},
   {k:'그린·티(차)', cat:'perfume', re:/그린|허브|무화과|피그|블랙티|마차|홍차|녹차/i},
 ];
-const NOISE_TAGS = new Set(['레이더','트렌드','리뷰','핫딜','커피','위스키','향수','분쇄도','케울','레시피','살 때 참고','어미새','뽐뿌','기타','일상']);
+const NOISE_TAGS = new Set(['레이더','트렌드','리뷰','핫딜','커피','위스키','향수','분쇄도','케울','레시피','살 때 참고','어미새','뽐뿌','기타','일상','도서관협회','최신 도서관 뉴스','협회소식','도서관계 소식','성명서·입장문']);
 
 function numPrice(v){
   const n = Number(String(v||'').replace(/[^\d.]/g,''));
@@ -4126,13 +4191,14 @@ function inferKind(it){
   return 'manual';
 }
 function kindLabel(k){
-  return {rank:'이름 순위', signal:'살 때 참고', deal:'핫딜', review:'리뷰', grind:'케울 분쇄 표', manual:'직접 기록'}[k] || '기타';
+  return {rank:'이름 순위', signal:'살 때 참고', deal:'핫딜', review:'리뷰', grind:'케울 분쇄 표', kla:'도서관협회', manual:'직접 기록'}[k] || '기타';
 }
 function catOfItem(it){
   const c = String(it.kdc||'');
   if(c.startsWith('573.93')) return 'coffee';
   if(c.startsWith('573.5')) return 'whisky';
   if(c.startsWith('594')) return 'perfume';
+  if(c.startsWith('020')) return 'lib';
   if(c.startsWith('816')) return 'daily';
   return 'other';
 }
@@ -4142,6 +4208,7 @@ function computeTasteProfile(items){
     coffee: {key:'coffee', label:'커피', color:'var(--coffee)', count:0},
     whisky: {key:'whisky', label:'위스키', color:'var(--whisky)', count:0},
     perfume: {key:'perfume', label:'향수', color:'var(--perfume)', count:0},
+    lib: {key:'lib', label:'도서관', color:'var(--lib)', count:0},
     daily: {key:'daily', label:'일상·핫딜', color:'#8C9296', count:0},
     other: {key:'other', label:'기타', color:'#B9B6AE', count:0},
   };
@@ -4478,7 +4545,7 @@ function renderArchive(){
 
   // 분류 필터 버튼
   const af = $('#archFilter'); af.innerHTML = '';
-  const opts = [['','전체'], ['573.93','커피'], ['573.5','위스키'], ['594','향수'], ['816','일상·핫딜']];
+  const opts = [['','전체'], ['573.93','커피'], ['573.5','위스키'], ['594','향수'], ['020','도서관'], ['816','일상·핫딜']];
   opts.forEach(([v, label]) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
     b.setAttribute('aria-pressed', String(archFilter === v));
@@ -4710,7 +4777,7 @@ async function syncHostedRadar(silent){
     const resp = await fetch(url.toString(), {cache:'no-store'});
     if(!resp.ok) throw new Error('HTTP ' + resp.status);
     const obj = await resp.json();
-    if(obj && (obj.rankings || obj.deals || obj.reviews)){
+    if(obj && (obj.rankings || obj.deals || obj.reviews || obj.klaNews)){
       RADAR = obj;
       store.set('radar.data', RADAR);
       renderRadar();
