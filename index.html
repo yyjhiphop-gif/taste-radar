@@ -12,52 +12,59 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Serif+KR:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1A1D1F; --sub:#5C6366; --line:#DEDCD6; --bg:#F6F5F1; --card:#FFFFFF;
-    --teal:#0F7C7C; --teal-d:#0B5E5E; --teal-bg:#EAF4F4;
-    --coffee:#8A5A3C; --whisky:#0F7C7C; --perfume:#8A4E7A;
-    --ok:#2E7D4F; --warn:#A33A2A; --warn-bg:#FBEDEA;
-    --grey:#D2D0C9;
+    --ink:#181B1D; --sub:#5A6166; --muted:#7C8388; --line:#E4E1D9; --line-soft:#EFECE6; --bg:#F5F3EE; --card:#FFFFFF;
+    --teal:#0F7C7C; --teal-d:#0A5C5C; --teal-bg:#EBF5F5; --teal-line:#C4DFDF;
+    --coffee:#8A5636; --coffee-d:#6B4025; --coffee-bg:#FAF2EC; --coffee-line:#E6D2C3;
+    --whisky:#0F7C7C; --perfume:#8A4E7A;
+    --amber:#B36824; --amber-bg:#FDF6EC; --amber-line:#EED8BC;
+    --ice:#1E607A; --ice-bg:#ECF4F8; --ice-line:#C5DCE7;
+    --ok:#237A48; --warn:#A83828; --warn-bg:#FBECE9;
+    --grey:#D4D1C9;
+    --shadow-sm:0 1px 2px rgba(24,27,29,.04), 0 4px 12px rgba(24,27,29,.03);
+    --shadow-md:0 2px 6px rgba(24,27,29,.06), 0 12px 28px rgba(24,27,29,.06);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);font-size:14.5px;line-height:1.5}
-  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 20px}
+  body{margin:0;font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:11px 20px;box-shadow:0 1px 0 rgba(24,27,29,.02)}
   .hdr-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .brand h1{margin:0;font-size:17px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap}
+  .brand h1{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-0.025em;white-space:nowrap}
   .brand h1 span{color:var(--teal)}
-  .snap-badge{font-size:11.5px;font-family:'IBM Plex Mono',monospace;background:var(--teal-bg);color:var(--teal-d);border:1px solid #C6DFDF;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .snap-badge{font-size:11.5px;font-family:'IBM Plex Mono',monospace;background:var(--teal-bg);color:var(--teal-d);border:1px solid var(--teal-line);border-radius:999px;padding:2px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
   nav{display:flex;gap:6px;flex-wrap:wrap}
-  nav button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
-  nav button:hover{border-color:var(--teal)}
-  nav button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
-  .cnt-badge{font-size:11px;font-weight:700;background:#EEF2F2;color:var(--teal-d);border-radius:999px;padding:1px 6px}
+  nav button{border:1px solid transparent;background:transparent;color:var(--sub);padding:7px 13px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
+  nav button:hover{background:#F1EFEA;color:var(--ink)}
+  nav button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(15,124,124,.24)}
+  .cnt-badge{font-size:11px;font-weight:700;background:#E8EFEF;color:var(--teal-d);border-radius:999px;padding:1px 6px;font-variant-numeric:tabular-nums}
   nav button.on .cnt-badge{background:rgba(255,255,255,0.25);color:#fff}
 
-  main{padding:20px;max-width:1360px;margin:0 auto}
+  main{padding:22px 20px 36px;max-width:1360px;margin:0 auto}
   section.tab{display:none}
   section.tab.on{display:block}
 
   /* 공통 패널 & 버튼 */
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:7px;font:inherit;font-size:13.5px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
-  .btn:hover{border-color:var(--teal)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;box-shadow:var(--shadow-sm)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+  .btn:hover{border-color:#BFBBAE;background:#FAF9F6}
   .btn:disabled{opacity:.45;cursor:not-allowed}
-  .btn.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
-  .btn.pri:hover{background:var(--teal-d)}
+  .btn.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700;box-shadow:0 1px 4px rgba(15,124,124,.2)}
+  .btn.pri:hover{background:var(--teal-d);border-color:var(--teal-d)}
   .btn.danger{color:var(--warn);border-color:#E7C3BD}
   .btn.danger:hover{background:var(--warn-bg);border-color:var(--warn)}
-  .btn.sm{padding:4px 9px;min-height:28px;font-size:12px;border-radius:6px}
-  .btn-arch{border:1px solid #C6DFDF;background:var(--teal-bg);color:var(--teal-d);font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s}
+  .btn.sm{padding:4px 10px;min-height:29px;font-size:12px;border-radius:7px}
+  .btn-arch{border:1px solid var(--teal-line);background:var(--teal-bg);color:var(--teal-d);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s;display:inline-flex;align-items:center;gap:3px}
   .btn-arch:hover{background:var(--teal);border-color:var(--teal);color:#fff}
-  .btn-arch.saved{background:#EAF6EE;border-color:#BFE0C9;color:var(--ok)}
+  .btn-arch.saved{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+  .btn-arch.saved:hover{background:#F5E5CF;border-color:#D7AD7C;color:#7D4412}
 
-  h2{margin:0 0 6px;font-size:17px;font-weight:700;letter-spacing:-0.01em}
-  h2 small{font-weight:400;color:var(--sub);font-size:12.5px;margin-left:6px}
-  h3{margin:0 0 10px;font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  h2{margin:0 0 6px;font-size:18.5px;font-weight:800;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  h2 small{font-weight:400;color:var(--sub);font-size:12.5px}
+  .sec-tag{font-size:11.5px;font-weight:600;color:var(--coffee-d);background:var(--coffee-bg);border:1px solid var(--coffee-line);border-radius:999px;padding:2px 9px;letter-spacing:0}
+  h3{margin:0 0 11px;font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;letter-spacing:-0.01em}
   h3 small{color:var(--sub);font-weight:400;font-size:12px}
-  .sub{color:var(--sub);font-size:13px;margin:0 0 10px}
+  .sub{color:var(--sub);font-size:13px;margin:0 0 12px;line-height:1.5}
   .hint{font-size:12.5px;color:var(--sub);margin:6px 0 0;line-height:1.5}
   .warn-text{color:var(--warn)}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -66,69 +73,207 @@
   .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
   .four{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
   .kpi-row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-sm)}
   .kpi .k{font-size:12px;color:var(--sub)}
-  .kpi .v{font-size:22px;font-weight:900;margin-top:2px;font-family:'IBM Plex Mono','Noto Sans KR',sans-serif}
+  .kpi .v{font-size:22px;font-weight:900;margin-top:2px;font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums}
 
-  label{font-size:12.5px;color:var(--sub);display:block;margin-bottom:4px}
-  input[type=text],input[type=number],input[type=date],input[type=search],textarea,select{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
-  input:focus,textarea:focus,select:focus{outline:2px solid #9AD0D0;outline-offset:-1px;border-color:var(--teal)}
+  label{font-size:12.5px;color:var(--sub);display:block;margin-bottom:4px;font-weight:500}
+  input[type=text],input[type=number],input[type=date],input[type=search],textarea,select{width:100%;font:inherit;font-size:14px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,124,124,.14)}
   textarea{resize:vertical}
 
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
-  .seg button{border:0;border-right:1px solid var(--line);background:none;padding:5px 13px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;min-height:32px}
-  .seg button:last-child{border-right:0}
-  .seg button.on,.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+  .seg{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:999px;background:#ECEAE3;flex-wrap:wrap;max-width:100%}
+  .seg button{border:0;background:transparent;padding:5px 13px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:500;color:var(--sub);cursor:pointer;min-height:30px;transition:all .15s;white-space:nowrap}
+  .seg button:hover{color:var(--ink)}
+  .seg button.on,.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(24,27,29,.12)}
 
   /* ================= 레이더 탭 ================= */
-  .radar-hero{background:linear-gradient(135deg,#FFFFFF 0%,#F0F7F7 100%);border:1px solid #D3E1E1;border-radius:14px;padding:20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-  .radar-hero .lede{font-size:18px;font-weight:500;margin:0 0 6px;max-width:60ch;line-height:1.5;word-break:keep-all}
-  .radar-hero .meta{color:var(--sub);font-size:12.5px;margin:0}
-  .quick-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
-  .quick-nav a{font-size:12.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px}
-  .quick-nav a:hover{border-color:var(--teal);color:var(--teal-d)}
-  .rsec{margin-bottom:30px;scroll-margin-top:80px}
+  .radar-hero{
+    background:
+      radial-gradient(circle at 100% 0%, rgba(15,124,124,0.11) 0%, transparent 48%),
+      radial-gradient(circle at 0% 100%, rgba(138,86,54,0.06) 0%, transparent 44%),
+      #FFFFFF;
+    border:1px solid #D5E2E2;border-radius:16px;padding:24px;margin-bottom:18px;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;
+    box-shadow:var(--shadow-sm);
+  }
+  .radar-hero .lede{font-size:18.5px;font-weight:700;margin:0 0 8px;max-width:58ch;line-height:1.48;letter-spacing:-0.015em;word-break:keep-all}
+  .radar-hero .meta{color:var(--sub);font-size:12.5px;margin:0;line-height:1.5}
+  .quick-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .quick-nav a{font-size:12.5px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;box-shadow:0 1px 2px rgba(24,27,29,.03);transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+  .quick-nav a:hover{border-color:var(--teal-line);background:var(--teal-bg);color:var(--teal-d)}
+  .rsec{margin-bottom:38px;scroll-margin-top:80px}
   .key{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-bottom:10px}
-  .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
-  ol.rank{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .rank li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:4px 8px;align-items:center}
-  .rank .n{color:var(--sub);font-size:12px;text-align:right;font-family:'IBM Plex Mono',monospace}
+  .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+  ol.rank{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .rank li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-variant-numeric:tabular-nums}
+  .rank .n{color:var(--muted);font-size:12px;text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500}
+  .rank li:nth-child(-n+3) .n{color:var(--teal-d);font-weight:700}
   .rank .nm{font-weight:700;overflow-wrap:anywhere;min-width:0}
   .rank .nm em{font-style:normal;font-weight:400;color:var(--sub);font-size:11.5px;margin-left:5px}
   .rank .vrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);white-space:nowrap}
   .rank .vrow b{color:var(--ink)}
   .up{color:var(--ok);font-weight:700}.down{color:var(--sub)}
-  .bar{grid-column:2/4;height:6px;border-radius:3px;background:#EAE9E4;position:relative;overflow:hidden}
-  .bar span{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
-  .bar .all{background:var(--grey)}.bar .con{background:var(--teal)}
+  .bar{grid-column:2/4;height:7px;border-radius:999px;background:#ECEAE4;position:relative;overflow:hidden}
+  .bar span{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+  .bar .all{background:var(--grey)}.bar .con{background:linear-gradient(90deg,var(--teal) 0%,#149B9B 100%)}
   .rank .ex{grid-column:2/4;font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rank .ex a{color:inherit;text-decoration:none}.rank .ex a:hover{text-decoration:underline;color:var(--teal-d)}
 
   ul.sig,ul.nlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-  .sig li,.nlist li{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:9px;border-bottom:1px dashed #EAE8E3}
+  .sig li,.nlist li{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
   .sig li:last-child,.nlist li:last-child{border-bottom:0;padding-bottom:0}
   .item-main{min-width:0;flex:1}
-  .item-main a{color:var(--ink);text-decoration:none;font-weight:500;line-height:1.38}
+  .item-main a{color:var(--ink);text-decoration:none;font-weight:500;line-height:1.4}
   .item-main a:hover{text-decoration:underline;color:var(--teal-d)}
-  .m{display:block;color:var(--sub);font-size:11.5px;margin-top:2px}
-  .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:5px;color:var(--sub);background:#FAFAF7;vertical-align:1px}
-  .tag.g-coffee{border-color:#DFC9BA;color:var(--coffee);background:#FAF3EE}
-  .tag.g-whisky{border-color:#BFDADA;color:var(--whisky);background:#EEF6F6}
+  .m{display:block;color:var(--sub);font-size:11.5px;margin-top:2px;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-right:5px;color:var(--sub);background:#FAFAF7;vertical-align:1px}
+  .tag.g-coffee{border-color:var(--coffee-line);color:var(--coffee);background:var(--coffee-bg)}
+  .tag.g-whisky{border-color:var(--teal-line);color:var(--whisky);background:var(--teal-bg)}
   .tag.g-perfume{border-color:#DFC6D8;color:var(--perfume);background:#F9F1F6}
+  .card.warn{border-color:#E8C9C3}
   .card.warn h3{color:var(--warn)}
 
-  .conv{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0;background:var(--teal-bg);border-color:#C6DFDF}
-  .conv input{width:5.5em;text-align:center;font-weight:700}
-  .conv b.out{font-family:'IBM Plex Mono','Noto Sans KR',serif;font-size:17px;color:var(--teal-d)}
-  .conv p{flex-basis:100%;margin:0;color:var(--sub);font-size:12px}
+  /* ================= 케울 기준 분쇄 표 ================= */
+  .grind-subhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:16px 0 10px}
+  .grind-subhead h3{margin:0;font-size:15.5px;font-weight:800}
+  .grind-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .chip-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .chip-btn{border:1px solid var(--line);background:#fff;color:var(--sub);padding:5px 12px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;min-height:31px;transition:all .15s;white-space:nowrap}
+  .chip-btn:hover{border-color:#C7BEB2;color:var(--ink)}
+  .chip-btn.on{background:var(--coffee);border-color:var(--coffee);color:#fff;font-weight:700;box-shadow:0 2px 6px rgba(138,86,54,.22)}
+  .grind-controls-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+  .grind-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,355px),1fr));gap:14px}
+  .g-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0}
+  .g-card:hover{border-color:#CFC6B9;box-shadow:var(--shadow-md);transform:translateY(-1px)}
+  .g-card.is-base{background:linear-gradient(180deg,#F3F9F9 0%,#FFFFFF 55%);border-color:var(--teal-line)}
+  .g-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .g-title-wrap{min-width:0;flex:1}
+  .g-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px;align-items:center}
+  .g-mtag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid transparent;line-height:1.25}
+  .g-mtag.ice{background:var(--ice-bg);color:var(--ice);border-color:var(--ice-line)}
+  .g-mtag.drip{background:var(--coffee-bg);color:var(--coffee-d);border-color:var(--coffee-line)}
+  .g-mtag.base{background:var(--teal);color:#fff}
+  .g-mtag.est{background:#F3F1EC;color:var(--sub);border-color:var(--line);font-weight:600}
+  .g-roaster{font-size:15.5px;font-weight:800;letter-spacing:-0.015em;line-height:1.28;color:var(--ink)}
+  .g-recipe{font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.35}
+
+  .g-dials{display:flex;gap:8px;flex-wrap:wrap}
+  .g-dial-box{flex:1 1 130px;min-width:0;background:#F7F6F2;border:1px solid #E8E4DA;border-radius:11px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;transition:all .15s}
+  .g-dial-box:hover{border-color:var(--teal-line);background:var(--teal-bg)}
+  .g-dial-box.blend{background:var(--coffee-bg);border-color:var(--coffee-line)}
+  .g-dial-box.blend:hover{border-color:#CFAF97;background:#F5E8DE}
+  .g-dlab{font-size:11px;font-weight:700;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:4px}
+  .g-dial-box.blend .g-dlab{color:var(--coffee-d)}
+  .g-dval{font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-size:22px;font-weight:700;color:var(--teal-d);letter-spacing:-0.025em;line-height:1.18;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .g-dial-box.blend .g-dval{color:var(--coffee-d)}
+  .g-dsub{font-size:11.5px;color:var(--sub);margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 8px;font-variant-numeric:tabular-nums;line-height:1.35}
+  .g-dsub b{color:var(--ink);font-weight:600}
+
+  .g-mini{display:flex;flex-direction:column;gap:4px}
+  .g-mini-track{position:relative;height:6px;border-radius:999px;background:#ECEAE3;overflow:hidden}
+  .g-mini-track::after{content:'';position:absolute;top:0;bottom:0;left:83.333%;width:1px;background:#B7B2A6}
+  .g-mini-bar{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--teal);min-width:6px}
+  .g-mini-bar.blend{background:var(--coffee)}
+  .g-mini-scale{position:relative;height:12px;font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1}
+  .g-mini-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+  .g-mini-scale span:first-child{left:0;transform:none}
+  .g-mini-scale span:last-child{left:100%;transform:translateX(-100%)}
+
+  .g-water{font-size:13px;color:var(--ink);line-height:1.5;display:flex;gap:7px;align-items:flex-start}
+  .g-water .gi{flex-shrink:0;font-size:13px;line-height:1.45;opacity:.85}
+  .g-memo{background:var(--amber-bg);border:1px solid var(--amber-line);border-left:3px solid #D18E47;border-radius:8px;padding:7px 10px;font-size:12.5px;color:#5A3F20;line-height:1.45}
+  .g-src{margin-top:auto;border-top:1px dashed var(--line);padding-top:8px;font-size:12px;color:var(--sub)}
+  .g-src summary{cursor:pointer;font-weight:600;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px;user-select:none}
+  .g-src summary::-webkit-details-marker{display:none}
+  .g-src summary::before{content:'▸';font-size:11px;transition:transform .15s;display:inline-block}
+  .g-src[open] summary::before{transform:rotate(90deg)}
+  .g-src summary:hover{color:var(--teal-d)}
+  .g-src p{margin:6px 0 0;line-height:1.48;color:var(--sub)}
+  .g-empty{grid-column:1/-1;text-align:center;padding:28px 16px;background:#fff;border:1px dashed var(--line);border-radius:12px;color:var(--sub);font-size:13.5px}
+
+  .grind-tbl-dial{font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-weight:700;color:var(--teal-d);font-size:14.5px;font-variant-numeric:tabular-nums;line-height:1.35}
+  .grind-tbl-sub{font-size:11.5px;color:var(--sub);margin-top:2px;font-variant-numeric:tabular-nums}
+
+  /* 변환기 + 추출법 범위 스튜디오 */
+  .grind-studio{margin-top:18px;display:grid;gap:14px}
+  .conv-panel{
+    background:linear-gradient(135deg,#F2F8F8 0%,#FFFFFF 62%,#FAF4EE 100%);
+    border:1px solid var(--teal-line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm);
+  }
+  .conv-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .conv-head h3{margin:0;font-size:15.5px;font-weight:800}
+  .conv-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--teal-line);background:#fff;color:var(--teal-d)}
+  .conv-badge.est{border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber)}
+  .conv-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);gap:14px;align-items:center}
+  .conv-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+  .conv-box.out-box{border-color:var(--teal-line);background:#FAFEFE}
+  .conv-box label{font-size:11.5px;font-weight:700;color:var(--sub);margin:0 0 6px}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .step-btn{width:34px;height:36px;flex-shrink:0;border:1px solid var(--line);background:#F7F6F2;color:var(--ink);border-radius:8px;font-size:17px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .12s;line-height:1}
+  .step-btn:hover{border-color:var(--teal);background:var(--teal-bg);color:var(--teal-d)}
+  .stepper input{width:76px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;padding:5px 6px;min-height:36px;font-variant-numeric:tabular-nums}
+  .stepper .unit{font-size:12.5px;color:var(--sub);white-space:nowrap}
+  .conv-out-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .conv-out-main{font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-size:20px;font-weight:700;color:var(--teal-d);font-variant-numeric:tabular-nums;line-height:1.2}
+  .conv-arrow{font-size:18px;color:var(--teal);font-weight:700;text-align:center;user-select:none}
+  .conv-slider-wrap{margin-top:14px}
+  .conv-slider{width:100%;appearance:none;-webkit-appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,#6D3F26 0%,#A86434 25%,#0F7C7C 55%,#2D6A8E 85%,#3C536B 100%);outline:none;cursor:pointer}
+  .conv-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--teal-d);box-shadow:0 2px 6px rgba(0,0,0,.22);cursor:grab}
+  .conv-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--teal-d);box-shadow:0 2px 6px rgba(0,0,0,.22);cursor:grab}
+  .conv-slider-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+  .conv-slider-labels b{color:var(--ink)}
+  .conv-match{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:12px;color:var(--sub)}
+  .conv-match .mpill{background:#fff;border:1px solid var(--teal-line);color:var(--teal-d);font-weight:600;border-radius:999px;padding:2px 9px;font-size:11.5px}
+  .conv-note{margin:10px 0 0;font-size:12px;color:var(--sub);line-height:1.45}
+
+  .method-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+  .method-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .method-head h3{margin:0;font-size:15.5px;font-weight:800}
+  .method-legend{display:flex;gap:12px;font-size:11.5px;color:var(--sub);flex-wrap:wrap;align-items:center}
+  .method-legend span{display:inline-flex;align-items:center;gap:5px}
+  .method-legend i.ln{display:inline-block;width:2px;height:12px;background:var(--teal-d);border-radius:2px}
+  .method-legend i.turn{display:inline-block;width:0;height:12px;border-left:1.5px dashed #A39D90}
+  .m-ruler{display:grid;grid-template-columns:minmax(155px,205px) minmax(220px,1fr) minmax(140px,170px);gap:14px;align-items:end;padding:0 10px 8px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .m-ticks{position:relative;height:18px;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+  .m-ticks span{position:absolute;bottom:0;transform:translateX(-50%);white-space:nowrap}
+  .m-ticks span.t0{left:0;transform:none}
+  .m-ticks span.t15{left:100%;transform:translateX(-100%)}
+  .m-ticks span.t10{color:var(--ink);font-weight:700}
+  .m-list{display:flex;flex-direction:column}
+  .m-row{display:grid;grid-template-columns:minmax(155px,205px) minmax(220px,1fr) minmax(140px,170px);gap:4px 14px;align-items:center;padding:11px 10px;border-bottom:1px solid var(--line-soft);border-radius:8px;cursor:pointer;transition:background .12s;border-left:3px solid transparent}
+  .m-row:last-child{border-bottom:0}
+  .m-row:hover{background:#FAF9F5}
+  .m-row.hit{background:#EEF7F7;border-left-color:var(--teal)}
+  .m-name{font-weight:700;font-size:13.5px;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .m-turn-badge{font-size:10px;font-weight:700;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:999px;padding:1px 6px;white-space:nowrap}
+  .m-track{position:relative;height:18px;border-radius:999px;background:#F2F0EA;overflow:visible}
+  .m-gridline{position:absolute;top:0;bottom:0;width:1px;background:rgba(24,27,29,.07);pointer-events:none}
+  .m-gridline.turn{width:0;border-left:1.5px dashed #A39D90;background:none;z-index:1}
+  .m-bar{position:absolute;top:3px;bottom:3px;border-radius:999px;z-index:2;min-width:8px;box-shadow:0 1px 2px rgba(24,27,29,.15);transition:filter .15s}
+  .m-row:hover .m-bar{filter:brightness(1.06)}
+  .m-cursor{position:absolute;top:-4px;bottom:-4px;background:rgba(15,124,124,.22);border-left:2px solid var(--teal-d);border-right:2px solid var(--teal-d);z-index:3;pointer-events:none;border-radius:2px;min-width:2px}
+  .m-cursor.pt{border-right:0;background:none}
+  .m-vals{text-align:right;font-variant-numeric:tabular-nums;line-height:1.28}
+  .m-vals .mdial{font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-size:14.5px;font-weight:700;color:var(--teal-d)}
+  .m-vals .msub{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap}
+  .m-desc{grid-column:1/-1;font-size:12px;color:var(--sub);line-height:1.4;margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 12px}
+  .m-desc .mrec{color:#444A4E}
+  .m-desc .mmem{color:var(--muted)}
 
   /* 테이블 */
   .tbl-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse}
-  th{text-align:left;font-weight:600;color:var(--sub);font-size:12px;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-  td{padding:8px;border-bottom:1px solid #ECEAE4;vertical-align:top;font-size:13.5px}
+  th{text-align:left;font-weight:700;color:var(--sub);font-size:12px;padding:9px 10px;border-bottom:1px solid var(--line);background:#F9F8F4;white-space:nowrap}
+  th:first-child{border-radius:8px 0 0 0}
+  th:last-child{border-radius:0 8px 0 0}
+  td{padding:9px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top;font-size:13.5px}
+  tbody tr{transition:background .12s}
+  tbody tr:hover{background:#FAF9F5}
+  tbody tr:last-child td{border-bottom:0}
   td a{color:var(--ink);text-decoration:none}td a:hover{text-decoration:underline;color:var(--teal-d)}
-  .num{text-align:right;white-space:nowrap}
+  .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .big{font-size:15px;font-weight:700;color:var(--teal-d)}
   .strong{font-weight:700}
   .muted{color:var(--sub);font-size:12px}
@@ -159,6 +304,61 @@
   .arch-empty{text-align:center;padding:40px 16px;color:var(--sub)}
   .arch-empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
   td input[type=color]{width:42px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:#fff;cursor:pointer}
+
+  /* ================= 취향 분석 & 보관함 ================= */
+  .taste-panel{
+    background:linear-gradient(135deg,#FFFFFF 0%,#F4F9F9 55%,#FBF6F0 100%);
+    border:1px solid var(--teal-line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow-sm);
+  }
+  .taste-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .taste-head h2{margin:0}
+  .taste-summary{font-size:15.5px;font-weight:500;line-height:1.55;margin:0 0 16px;color:var(--ink);word-break:keep-all;max-width:72ch}
+  .taste-summary b{color:var(--teal-d);font-weight:800}
+  .taste-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .t-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+  .t-card h4{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .t-card h4 small{font-weight:500;color:var(--muted);font-size:11.5px}
+  .cat-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#ECEAE3;gap:1px;margin-bottom:10px}
+  .cat-bar span{display:block;height:100%;min-width:4px;transition:width .25s}
+  .cat-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .cat-legend span{display:inline-flex;align-items:center;gap:5px}
+  .cat-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .cat-legend b{color:var(--ink)}
+  .stat-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+  .st-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#F8F7F3;color:var(--sub);cursor:pointer;transition:all .15s;white-space:nowrap}
+  .st-pill:hover{border-color:#BFB9AC}
+  .st-pill.st-watch{background:var(--ice-bg);border-color:var(--ice-line);color:var(--ice)}
+  .st-pill.st-tried{background:var(--teal-bg);border-color:var(--teal-line);color:var(--teal-d)}
+  .st-pill.st-fav{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+  .st-pill.st-pass{background:#F2F1ED;border-color:#DCD9D0;color:var(--muted)}
+  .kw-cloud{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .kw-chip{border:1px solid var(--line);background:#FAFAF7;color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .15s}
+  .kw-chip:hover{border-color:var(--teal);background:var(--teal-bg);color:var(--teal-d)}
+  .kw-chip.top{background:var(--teal-bg);border-color:var(--teal-line);color:var(--teal-d);font-weight:700;font-size:13px;padding:5px 12px}
+  .kw-chip.c-coffee{background:var(--coffee-bg);border-color:var(--coffee-line);color:var(--coffee-d)}
+  .kw-chip.c-whisky{background:var(--teal-bg);border-color:var(--teal-line);color:var(--teal-d)}
+  .kw-chip.c-perfume{background:#F9F1F6;border-color:#DFC6D8;color:var(--perfume)}
+  .kw-chip em{font-style:normal;font-size:10.5px;opacity:.75;font-family:'IBM Plex Mono',monospace}
+  .t-bars{display:flex;flex-direction:column;gap:8px}
+  .t-brow{display:grid;grid-template-columns:minmax(0,115px) 1fr auto;gap:8px;align-items:center;font-size:12.5px;cursor:pointer;padding:2px 4px;border-radius:6px;transition:background .12s}
+  .t-brow:hover{background:#F7F6F2}
+  .t-brow.noclick{cursor:default}
+  .t-brow.noclick:hover{background:none}
+  .t-blab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+  .t-btrack{height:8px;border-radius:999px;background:#ECEAE3;overflow:hidden}
+  .t-btrack span{display:block;height:100%;border-radius:999px;background:var(--teal);min-width:4px}
+  .t-btrack span.p{background:var(--coffee)}
+  .t-bval{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .price-stats{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--sub);margin-bottom:8px;font-variant-numeric:tabular-nums}
+  .price-stats b{color:var(--ink)}
+  .src-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--sub)}
+  .src-chips span{background:#F6F5F0;border:1px solid var(--line-soft);border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+  .taste-empty{text-align:center;padding:12px 8px;color:var(--sub);font-size:13px;line-height:1.55}
+  .taste-empty b{color:var(--ink)}
+  .arch-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+  .arch-tags span{font-size:10.5px;color:var(--sub);background:#F3F2ED;border-radius:4px;padding:1px 5px}
+  .arch-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .st-select{font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:999px;width:auto;min-height:26px;cursor:pointer}
 
   /* 모달 & 토스트 */
   .modal-bg{position:fixed;inset:0;background:rgba(20,24,26,0.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -194,14 +394,35 @@
     .btn{min-height:42px;padding:9px 13px;font-size:14px}
     .btn.sm{min-height:34px;padding:5px 10px;font-size:12.5px}
     .btn-arch{min-height:30px;padding:4px 9px;font-size:12px}
-    .seg button{min-height:36px;padding:6px 11px;font-size:12.5px}
+    .seg button{min-height:34px;padding:5px 11px;font-size:12px}
     .rank li{grid-template-columns:1.3em minmax(0,1fr);gap:3px 6px}
     .rank .vrow{grid-column:2/3;justify-content:space-between;margin-top:2px}
     .rank .bar,.rank .ex{grid-column:2/3}
+    /* 케울 분쇄 표 모바일 */
+    .grind-grid{grid-template-columns:1fr;gap:11px}
+    .g-card{padding:14px}
+    .g-dval{font-size:20px}
+    .conv-panel,.method-panel{padding:14px;border-radius:13px}
+    .conv-grid{grid-template-columns:1fr;gap:8px}
+    .conv-arrow{transform:rotate(90deg);font-size:16px;line-height:1}
+    .stepper input{min-height:38px;font-size:17px;width:68px}
+    .step-btn{width:38px;height:38px}
+    .conv-out-main{font-size:17.5px}
+    .m-ruler{grid-template-columns:1fr;padding:0 4px 6px}
+    .m-ruler > :first-child,.m-ruler > :last-child{display:none}
+    .m-row{grid-template-columns:1fr auto;gap:8px 10px;padding:11px 6px}
+    .m-name{grid-column:1/2;grid-row:1}
+    .m-vals{grid-column:2/3;grid-row:1}
+    .m-vals .msub{white-space:normal;font-size:10.5px}
+    .m-track{grid-column:1/3;grid-row:2;margin:2px 0}
+    .m-desc{grid-column:1/3;grid-row:3;margin-top:0}
+    .taste-grid{grid-template-columns:1fr}
+    .taste-panel{padding:14px;border-radius:13px}
+    .taste-summary{font-size:14.5px}
     #preview{max-height:58vh}
     /* 아이폰 하단 고정 탭바 */
     .mob-nav{
-      display:grid;grid-template-columns:repeat(5,1fr);
+      display:grid;grid-template-columns:repeat(4,1fr);
       position:fixed;left:0;right:0;bottom:0;z-index:40;
       background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
       border-top:1px solid var(--line);
@@ -237,8 +458,7 @@
     </div>
     <nav aria-label="기능 탭">
       <button type="button" data-tab="radar" class="on">📡 레이더</button>
-      <button type="button" data-tab="card">🃏 카드 만들기</button>
-      <button type="button" data-tab="archive">🗂️ 보관함 <span class="cnt-badge" id="archCount">0</span></button>
+      <button type="button" data-tab="archive">🗂️ 보관함 · 취향 <span class="cnt-badge" id="archCount">0</span></button>
       <button type="button" data-tab="photo">📷 사진 정리</button>
       <button type="button" data-tab="kdc">⚙️ 분류표 · 갱신</button>
     </nav>
@@ -261,16 +481,16 @@
   </div>
 
   <div class="quick-nav" aria-label="바로 가기">
-    <a href="#r-rank">이름 순위</a>
-    <a href="#r-buy">살 때 참고</a>
-    <a href="#r-deals">오늘의 핫딜</a>
-    <a href="#r-grind">케울 분쇄 표</a>
-    <a href="#r-reviews">추천 많은 리뷰</a>
+    <a href="#r-rank">🔥 이름 순위</a>
+    <a href="#r-buy">🛒 살 때 참고</a>
+    <a href="#r-deals">💸 오늘의 핫딜</a>
+    <a href="#r-grind">⚙️ 케울 분쇄 표</a>
+    <a href="#r-reviews">📝 추천 많은 리뷰</a>
   </div>
 
   <div class="rsec" id="r-rank">
     <h2>지금 많이 오르내리는 이름</h2>
-    <p class="sub">지난 30일 글 제목에 이름이 나온 횟수예요. 개념글은 두 배로 쳐서 순서를 매겼고, <b>+ 카드</b>를 누르면 카드 만들기로 바로 담깁니다.</p>
+    <p class="sub">지난 30일 글 제목에 이름이 나온 횟수예요. 개념글은 두 배로 쳐서 순서를 매겼고, <b>☆ 담기</b>를 누르면 화면 이동 없이 보관함에 쌓여 취향 분석에 반영됩니다.</p>
     <div class="key"><span><i style="background:var(--grey)"></i>나온 글</span><span><i style="background:var(--teal)"></i>그중 개념글</span></div>
     <div class="two" id="rankGrid"></div>
   </div>
@@ -289,35 +509,109 @@
 
   <div class="rsec" id="r-deals">
     <h2>오늘의 핫딜</h2>
-    <p class="sub">어미새·뽐뿌 첫 쪽에서 지난 3일 반응이 큰 순서로 12개씩이에요. <b>+ 카드</b>로 가격까지 자동으로 담아 아카이빙하세요.</p>
+    <p class="sub">어미새·뽐뿌 첫 쪽에서 지난 3일 반응이 큰 순서로 12개씩이에요. <b>☆ 담기</b>로 가격·분류까지 보관함에 모아 두세요.</p>
     <div class="two" id="dealGrid"></div>
   </div>
 
   <div class="rsec" id="r-grind">
-    <h2>케울 기준 분쇄 표</h2>
-    <p class="sub">다이얼 숫자 1칸이 10클릭, 1바퀴가 100클릭이에요. 7.0은 70클릭이에요.</p>
-    <h3 style="margin-top:12px">내가 자주 마시는 로스터리</h3>
-    <div class="panel" style="padding:10px 14px">
+    <h2>케울 기준 분쇄 표 <span class="sec-tag">1Zpresso K-Ultra</span></h2>
+    <p class="sub">다이얼 숫자 <b>1칸 = 10클릭</b>, <b>1바퀴 = 100클릭</b>이에요 (예: 7.0 = 70클릭). 다이얼 박스를 누르면 아래 변환기·범위표에 바로 표시됩니다.</p>
+
+    <div class="grind-subhead">
+      <h3>내가 자주 마시는 로스터리 <small id="roasterGrindCnt"></small></h3>
+      <div class="grind-controls-r">
+        <div class="seg" id="segGrindMethod" role="group" aria-label="추출 방식 필터">
+          <button type="button" data-gm="" aria-pressed="true">전체</button>
+          <button type="button" data-gm="tricolate" aria-pressed="false">트리콜레이트</button>
+          <button type="button" data-gm="drip" aria-pressed="false">핸드드립</button>
+        </div>
+        <div class="seg" id="segGrindView" role="group" aria-label="보기 방식">
+          <button type="button" data-gv="card" aria-pressed="true">카드</button>
+          <button type="button" data-gv="table" aria-pressed="false">표</button>
+        </div>
+      </div>
+    </div>
+    <div class="grind-toolbar">
+      <div class="chip-row" id="roasterChips" role="group" aria-label="로스터리 필터"></div>
+    </div>
+
+    <div class="grind-grid" id="roasterGrindCards"></div>
+    <div class="panel" id="roasterGrindTableWrap" style="padding:10px 14px" hidden>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>로스터리</th><th>레시피</th><th class="num">케울 다이얼</th><th class="num">케울 클릭</th><th class="num">코만단테</th><th>물·시간</th><th>근거 / 메모</th><th></th></tr></thead>
+          <thead><tr><th>로스터리 · 레시피</th><th>케울 다이얼 / 클릭</th><th class="num">코만단테</th><th>물·시간</th><th>근거 / 메모</th><th></th></tr></thead>
           <tbody id="roasterGrindBody"></tbody>
         </table>
       </div>
     </div>
-    <div class="card conv">
-      <label for="cmd" style="margin:0;color:var(--ink)"><b>코만단테 클릭</b></label>
-      <input id="cmd" type="number" min="0" max="50" step="1" value="24" inputmode="numeric">
-      <span aria-hidden="true">→</span>
-      <span>케울 <b class="out" id="convOut">—</b></span>
-      <p>코만단테 18~28은 Pouer.Project 분쇄도 변환표를 따랐고, 그 밖은 케울 ≈ 2.65 × 코만단테 + 13 추정이에요. 시작점으로만 쓰세요.</p>
-    </div>
-    <div class="panel" style="padding:10px 14px">
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>추출법</th><th class="num">케울 클릭</th><th class="num">케울 다이얼</th><th class="num">코만단테</th><th>기본 레시피</th><th>메모</th></tr></thead>
-          <tbody id="methodGrindBody"></tbody>
-        </table>
+
+    <div class="grind-studio">
+      <div class="conv-panel">
+        <div class="conv-head">
+          <h3>코만단테 ↔ 케울 변환기</h3>
+          <span class="conv-badge" id="convBadge">Pouer.Project 실측표</span>
+        </div>
+        <div class="conv-grid">
+          <div class="conv-box">
+            <label for="cmd">코만단테 C40</label>
+            <div class="stepper">
+              <button type="button" class="step-btn" id="cmdDec" aria-label="코만단테 1클릭 감소">−</button>
+              <input id="cmd" type="number" min="0" max="50" step="1" value="24" inputmode="numeric">
+              <button type="button" class="step-btn" id="cmdInc" aria-label="코만단테 1클릭 증가">+</button>
+              <span class="unit">클릭</span>
+            </div>
+          </div>
+          <div class="conv-arrow" aria-hidden="true">⇄</div>
+          <div class="conv-box out-box">
+            <label for="kuIn">케울 K-Ultra (클릭 · 다이얼)</label>
+            <div class="conv-out-row">
+              <div class="stepper">
+                <button type="button" class="step-btn" id="kuDec" aria-label="케울 1클릭 감소">−</button>
+                <input id="kuIn" type="number" min="0" max="150" step="1" value="76" inputmode="numeric">
+                <button type="button" class="step-btn" id="kuInc" aria-label="케울 1클릭 증가">+</button>
+                <span class="unit">클릭</span>
+              </div>
+              <b class="conv-out-main" id="convOut">—</b>
+            </div>
+          </div>
+        </div>
+        <div class="conv-slider-wrap">
+          <input type="range" class="conv-slider" id="kuRange" min="0" max="150" step="1" value="76" aria-label="케울 분쇄도 슬라이더">
+          <div class="conv-slider-labels">
+            <span>0.0 곱게</span>
+            <span>5.0</span>
+            <span><b>10.0 (1바퀴)</b></span>
+            <span>15.0 굵게</span>
+          </div>
+        </div>
+        <div class="conv-match" id="convMatch"></div>
+        <p class="conv-note">코만단테 18~28은 Pouer.Project 분쇄도 변환표를 따랐고, 그 밖은 케울 ≈ 2.65 × 코만단테 + 13 추정이에요. 시작점으로만 쓰세요.</p>
+      </div>
+
+      <div class="method-panel">
+        <div class="method-head">
+          <h3>추출법별 분쇄 범위 <small>항목을 누르면 변환기가 맞춰져요</small></h3>
+          <div class="method-legend">
+            <span><i class="ln"></i>현재 변환기 위치</span>
+            <span><i class="turn"></i>10.0 (1바퀴 경계)</span>
+          </div>
+        </div>
+        <div class="m-ruler" aria-hidden="true">
+          <div>추출법</div>
+          <div class="m-ticks">
+            <span class="t0">0</span>
+            <span style="left:13.33%">2</span>
+            <span style="left:26.67%">4</span>
+            <span style="left:40%">6</span>
+            <span style="left:53.33%">8</span>
+            <span class="t10" style="left:66.67%">10</span>
+            <span style="left:80%">12</span>
+            <span style="left:93.33%">14</span>
+            <span class="t15">15</span>
+          </div>
+          <div style="text-align:right">다이얼 · 클릭 · C40</div>
+        </div>
+        <div class="m-list" id="methodGrindChart"></div>
       </div>
     </div>
   </div>
@@ -444,19 +738,28 @@
 <!-- ================= ③ 보관함 ================= -->
 <section class="tab" id="tab-archive">
   <div class="kpi-row" id="archKpis"></div>
+  <div class="taste-panel" id="tastePanel">
+    <div class="taste-head">
+      <h2>내 취향 분석 <small id="tasteMeta"></small></h2>
+      <button type="button" class="btn sm" id="btnCopyTaste">📋 취향 요약 복사</button>
+    </div>
+    <div id="tasteBody"></div>
+  </div>
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-      <h2 style="margin:0">내 아카이브 보관함 <small>브라우저에 자동 저장</small></h2>
+      <h2 style="margin:0">관심 보관함 <small>브라우저에 자동 저장</small></h2>
       <div class="row">
-        <button type="button" class="btn pri sm" id="btnExportTSV">전체 시트용 복사 (TSV)</button>
+        <button type="button" class="btn pri sm" id="btnAddManual">+ 직접 추가</button>
+        <button type="button" class="btn sm" id="btnExportTSV">시트용 복사 (TSV)</button>
         <button type="button" class="btn sm" id="btnExportArchJSON">JSON 백업</button>
         <button type="button" class="btn sm" id="btnImportArchJSON">JSON 복원</button>
         <input type="file" id="fileArchJSON" accept=".json" hidden>
       </div>
     </div>
-    <div class="row" style="margin-bottom:12px">
-      <input type="search" id="archSearch" placeholder="품목명, 한줄평, 장소, 태그 검색…" style="max-width:300px">
-      <div class="seg" id="archFilter"></div>
+    <div class="arch-filters">
+      <input type="search" id="archSearch" placeholder="품목명, 키워드, 한줄평, 태그 검색…" style="max-width:260px">
+      <div class="seg" id="archFilter" aria-label="분류 필터"></div>
+      <div class="seg" id="archStatusFilter" aria-label="상태 필터"></div>
     </div>
     <div id="archListWrap"></div>
   </div>
@@ -529,13 +832,22 @@
     <textarea id="kdcPaste" rows="3" placeholder="시트 '분류표' 탭의 A~D열을 복사해서 붙여넣고 [불러오기]를 누르세요"></textarea>
     <div class="row" style="margin-top:8px"><button type="button" class="btn" id="btnKdcImport">불러오기</button></div>
   </div>
+
+  <div class="panel" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2 style="margin:0;font-size:15.5px">🃏 카드 만들기 도구 <small>보류 중 · 필요할 때만 열기</small></h2>
+        <p class="hint" style="margin:3px 0 0">인스타 피드·스토리용 PNG 카드를 만드는 기존 기능입니다. 나중에 필요할 때 여기서 열 수 있어요.</p>
+      </div>
+      <button type="button" class="btn" id="btnOpenCardTool">카드 도구 열기</button>
+    </div>
+  </div>
 </section>
 </main>
 
 <!-- 아이폰/모바일 하단 탭바 -->
 <nav class="mob-nav" aria-label="모바일 하단 탭">
   <button type="button" data-tab="radar" class="on"><span class="ico">📡</span><span>레이더</span></button>
-  <button type="button" data-tab="card"><span class="ico">🃏</span><span>카드</span></button>
   <button type="button" data-tab="archive"><span class="ico">🗂️</span><span>보관함</span><span class="mbadge" id="archCountMob" hidden>0</span></button>
   <button type="button" data-tab="photo"><span class="ico">📷</span><span>사진</span></button>
   <button type="button" data-tab="kdc"><span class="ico">⚙️</span><span>관리</span></button>
@@ -2278,6 +2590,7 @@ function confirmModal(title, message, onConfirm){
 function switchTab(name){
   $$('nav button').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
   $$('section.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + name));
+  if(name === 'radar' && typeof syncArchiveButtons === 'function') syncArchiveButtons();
   if(name === 'card') refreshCard();
   if(name === 'archive') renderArchive();
   window.scrollTo({top:0, behavior:'instant'});
@@ -2357,6 +2670,114 @@ let RADAR = store.get('radar.data', null) || JSON.parse(JSON.stringify(DEFAULT_R
 let buyFilter = '';
 let revFilter = '커피';
 
+let ARCHIVE = store.get('archive.items', []);
+let archFilter = '';
+let archStatusFilter = '';
+const ARCH_STATUSES = ['관심','시도','최애','패스'];
+function itemStatus(it){
+  if(it && ARCH_STATUSES.includes(it.status)) return it.status;
+  if(it && it.rating !== '' && it.rating !== undefined && !isNaN(parseFloat(it.rating))) return '시도';
+  return '관심';
+}
+function statusCls(st){
+  if(st === '최애') return 'st-fav';
+  if(st === '시도') return 'st-tried';
+  if(st === '패스') return 'st-pass';
+  return 'st-watch';
+}
+function kdcForDeal(tag, title){
+  const hay = `${tag||''} ${title||''}`.toLowerCase();
+  if(/커피|원두|드립|그라인더|로스터|에스프레소|게이샤|디카페인|카누|네스프레소|케울|코만단테|v60|핸드드립|콜드브루/.test(hay)) return '573.93';
+  if(/위스키|싱글몰트|버번|스카치|하이볼|글렌|맥캘란|발베니|라프로익|아드벡|쿨일라|와일드터키|야마자키|카발란|와인|꼬냑|진|럼|탈리스커|조니워커/.test(hay)) return '573.5';
+  if(/향수|오드퍼퓸|오드뚜왈렛|edp|edt|퍼퓸|코롱|디퓨저|딥디크|바이레도|조말론|르라보|크리드|톰포드|이솝|펜할리곤스/.test(hay)) return '594';
+  return '816';
+}
+function archiveKeyFor(p){
+  if(p.archiveKey) return p.archiveKey;
+  if(p.kind === 'rank') return `rank:${(p.name||'').trim()}`;
+  if(p.kind === 'grind') return `grind:${(p.name||'').trim()}::${(p.sub||'').trim()}`;
+  if(p.url) return `url:${p.url.trim()}`;
+  return `item:${(p.name||'').trim()}::${(p.sub||'').trim()}`;
+}
+function findArchiveIndex(key, p){
+  const exact = ARCHIVE.findIndex(x => x.archiveKey && x.archiveKey === key);
+  if(exact >= 0) return exact;
+  if(!p) return -1;
+  if(p.kind !== 'rank' && p.url){
+    const byUrl = ARCHIVE.findIndex(x => x.sourceUrl && x.sourceUrl.trim() === p.url.trim());
+    if(byUrl >= 0) return byUrl;
+  }
+  return ARCHIVE.findIndex(x => x.name === p.name && (p.sub ? x.sub === p.sub : true));
+}
+function isArchived(key, p){ return findArchiveIndex(key, p) >= 0; }
+function updateArchBtnEl(btn, saved){
+  if(!btn) return;
+  btn.classList.toggle('saved', saved);
+  btn.textContent = saved ? '★ 담김' : '☆ 담기';
+  btn.setAttribute('aria-pressed', String(saved));
+}
+function syncArchiveButtons(){
+  $$('.btn-arch[data-akey]').forEach(btn => {
+    const key = btn.dataset.akey;
+    updateArchBtnEl(btn, isArchived(key, {name: btn.dataset.aname||'', sub: btn.dataset.asub||'', url: btn.dataset.aurl||'', kind: btn.dataset.akind||''}));
+  });
+}
+function toggleArchive(payload){
+  const key = archiveKeyFor(payload);
+  const idx = findArchiveIndex(key, payload);
+  if(idx >= 0){
+    const removed = ARCHIVE.splice(idx, 1)[0];
+    saveArchiveState();
+    syncArchiveButtons();
+    if($('#tab-archive').classList.contains('on')) renderArchive();
+    toast(`'${(removed.name||'항목').slice(0,22)}' 보관함에서 뺐어요`);
+    return false;
+  }
+  const regNo = nextRegNo();
+  const k = findKdc(payload.kdc);
+  const item = {
+    id: 'arc_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    archiveKey: key,
+    kind: payload.kind || 'manual',
+    status: '관심',
+    regNo,
+    date: payload.date || RADAR.snapshotDate || ymd(new Date()),
+    kdc: payload.kdc || '',
+    kdcName: k ? k.name : '',
+    callNo: [payload.kdc, regNo].filter(Boolean).join(' / '),
+    sub: payload.sub || '',
+    name: payload.name || '',
+    brand: payload.brand || '',
+    place: payload.place || '',
+    price: payload.price || '',
+    rating: '',
+    note: payload.note || '',
+    tags: payload.tags || '',
+    photo: '',
+    caption: '',
+    sourceUrl: payload.url || '',
+    sourceLabel: payload.sourceLabel || '',
+    savedAt: new Date().toISOString()
+  };
+  ARCHIVE.unshift(item);
+  saveArchiveState();
+  syncArchiveButtons();
+  if($('#tab-archive').classList.contains('on')) renderArchive();
+  toast(`'${(item.name||'항목').slice(0,22)}' 보관함에 담았어요`);
+  return true;
+}
+function bindArchiveBtn(btn, payload){
+  if(!btn) return;
+  const key = archiveKeyFor(payload);
+  btn.dataset.akey = key;
+  btn.dataset.aname = payload.name || '';
+  btn.dataset.asub = payload.sub || '';
+  btn.dataset.aurl = payload.url || '';
+  btn.dataset.akind = payload.kind || '';
+  updateArchBtnEl(btn, isArchived(key, payload));
+  btn.onclick = () => toggleArchive(payload);
+}
+
 function gTagClass(g){
   if(g === '커피') return 'g-coffee';
   if(g === '위스키') return 'g-whisky';
@@ -2434,11 +2855,11 @@ function renderRadar(){
       li.innerHTML = `
         <span class="n">${it.rank}</span>
         <span class="nm">${esc(it.name)}${it.sub ? `<em>${esc(it.sub)}</em>` : ''}</span>
-        <span class="vrow"><span><b>${it.count}</b>개 · 개념 ${it.concept} <span class="${dCls}">${esc(it.delta)}</span></span><button type="button" class="btn-arch">+ 카드</button></span>
+        <span class="vrow"><span><b>${it.count}</b>개 · 개념 ${it.concept} <span class="${dCls}">${esc(it.delta)}</span></span><button type="button" class="btn-arch">☆ 담기</button></span>
         <span class="bar" aria-hidden="true"><span class="all" style="width:${it.barAll}%"></span><span class="con" style="width:${it.barCon}%"></span></span>
         <span class="ex">${it.exTitle ? `“<a href="${esc(it.exUrl)}" target="_blank" rel="noopener">${esc(it.exTitle)}</a>”` : ''}</span>`;
-      li.querySelector('.btn-arch').onclick = () => sendToCard({
-        kdc, name: it.name, sub: it.sub || group.title.replace(/^[^\w가-힣]+/,'').trim(),
+      bindArchiveBtn(li.querySelector('.btn-arch'), {
+        kind: 'rank', kdc, name: it.name, brand: it.name, sub: it.sub || group.title.replace(/^[^\w가-힣]+/,'').trim(),
         date: RADAR.snapshotDate, place: (group.meta||'').split('·')[0].trim(),
         note: it.exTitle ? `${it.exTitle} (30일 ${it.count}회 · 개념 ${it.concept})` : `30일 언급 ${it.count}회`,
         tags: '레이더,트렌드', url: it.exUrl, sourceLabel: `${group.title} #${it.rank} · ${it.name}`
@@ -2460,9 +2881,9 @@ function renderRadar(){
     group.items.forEach(it => {
       const li = document.createElement('li');
       const price = extractPrice(it.title);
-      li.innerHTML = `<div class="item-main"><span class="tag">${esc(it.tag)}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="m">${esc(it.meta)}</span></div><button type="button" class="btn-arch">+ 카드</button>`;
-      li.querySelector('.btn-arch').onclick = () => sendToCard({
-        kdc: '816', name: it.title, sub: `${group.title} 핫딜 · ${it.tag}`,
+      li.innerHTML = `<div class="item-main"><span class="tag">${esc(it.tag)}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="m">${esc(it.meta)}</span></div><button type="button" class="btn-arch">☆ 담기</button>`;
+      bindArchiveBtn(li.querySelector('.btn-arch'), {
+        kind: 'deal', kdc: kdcForDeal(it.tag, it.title), name: it.title, sub: `${group.title} 핫딜 · ${it.tag}`,
         date: parseKoDate(it.meta, RADAR.snapshotDate), place: group.title,
         price, note: it.meta, tags: `핫딜,${group.title},${it.tag}`,
         url: it.url, sourceLabel: `${group.title} 핫딜`
@@ -2473,39 +2894,7 @@ function renderRadar(){
   });
 
   // 케울 분쇄 표
-  const rb = $('#roasterGrindBody'); rb.innerHTML = '';
-  (RADAR.roasterGrind||[]).forEach(r => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td class="strong">${esc(r.roaster)}</td>
-      <td>${esc(r.recipe)}</td>
-      <td class="num big">${esc(r.dial)}</td>
-      <td class="num">${esc(r.clicks)}</td>
-      <td class="num">${esc(r.cmd)}</td>
-      <td>${esc(r.waterTime)}</td>
-      <td class="muted">${esc(r.source)}${r.memo ? `<br><b>메모:</b> ${esc(r.memo)}` : ''}</td>
-      <td><button type="button" class="btn-arch">+ 카드</button></td>`;
-    tr.querySelector('.btn-arch').onclick = () => sendToCard({
-      kdc: '573.93', name: r.roaster, sub: r.recipe,
-      date: RADAR.snapshotDate, place: '홈카페 레시피',
-      note: `케울 ${r.dial} (${r.clicks}) · ${r.waterTime}`,
-      tags: '레시피,케울,분쇄도', sourceLabel: '케울 분쇄 표'
-    });
-    rb.appendChild(tr);
-  });
-
-  const mb = $('#methodGrindBody'); mb.innerHTML = '';
-  (RADAR.methodGrind||[]).forEach(m => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td class="strong">${esc(m.method)}</td>
-      <td class="num">${esc(m.clicks)}</td>
-      <td class="num">${esc(m.dial)}</td>
-      <td class="num">${esc(m.cmd)}</td>
-      <td>${esc(m.recipe)}</td>
-      <td class="muted">${esc(m.memo)}</td>`;
-    mb.appendChild(tr);
-  });
+  renderGrindSection();
 
   // 추천 많은 리뷰
   renderReviews();
@@ -2523,9 +2912,9 @@ function renderBuySignals(){
       const ul = document.createElement('ul'); ul.className = 'sig';
       filtered.forEach(it => {
         const li = document.createElement('li');
-        li.innerHTML = `<div class="item-main"><span class="tag ${gTagClass(it.gallery)}">${esc(it.gallery)}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="m">${esc(it.meta)}</span></div><button type="button" class="btn-arch">+ 카드</button>`;
-        li.querySelector('.btn-arch').onclick = () => sendToCard({
-          kdc: kdcForGallery(it.gallery), name: it.title, sub: `${group.title} · ${it.gallery}`,
+        li.innerHTML = `<div class="item-main"><span class="tag ${gTagClass(it.gallery)}">${esc(it.gallery)}</span><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a><span class="m">${esc(it.meta)}</span></div><button type="button" class="btn-arch">☆ 담기</button>`;
+        bindArchiveBtn(li.querySelector('.btn-arch'), {
+          kind: 'signal', kdc: kdcForGallery(it.gallery), name: it.title, sub: `${group.title} · ${it.gallery}`,
           date: parseKoDate(it.meta, RADAR.snapshotDate), place: `${it.gallery} 갤러리`,
           price: extractPrice(it.title), note: it.meta, tags: `${it.gallery},${group.title}`,
           url: it.url, sourceLabel: `${it.gallery} · ${group.title}`
@@ -2553,11 +2942,11 @@ function renderReviews(){
       <td style="white-space:nowrap">${esc(r.date)}</td>
       <td class="num">${esc(r.rec)}</td>
       <td class="num">${esc(r.views)}</td>
-      <td class="num"><button type="button" class="btn-arch">+ 카드</button></td>`;
-    tr.querySelector('.btn-arch').onclick = () => sendToCard({
-      kdc: kdcForGallery(r.gallery), name: r.brand || r.title, sub: `${r.gallery} 리뷰`,
+      <td class="num"><button type="button" class="btn-arch">☆ 담기</button></td>`;
+    bindArchiveBtn(tr.querySelector('.btn-arch'), {
+      kind: 'review', kdc: kdcForGallery(r.gallery), name: r.brand ? `${r.brand} — ${r.title}` : r.title, brand: r.brand || '', sub: `${r.gallery} 리뷰`,
       date: parseKoDate(r.date, RADAR.snapshotDate), place: `${r.gallery} 갤러리`,
-      note: `${r.title} (추천 ${r.rec} · 조회 ${r.views})`, tags: `${r.gallery},리뷰`,
+      note: `추천 ${r.rec} · 조회 ${r.views}`, tags: `${r.gallery},리뷰`,
       url: r.url, sourceLabel: `${r.gallery} 리뷰`
     });
     body.appendChild(tr);
@@ -2574,20 +2963,364 @@ $$('#segRev button').forEach(b => b.onclick = () => {
   revFilter = b.dataset.rg; renderReviews();
 });
 
-// 코만단테 → 케울 변환기
+// 케울 분쇄 표 & 코만단테 ↔ 케울 변환기
+let grindRoasterFilter = '';
+let grindMethodFilter = '';
+let grindViewMode = 'card';
+let grindCursor = [75, 77];
+const GRIND_MAX_ROASTER = 120;
+const GRIND_MAX_METHOD = 150;
+
+function shortRoasterName(name){
+  const s = String(name||'').trim();
+  if(s.includes('타셋')) return '타셋';
+  if(s.includes('아이덴티티')) return '아이덴티티';
+  if(s.includes('향초')) return '향초';
+  if(s.includes('트리콜레이트 아이스 기본')) return '기본 레시피';
+  return s;
+}
+function grindMethodMeta(r){
+  const txt = `${r.roaster||''} ${r.recipe||''}`;
+  if(txt.includes('트리콜레이트')) return {label:'트리콜레이트', cat:'tricolate', cls:'ice'};
+  if(txt.includes('플랫바텀')) return {label:'플랫바텀', cat:'drip', cls:'drip'};
+  if(txt.includes('네오')) return {label:'하리오 네오', cat:'drip', cls:'drip'};
+  if(txt.includes('오리가미') || txt.includes('스위치')) return {label:'오리가미·스위치', cat:'drip', cls:'drip'};
+  if(txt.includes('V60') || txt.includes('원뿔형')) return {label:'V60·원뿔형', cat:'drip', cls:'drip'};
+  return {label:'핸드드립', cat:'drip', cls:'drip'};
+}
+function numsFromDial(str){
+  const m = String(str||'').match(/\d+(?:\.\d+)?/g);
+  if(!m || !m.length) return null;
+  const a = parseFloat(m[0]) * 10;
+  const b = parseFloat(m[m.length > 1 ? 1 : 0]) * 10;
+  return [Math.min(a,b), Math.max(a,b)];
+}
+function cleanGrindPart(str){
+  return String(str||'').replace(/^(싱글|블렌드(?:·[가-힣]+)?)\s*/,'').replace(/\s*\(추정\)\s*/g,'').trim();
+}
+function parseRoasterDials(r){
+  const rawD = String(r.dial||'').trim();
+  const isDual = rawD.includes('·');
+  const dParts = isDual ? rawD.split('·').map(x=>x.trim()) : [rawD];
+  const cParts = isDual ? String(r.clicks||'').split('/').map(x=>x.trim()) : [String(r.clicks||'').trim()];
+  const kParts = isDual ? String(r.cmd||'').split('/').map(x=>x.trim()) : [String(r.cmd||'').trim()];
+  return dParts.map((dp, i) => {
+    const lm = dp.match(/^(싱글|블렌드)\s+/);
+    const label = lm ? lm[1] : '케울 다이얼';
+    const dialText = lm ? dp.slice(lm[0].length).trim() : dp;
+    const range = numsFromDial(dialText);
+    return {
+      label,
+      isBlend: label === '블렌드',
+      dialText,
+      clicksText: cleanGrindPart(cParts[i] || cParts[0] || ''),
+      cmdText: cleanGrindPart(kParts[i] || kParts[0] || ''),
+      range
+    };
+  });
+}
+function methodBarColor(minC, maxC){
+  const mid = (minC + maxC) / 2;
+  if(mid < 48) return 'linear-gradient(90deg,#6D3F26 0%,#9A5A35 100%)';
+  if(mid < 70) return 'linear-gradient(90deg,#A86434 0%,#C88542 100%)';
+  if(mid < 95) return 'linear-gradient(90deg,#0F7C7C 0%,#1A9B9B 100%)';
+  if(mid < 118) return 'linear-gradient(90deg,#1F6F8B 0%,#358FAD 100%)';
+  return 'linear-gradient(90deg,#3B5670 0%,#52718E 100%)';
+}
+function renderGrindSection(){
+  const list = RADAR.roasterGrind || [];
+  const chipWrap = $('#roasterChips');
+  if(chipWrap){
+    const keys = [];
+    const seen = new Set();
+    list.forEach(r => {
+      const k = shortRoasterName(r.roaster);
+      if(!seen.has(k)){ seen.add(k); keys.push(k); }
+    });
+    if(grindRoasterFilter && !seen.has(grindRoasterFilter)) grindRoasterFilter = '';
+    chipWrap.innerHTML = '';
+    const mkChip = (label, val) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip-btn' + (grindRoasterFilter === val ? ' on' : '');
+      b.textContent = label;
+      b.onclick = () => { grindRoasterFilter = val; renderGrindSection(); };
+      chipWrap.appendChild(b);
+    };
+    mkChip('전체', '');
+    keys.forEach(k => mkChip(k, k));
+  }
+
+  const filtered = list.filter(r => {
+    if(grindRoasterFilter && shortRoasterName(r.roaster) !== grindRoasterFilter) return false;
+    if(grindMethodFilter && grindMethodMeta(r).cat !== grindMethodFilter) return false;
+    return true;
+  });
+  const cntEl = $('#roasterGrindCnt');
+  if(cntEl) cntEl.textContent = `${filtered.length} / ${list.length}개`;
+
+  const cardWrap = $('#roasterGrindCards');
+  const tblWrap = $('#roasterGrindTableWrap');
+  const rb = $('#roasterGrindBody');
+  const showTable = grindViewMode === 'table';
+  if(cardWrap) cardWrap.hidden = showTable;
+  if(tblWrap) tblWrap.hidden = !showTable;
+
+  if(cardWrap){
+    cardWrap.innerHTML = '';
+    if(!filtered.length){
+      cardWrap.innerHTML = `<div class="g-empty">조건에 맞는 레시피가 없어요. 필터를 바꿔 보세요.</div>`;
+    }else{
+      filtered.forEach(r => {
+        const meta = grindMethodMeta(r);
+        const isBase = /기본/.test(r.roaster||'');
+        const isEst = /추정/.test(`${r.cmd||''} ${r.source||''}`);
+        const dials = parseRoasterDials(r);
+        const card = document.createElement('article');
+        card.className = 'g-card' + (isBase ? ' is-base' : '');
+
+        const dialHtml = dials.map((d, idx) => `
+          <button type="button" class="g-dial-box${d.isBlend ? ' blend' : ''}" data-didx="${idx}" title="변환기에 이 분쇄도 맞추기">
+            <span class="g-dlab">${esc(d.label)}</span>
+            <div class="g-dval">${esc(d.dialText)}</div>
+            <div class="g-dsub">
+              ${d.clicksText ? `<span><b>${esc(d.clicksText)}</b> 클릭</span>` : ''}
+              ${d.cmdText ? `<span>C40 <b>${esc(d.cmdText)}</b></span>` : ''}
+            </div>
+          </button>`).join('');
+
+        const barsHtml = dials.filter(d => d.range).map(d => {
+          const left = Math.max(0, Math.min(100, (d.range[0] / GRIND_MAX_ROASTER) * 100));
+          const right = Math.max(0, Math.min(100, (d.range[1] / GRIND_MAX_ROASTER) * 100));
+          const w = Math.max(2.5, right - left);
+          return `<span class="g-mini-bar${d.isBlend ? ' blend' : ''}" style="left:${left.toFixed(1)}%;width:${w.toFixed(1)}%"></span>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="g-top">
+            <div class="g-title-wrap">
+              <div class="g-badges">
+                ${isBase ? `<span class="g-mtag base">공통 기준</span>` : `<span class="g-mtag ${meta.cls}">${esc(meta.label)}</span>`}
+                ${isEst ? `<span class="g-mtag est">추정</span>` : ''}
+              </div>
+              <div class="g-roaster">${esc(r.roaster)}</div>
+              <div class="g-recipe">${esc(r.recipe)}</div>
+            </div>
+            <button type="button" class="btn-arch">☆ 담기</button>
+          </div>
+          <div class="g-dials">${dialHtml}</div>
+          ${barsHtml ? `<div class="g-mini" aria-hidden="true"><div class="g-mini-track">${barsHtml}</div><div class="g-mini-scale"><span>0.0</span><span style="left:50%">6.0</span><span style="left:83.33%">10.0</span><span>12.0</span></div></div>` : ''}
+          ${r.waterTime ? `<div class="g-water"><span class="gi" aria-hidden="true">💧</span><span>${esc(r.waterTime)}</span></div>` : ''}
+          ${r.memo ? `<div class="g-memo"><b>팁</b> · ${esc(r.memo)}</div>` : ''}
+          ${r.source ? `<details class="g-src"><summary>근거 보기</summary><p>${esc(r.source)}</p></details>` : ''}`;
+
+        bindArchiveBtn(card.querySelector('.btn-arch'), {
+          kind: 'grind', kdc: '573.93', name: r.roaster, brand: /기본/.test(r.roaster||'') ? '' : r.roaster, sub: r.recipe,
+          date: RADAR.snapshotDate, place: '홈카페 레시피',
+          note: `케울 ${r.dial} (${r.clicks}) · ${r.waterTime}`,
+          tags: '레시피,케울,분쇄도', sourceLabel: '케울 분쇄 표'
+        });
+        card.querySelectorAll('.g-dial-box').forEach(btn => {
+          btn.onclick = () => {
+            const d = dials[Number(btn.dataset.didx)];
+            if(d && d.range && window.setGrindConverterRange){
+              window.setGrindConverterRange(Math.round(d.range[0]), Math.round(d.range[1]));
+              toast(`${shortRoasterName(r.roaster)}${d.isBlend ? ' 블렌드' : ''} (${d.dialText}) 위치로 맞췄어요`);
+            }
+          };
+        });
+        cardWrap.appendChild(card);
+      });
+    }
+  }
+
+  if(rb){
+    rb.innerHTML = '';
+    if(!filtered.length){
+      rb.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;padding:18px">조건에 맞는 레시피가 없어요.</td></tr>`;
+    }else{
+      filtered.forEach(r => {
+        const dials = parseRoasterDials(r);
+        const dialCol = dials.map(d => `
+          <div><span class="grind-tbl-dial">${d.label !== '케울 다이얼' ? `${esc(d.label)} ` : ''}${esc(d.dialText)}</span>
+          ${d.clicksText ? `<span class="grind-tbl-sub"> (${esc(d.clicksText)})</span>` : ''}</div>`).join('');
+        const cmdCol = dials.map(d => `<div>${esc(d.cmdText || r.cmd)}</div>`).join('');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><div class="strong">${esc(r.roaster)}</div><div class="muted">${esc(r.recipe)}</div></td>
+          <td>${dialCol}</td>
+          <td class="num">${cmdCol}</td>
+          <td>${esc(r.waterTime)}</td>
+          <td class="muted">${esc(r.source)}${r.memo ? `<br><b>메모:</b> ${esc(r.memo)}` : ''}</td>
+          <td><button type="button" class="btn-arch">☆ 담기</button></td>`;
+        bindArchiveBtn(tr.querySelector('.btn-arch'), {
+          kind: 'grind', kdc: '573.93', name: r.roaster, brand: /기본/.test(r.roaster||'') ? '' : r.roaster, sub: r.recipe,
+          date: RADAR.snapshotDate, place: '홈카페 레시피',
+          note: `케울 ${r.dial} (${r.clicks}) · ${r.waterTime}`,
+          tags: '레시피,케울,분쇄도', sourceLabel: '케울 분쇄 표'
+        });
+        rb.appendChild(tr);
+      });
+    }
+  }
+
+  renderMethodGrindChart();
+}
+
+function renderMethodGrindChart(){
+  const wrap = $('#methodGrindChart');
+  if(!wrap) return;
+  const methods = RADAR.methodGrind || [];
+  const [cA, cB] = grindCursor || [null, null];
+  const hasCursor = cA !== null && isFinite(cA);
+  const cLeft = hasCursor ? Math.max(0, Math.min(100, (cA / GRIND_MAX_METHOD) * 100)) : 0;
+  const cRight = hasCursor ? Math.max(0, Math.min(100, (cB / GRIND_MAX_METHOD) * 100)) : 0;
+  const isPoint = hasCursor && Math.abs(cB - cA) < 0.5;
+  const matches = [];
+
+  wrap.innerHTML = '';
+  methods.forEach(m => {
+    const rng = numsFromDial(m.dial) || [0, 0];
+    const [mn, mx] = rng;
+    const hit = hasCursor && cB >= mn && cA <= mx;
+    if(hit) matches.push(m.method);
+    const left = Math.max(0, Math.min(100, (mn / GRIND_MAX_METHOD) * 100));
+    const right = Math.max(0, Math.min(100, (mx / GRIND_MAX_METHOD) * 100));
+    const overTurn = mx > 100;
+
+    const row = document.createElement('div');
+    row.className = 'm-row' + (hit ? ' hit' : '');
+    row.title = '클릭하면 변환기를 이 추출법 중간값으로 맞춰요';
+    const descParts = [];
+    if(m.recipe) descParts.push(`<span class="mrec">${esc(m.recipe)}</span>`);
+    if(m.memo) descParts.push(`<span class="mmem">· ${esc(m.memo)}</span>`);
+
+    row.innerHTML = `
+      <div class="m-name">${esc(m.method)}${overTurn ? `<span class="m-turn-badge">1바퀴+</span>` : ''}</div>
+      <div class="m-track" aria-label="${esc(m.method)} ${esc(m.dial)}">
+        <span class="m-gridline" style="left:13.33%"></span>
+        <span class="m-gridline" style="left:26.67%"></span>
+        <span class="m-gridline" style="left:40%"></span>
+        <span class="m-gridline" style="left:53.33%"></span>
+        <span class="m-gridline turn" style="left:66.67%"></span>
+        <span class="m-gridline" style="left:80%"></span>
+        <span class="m-gridline" style="left:93.33%"></span>
+        <span class="m-bar" style="left:${left.toFixed(1)}%;width:${Math.max(1.5, right - left).toFixed(1)}%;background:${methodBarColor(mn, mx)}"></span>
+        ${hasCursor ? `<span class="m-cursor${isPoint ? ' pt' : ''}" style="left:${cLeft.toFixed(2)}%;width:${isPoint ? '2px' : Math.max(0.6, cRight - cLeft).toFixed(2) + '%'}"></span>` : ''}
+      </div>
+      <div class="m-vals">
+        <div class="mdial">${esc(m.dial)}</div>
+        <div class="msub">${esc(m.clicks)} · C40 ${esc(m.cmd)}</div>
+      </div>
+      ${descParts.length ? `<div class="m-desc">${descParts.join('')}</div>` : ''}`;
+    row.onclick = () => {
+      const mid = Math.round((mn + mx) / 2);
+      if(window.setGrindConverterKu) window.setGrindConverterKu(mid);
+    };
+    wrap.appendChild(row);
+  });
+
+  const matchEl = $('#convMatch');
+  if(matchEl){
+    if(!hasCursor || !matches.length){
+      matchEl.innerHTML = hasCursor ? `<span>해당 추출법: <b>범위 밖</b></span>` : '';
+    }else{
+      matchEl.innerHTML = `<span>해당 추출법</span>` + matches.map(name => `<span class="mpill">${esc(name)}</span>`).join('');
+    }
+  }
+}
+
+$$('#segGrindMethod button').forEach(b => b.onclick = () => {
+  $$('#segGrindMethod button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  grindMethodFilter = b.dataset.gm;
+  renderGrindSection();
+});
+$$('#segGrindView button').forEach(b => b.onclick = () => {
+  $$('#segGrindView button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  grindViewMode = b.dataset.gv;
+  renderGrindSection();
+});
+
 (function(){
   const P = {18:[59,63],19:[62,65],20:[64,68],21:[66,70],22:[69,72],23:[72,75],24:[75,77],25:[78,80],26:[80,83],27:[83,86],28:[86,89]};
   const dial = k => { const t = Math.floor(k/100), r = k%100; return (t ? t+'바퀴 + ' : '') + (r/10).toFixed(1); };
-  const inp = $('#cmd'), out = $('#convOut');
-  function conv(){
-    const c = Number(inp.value);
-    if(inp.value === '' || !isFinite(c) || c < 0){ out.textContent = '—'; return; }
-    const ci = Math.round(c);
-    if(P[ci]){ const [a,b] = P[ci]; out.textContent = `${a}–${b}클릭 (다이얼 ${dial(a)}–${dial(b)})`; return; }
-    const k = Math.max(0, Math.round(2.65*c + 13.3));
-    out.textContent = `약 ${k}클릭 (다이얼 ${dial(k)}) · 추정`;
+  const cmdIn = $('#cmd'), kuIn = $('#kuIn'), kuRange = $('#kuRange'), out = $('#convOut'), badge = $('#convBadge');
+
+  function setBadge(exact){
+    if(!badge) return;
+    badge.textContent = exact ? 'Pouer.Project 실측표' : '선형 추정식';
+    badge.classList.toggle('est', !exact);
   }
-  inp.addEventListener('input', conv); conv();
+  function fromCmd(){
+    const c = Number(cmdIn.value);
+    if(cmdIn.value === '' || !isFinite(c) || c < 0){
+      out.textContent = '—'; grindCursor = null; renderMethodGrindChart(); return;
+    }
+    const ci = Math.round(c);
+    if(P[ci]){
+      const [a,b] = P[ci];
+      const mid = Math.round((a+b)/2);
+      if(kuIn) kuIn.value = mid;
+      if(kuRange) kuRange.value = Math.min(150, mid);
+      out.textContent = `다이얼 ${dial(a)}–${dial(b)}`;
+      setBadge(true);
+      grindCursor = [a, b];
+      renderMethodGrindChart();
+      return;
+    }
+    const k = Math.max(0, Math.min(150, Math.round(2.65*c + 13.3)));
+    if(kuIn) kuIn.value = k;
+    if(kuRange) kuRange.value = k;
+    out.textContent = `다이얼 ${dial(k)}`;
+    setBadge(false);
+    grindCursor = [k, k];
+    renderMethodGrindChart();
+  }
+  function kuToCmd(k){
+    let bestC = null, bestDist = Infinity;
+    for(const [cs, [a,b]] of Object.entries(P)){
+      if(k >= a && k <= b){
+        const d = Math.abs(k - (a+b)/2);
+        if(d < bestDist){ bestDist = d; bestC = Number(cs); }
+      }
+    }
+    if(bestC !== null) return {c: bestC, exact: true};
+    return {c: Math.max(0, Math.min(50, Math.round((k - 13.3) / 2.65))), exact: false};
+  }
+  function fromKu(kVal, rangeOverride){
+    const k = Number(kVal);
+    if(kVal === '' || !isFinite(k) || k < 0){
+      out.textContent = '—'; grindCursor = null; renderMethodGrindChart(); return;
+    }
+    const kc = Math.max(0, Math.min(150, Math.round(k)));
+    if(kuIn) kuIn.value = kc;
+    if(kuRange) kuRange.value = kc;
+    const {c, exact} = kuToCmd(kc);
+    cmdIn.value = c;
+    if(rangeOverride && rangeOverride[0] !== rangeOverride[1]){
+      out.textContent = `다이얼 ${dial(rangeOverride[0])}–${dial(rangeOverride[1])}`;
+      grindCursor = [rangeOverride[0], rangeOverride[1]];
+    }else{
+      out.textContent = `다이얼 ${dial(kc)}`;
+      grindCursor = [kc, kc];
+    }
+    setBadge(exact);
+    renderMethodGrindChart();
+  }
+
+  cmdIn.addEventListener('input', fromCmd);
+  if(kuIn) kuIn.addEventListener('input', () => fromKu(kuIn.value));
+  if(kuRange) kuRange.addEventListener('input', () => fromKu(kuRange.value));
+  const bumpCmd = d => { const v = Math.max(0, Math.min(50, (Number(cmdIn.value)||0) + d)); cmdIn.value = v; fromCmd(); };
+  const bumpKu = d => { const v = Math.max(0, Math.min(150, (Number(kuIn.value)||0) + d)); fromKu(v); };
+  $('#cmdDec')?.addEventListener('click', () => bumpCmd(-1));
+  $('#cmdInc')?.addEventListener('click', () => bumpCmd(1));
+  $('#kuDec')?.addEventListener('click', () => bumpKu(-1));
+  $('#kuInc')?.addEventListener('click', () => bumpKu(1));
+
+  window.setGrindConverterKu = k => fromKu(k);
+  window.setGrindConverterRange = (a, b) => fromKu(Math.round((a+b)/2), [a, b]);
+  fromCmd();
 })();
 
 // 레이더 HTML/JSON 파서 (새 날짜 레이더 파일 불러오기)
@@ -2704,16 +3437,17 @@ $('#btnResetRadar').onclick = () => confirmModal('초기 데이터 복원', '202
   toast('2026-12-08 기본 데이터로 복원했어요');
 });
 $('#btnGuide').onclick = () => showModal(`
-  <h3>지속적으로 정보를 얻고 아카이빙하는 방법</h3>
+  <h3>레이더 활용 & 취향 분석 방법</h3>
   <ol>
-    <li><b>새 스냅샷 받아오기:</b> 주기적으로 새 날짜의 <b>레이더 HTML</b> 또는 <b>JSON 파일</b>을 만들어 상단의 <b>[새 레이더 불러오기]</b> 버튼으로 올려 주세요. (이 파일만으로는 커뮤니티 사이트를 직접 긁어오지 못합니다.)</li>
-    <li><b>원클릭 카드 담기:</b> 레이더의 순위·살 때 참고·핫딜·분쇄 표·리뷰 옆 <b>+ 카드</b> 버튼을 누르면 분류번호(KDC)·품목명·가격·출처 링크가 채워진 채 <b>카드 만들기</b>로 이동합니다.</li>
-    <li><b>아카이빙 저장:</b> 사진과 한줄평을 다듬고 <b>[보관함에 저장]</b>을 누르면 브라우저에 기록이 쌓이고, <b>[PNG 다운로드]</b>와 <b>[캡션 복사]</b>로 바로 공유할 수 있습니다.</li>
-    <li><b>백업·시트 연동:</b> <b>보관함</b> 탭에서 전체 기록을 <b>TSV(구글 시트 붙여넣기용)</b>로 복사하거나 <b>JSON</b>으로 백업해 두세요.</li>
+    <li><b>원클릭 관심 담기:</b> 레이더의 순위·살 때 참고·핫딜·분쇄 표·리뷰 옆 <b>☆ 담기</b>를 누르면 화면 이동 없이 <b>보관함</b>에 바로 쌓입니다. 다시 누르면 취소돼요.</li>
+    <li><b>자동 취향 분석:</b> <b>보관함 · 취향</b> 탭에서 담은 항목들의 카테고리 비중, 자주 겹치는 향미·스타일 키워드, 선호 브랜드·로스터리, 가격대를 자동으로 정리해 줍니다. <b>최애</b>나 별점 4점 이상은 분석 가중치가 2배로 반영돼요.</li>
+    <li><b>상태·메모 남기기:</b> 보관함에서 각 항목을 <b>관심 → 시도 → 최애 / 패스</b>로 바꾸고 짧은 한줄평·별점을 남기면 내 취향 패턴이 더 선명해집니다.</li>
+    <li><b>데이터 갱신·백업:</b> 상단의 <b>[새 레이더 불러오기]</b>로 새 스냅샷을 불러오고, 보관함의 <b>TSV 복사</b>·<b>JSON 백업</b>으로 기록을 안전하게 보관하세요. (기존 카드 만들기 도구는 <b>분류표 · 갱신</b> 탭 하단에서 언제든 열 수 있어요.)</li>
   </ol>
   <div class="actions"><button type="button" class="btn pri" id="mCloseGuide">닫기</button></div>
 `);
 $('#modalBox').addEventListener('click', e => { if(e.target.id === 'mCloseGuide') closeModal(); });
+$('#btnOpenCardTool')?.addEventListener('click', () => switchTab('card'));
 
 /* =====================================================================
    4. TSV 파싱 & 카드 만들기
@@ -3058,10 +3792,380 @@ $('#btnDownload').onclick = () => {
 $('#btnCopy').onclick = async () => toast(await copyText($('#caption').value) ? '캡션 복사됨' : '복사 실패 — 캡션 칸에서 직접 복사해 주세요');
 
 /* =====================================================================
-   6. 로컬 보관함 (Archive Library)
+   6. 로컬 보관함 & 취향 분석 (Archive & Taste Analysis)
    ===================================================================== */
-let ARCHIVE = store.get('archive.items', []);
-let archFilter = '';
+const TASTE_DICT = [
+  // 커피
+  {k:'게이샤', cat:'coffee', re:/게이샤|geisha|gesha/i},
+  {k:'워시드', cat:'coffee', re:/워시드|washed/i},
+  {k:'내추럴', cat:'coffee', re:/내추럴|네추럴|natural/i},
+  {k:'허니', cat:'coffee', re:/허니|honey/i},
+  {k:'아나에어로빅·무산소', cat:'coffee', re:/아나에어로빅|무산소|anaerobic|발효|인퓨즈|co-?ferment|코퍼/i},
+  {k:'디카페인', cat:'coffee', re:/디카페인|decaf/i},
+  {k:'라이트·노르딕', cat:'coffee', re:/라이트|노르딕|약배전|밝은\s*원두|아주\s*밝/i},
+  {k:'중배전·중강배', cat:'coffee', re:/중배전|중강배|미디엄/i},
+  {k:'강배전·다크', cat:'coffee', re:/강배전|다크|진해/i},
+  {k:'싱글오리진', cat:'coffee', re:/싱글\s*오리진|싱글(?!\s*(?:캐|몰))/i},
+  {k:'블렌드', cat:'coffee', re:/블렌드/i},
+  {k:'트리콜레이트', cat:'coffee', re:/트리콜레이트|tricolate/i},
+  {k:'V60·원뿔형', cat:'coffee', re:/v60|하리오|원뿔형/i},
+  {k:'플랫바텀', cat:'coffee', re:/플랫바텀|칼리타|b75|오레아|orea/i},
+  {k:'에티오피아', cat:'coffee', re:/에티오피아|예가체프|구지|시다마/i},
+  {k:'콜롬비아', cat:'coffee', re:/콜롬비아|핑크버번|수단루메/i},
+  {k:'케냐', cat:'coffee', re:/케냐/i},
+  {k:'파나마', cat:'coffee', re:/파나마/i},
+  {k:'플로럴', cat:'coffee', re:/플로럴|floral|꽃향|자스민|베르가못/i},
+  {k:'산미·과일', cat:'coffee', re:/산미|과일|베리|복숭아|자두|시트러스/i},
+  {k:'초콜릿·너티', cat:'coffee', re:/초콜릿|코코아|너티|견과|고소|카라멜/i},
+  // 위스키
+  {k:'피트·스모키', cat:'whisky', re:/피트|스모키|peat|smok|아일라|라프로익|아드벡|쿨일라|라가불린|옥토모어|탈리스커/i},
+  {k:'셰리', cat:'whisky', re:/셰리|쉐리|sherry|올로로소|px\b|페드로/i},
+  {k:'버번', cat:'whisky', re:/버번|bourbon|라이\s*위스키/i},
+  {k:'포트·와인캐스크', cat:'whisky', re:/포트|와인\s*캐스크|소테른|마데이라|토니|루비/i},
+  {k:'미즈나라·일본', cat:'whisky', re:/미즈나라|일본|재패니즈|야마자키|하쿠슈|히비키|사쿠라오|요이치|미야기쿄/i},
+  {k:'싱글캐스크', cat:'whisky', re:/싱글\s*캐스크|싱캐|single\s*cask/i},
+  {k:'캐스크스트렝스', cat:'whisky', re:/캐스크\s*스트렝스|\bcs\b|배럴\s*프루프/i},
+  {k:'아일라', cat:'whisky', re:/아일라|islay/i},
+  {k:'스페이사이드', cat:'whisky', re:/스페이사이드|speyside/i},
+  {k:'하이랜드', cat:'whisky', re:/하이랜드|highland/i},
+  {k:'캠벨타운', cat:'whisky', re:/캠벨타운|스프링뱅크|킬커란/i},
+  {k:'대만', cat:'whisky', re:/카발란|대만|kavalan/i},
+  // 향수
+  {k:'우디', cat:'perfume', re:/우디|woody|시더우드|히노키|삼나무|오크/i},
+  {k:'머스크', cat:'perfume', re:/머스크|musk/i},
+  {k:'시트러스', cat:'perfume', re:/시트러스|베르가못|유자|네롤리|오렌지|레몬/i},
+  {k:'플로럴', cat:'perfume', re:/플로럴|로즈|장미|자스민|튜베로즈|오렌지블라썸/i},
+  {k:'앰버·바닐라', cat:'perfume', re:/앰버|엠버|바닐라|통카|벤조인/i},
+  {k:'스파이시', cat:'perfume', re:/스파이시|페퍼|카다멈|시나몬|진저/i},
+  {k:'아이리스·파우더', cat:'perfume', re:/아이리스|파우더|바이올렛/i},
+  {k:'베티버·샌달우드', cat:'perfume', re:/베티버|샌달우드|백단|vetiver|sandalwood/i},
+  {k:'레더·인센스', cat:'perfume', re:/레더|가죽|인센스|우드|oud|오우드/i},
+  {k:'그린·티(차)', cat:'perfume', re:/그린|허브|무화과|피그|블랙티|마차|홍차|녹차/i},
+];
+const NOISE_TAGS = new Set(['레이더','트렌드','리뷰','핫딜','커피','위스키','향수','분쇄도','케울','레시피','살 때 참고','어미새','뽐뿌','기타','일상']);
+
+function numPrice(v){
+  const n = Number(String(v||'').replace(/[^\d.]/g,''));
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+function fmtMan(n){
+  if(!n || !isFinite(n)) return '—';
+  if(n >= 10000) return `약 ${(n/10000).toFixed(n >= 100000 ? 1 : 1).replace(/\.0$/,'')}만원`;
+  return `${Math.round(n).toLocaleString()}원`;
+}
+function inferKind(it){
+  if(it.kind) return it.kind;
+  const sl = String(it.sourceLabel||'');
+  if(sl.includes('핫딜')) return 'deal';
+  if(sl.includes('리뷰')) return 'review';
+  if(sl.includes('분쇄')) return 'grind';
+  if(sl.includes('#')) return 'rank';
+  if(sl.includes('·')) return 'signal';
+  return 'manual';
+}
+function kindLabel(k){
+  return {rank:'이름 순위', signal:'살 때 참고', deal:'핫딜', review:'리뷰', grind:'케울 분쇄 표', manual:'직접 기록'}[k] || '기타';
+}
+function catOfItem(it){
+  const c = String(it.kdc||'');
+  if(c.startsWith('573.93')) return 'coffee';
+  if(c.startsWith('573.5')) return 'whisky';
+  if(c.startsWith('594')) return 'perfume';
+  if(c.startsWith('816')) return 'daily';
+  return 'other';
+}
+function computeTasteProfile(items){
+  const total = items.length;
+  const cats = {
+    coffee: {key:'coffee', label:'커피', color:'var(--coffee)', count:0},
+    whisky: {key:'whisky', label:'위스키', color:'var(--whisky)', count:0},
+    perfume: {key:'perfume', label:'향수', color:'var(--perfume)', count:0},
+    daily: {key:'daily', label:'일상·핫딜', color:'#8C9296', count:0},
+    other: {key:'other', label:'기타', color:'#B9B6AE', count:0},
+  };
+  const statuses = {'관심':0, '시도':0, '최애':0, '패스':0};
+  const kwMap = new Map();
+  const brandMap = new Map();
+  const kindMap = new Map();
+  const prices = [];
+
+  items.forEach(it => {
+    const ck = catOfItem(it);
+    cats[ck].count++;
+    const st = itemStatus(it);
+    statuses[st] = (statuses[st]||0) + 1;
+    const w = (st === '최애' || (it.rating !== '' && parseFloat(it.rating) >= 4)) ? 2 : (st === '패스' ? 0.3 : 1);
+
+    const k = inferKind(it);
+    kindMap.set(k, (kindMap.get(k)||0) + 1);
+
+    const p = numPrice(it.price);
+    if(p > 0) prices.push(p);
+
+    // 키워드 추출 (패스 제외하거나 약한 가중치)
+    if(st !== '패스'){
+      const hay = `${it.name||''} ${it.sub||''} ${it.note||''} ${it.tags||''}`;
+      const matched = new Set();
+      TASTE_DICT.forEach(d => {
+        if((ck === 'coffee' || ck === 'whisky' || ck === 'perfume') && d.cat !== ck) return;
+        if(d.re.test(hay)){
+          matched.add(d.k);
+          const prev = kwMap.get(d.k) || {k:d.k, cat:d.cat, score:0, count:0};
+          prev.score += w; prev.count += 1;
+          kwMap.set(d.k, prev);
+        }
+      });
+      // 사용자 커스텀 태그 반영
+      String(it.tags||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(tg => {
+        const clean = tg.replace(/^#/,'').trim();
+        if(clean.length < 2 || clean.length > 16 || NOISE_TAGS.has(clean) || matched.has(clean)) return;
+        const prev = kwMap.get(clean) || {k:clean, cat:ck, score:0, count:0};
+        prev.score += w; prev.count += 1;
+        kwMap.set(clean, prev);
+      });
+
+      // 브랜드/로스터리/출처 추출
+      let b = String(it.brand||'').trim();
+      if(!b && k === 'grind' && !/기본/.test(it.name||'')) b = String(it.name||'').trim();
+      if(!b && k === 'rank') b = String(it.name||'').trim();
+      if(b && !/갤러리$/.test(b)){
+        const prev = brandMap.get(b) || {name:b, score:0, count:0};
+        prev.score += w; prev.count += 1;
+        brandMap.set(b, prev);
+      }
+    }
+  });
+
+  const catList = Object.values(cats).filter(c => c.count > 0).sort((a,b) => b.count - a.count);
+  const topKw = [...kwMap.values()].sort((a,b) => b.score - a.score || b.count - a.count).slice(0, 14);
+  const topBrands = [...brandMap.values()].sort((a,b) => b.count - a.count || b.score - a.score).slice(0, 6);
+  const kinds = [...kindMap.entries()].sort((a,b) => b[1] - a[1]);
+
+  prices.sort((a,b) => a - b);
+  let priceInfo = null;
+  if(prices.length){
+    const sum = prices.reduce((a,b) => a+b, 0);
+    const mid = prices.length % 2 ? prices[(prices.length-1)/2] : (prices[prices.length/2-1] + prices[prices.length/2]) / 2;
+    const buckets = [
+      {label:'~3만원', count:0, test:v => v <= 30000},
+      {label:'3~7만원', count:0, test:v => v > 30000 && v <= 70000},
+      {label:'7~15만원', count:0, test:v => v > 70000 && v <= 150000},
+      {label:'15~30만원', count:0, test:v => v > 150000 && v <= 300000},
+      {label:'30만원+', count:0, test:v => v > 300000},
+    ];
+    prices.forEach(v => { const bk = buckets.find(x => x.test(v)); if(bk) bk.count++; });
+    priceInfo = {count:prices.length, avg:sum/prices.length, med:mid, min:prices[0], max:prices[prices.length-1], buckets};
+  }
+  return {total, catList, cats, statuses, topKw, topBrands, kinds, priceInfo};
+}
+
+let lastTasteSummaryPlain = '';
+function renderTasteAnalysis(){
+  const body = $('#tasteBody');
+  const meta = $('#tasteMeta');
+  const copyBtn = $('#btnCopyTaste');
+  if(!body) return;
+  const prof = computeTasteProfile(ARCHIVE);
+  if(copyBtn) copyBtn.hidden = prof.total === 0;
+
+  if(!prof.total){
+    if(meta) meta.textContent = '항목을 담으면 자동으로 채워져요';
+    body.innerHTML = `<div class="taste-empty">레이더에서 관심이 가는 항목의 <b>☆ 담기</b>를 눌러 3개 이상 모아 보세요.<br><b>카테고리 비중 · 자주 겹치는 향미/스타일 키워드 · 선호 브랜드 · 가격대</b>를 자동으로 분석해 드립니다.</div>`;
+    lastTasteSummaryPlain = '';
+    return;
+  }
+
+  const favCnt = prof.statuses['최애'] || 0;
+  if(meta) meta.textContent = `${prof.total}개 기준` + (favCnt ? ` · 최애 ${favCnt}개 2배 가중` : '');
+
+  // 요약 문장 생성
+  const topCat = prof.catList[0];
+  const topPct = Math.round((topCat.count / prof.total) * 100);
+  let sumHtml = `지금까지 <b>${prof.total}개</b>를 모았어요. `;
+  if(prof.total < 3){
+    sumHtml += `아직 <b>${topCat.label}</b> 위주로 담기기 시작했어요. 몇 개만 더 담으면 반복되는 취향 패턴이 뚜렷해집니다.`;
+  }else{
+    sumHtml += `<b>${esc(topCat.label)}(${topPct}%)</b> 비중이 가장 높고`;
+    if(prof.topKw.length){
+      const kws = prof.topKw.slice(0, 3).map(x => x.k).join(' · ');
+      sumHtml += `, 주로 <b>${esc(kws)}</b> 키워드가 자주 보여요.`;
+    }else{
+      sumHtml += `, 태그나 한줄평을 남기면 향미·스타일 키워드가 더 정확히 잡혀요.`;
+    }
+    if(prof.topBrands.length && prof.topBrands[0].count >= 2){
+      sumHtml += ` 가장 자주 담은 이름은 <b>${esc(prof.topBrands[0].name)}(${prof.topBrands[0].count}회)</b>예요.`;
+    }
+    if(prof.priceInfo && prof.priceInfo.count >= 2){
+      sumHtml += ` 가격대가 있는 항목의 평균은 <b>${fmtMan(prof.priceInfo.avg)}</b>(중앙값 ${fmtMan(prof.priceInfo.med)})입니다.`;
+    }
+  }
+
+  // 텍스트 요약 (복사용)
+  const lines = [
+    `[내 취향 레이더 요약 · 총 ${prof.total}개]`,
+    `- 카테고리: ${prof.catList.map(c => `${c.label} ${c.count}개(${Math.round(c.count/prof.total*100)}%)`).join(', ')}`,
+    `- 상태: ${ARCH_STATUSES.map(s => `${s} ${prof.statuses[s]||0}`).join(' · ')}`,
+  ];
+  if(prof.topKw.length) lines.push(`- 주요 키워드: ${prof.topKw.slice(0, 10).map(x => `${x.k}(${x.count})`).join(', ')}`);
+  if(prof.topBrands.length) lines.push(`- 자주 담은 브랜드/이름: ${prof.topBrands.map(b => `${b.name}(${b.count})`).join(', ')}`);
+  if(prof.priceInfo) lines.push(`- 가격대(${prof.priceInfo.count}건): 평균 ${fmtMan(prof.priceInfo.avg)} / 중앙값 ${fmtMan(prof.priceInfo.med)} / 범위 ${fmtMan(prof.priceInfo.min)}~${fmtMan(prof.priceInfo.max)}`);
+  lastTasteSummaryPlain = lines.join('\n');
+
+  const catBarHtml = prof.catList.map(c => `<span style="width:${(c.count/prof.total*100).toFixed(1)}%;background:${c.color}" title="${esc(c.label)} ${c.count}개"></span>`).join('');
+  const catLegHtml = prof.catList.map(c => `<span><i style="background:${c.color}"></i>${esc(c.label)} <b>${c.count}</b> (${Math.round(c.count/prof.total*100)}%)</span>`).join('');
+  const statHtml = ARCH_STATUSES.map(st => `<button type="button" class="st-pill ${statusCls(st)}" data-stpick="${st}">${st} <b>${prof.statuses[st]||0}</b></button>`).join('');
+
+  const kwHtml = prof.topKw.length
+    ? `<div class="kw-cloud">${prof.topKw.map((x, i) => `<button type="button" class="kw-chip ${i < 3 ? 'top' : ''} ${x.cat === 'coffee' ? 'c-coffee' : x.cat === 'whisky' ? 'c-whisky' : x.cat === 'perfume' ? 'c-perfume' : ''}" data-kw="${esc(x.k.split('·')[0])}">${esc(x.k)} <em>${x.count}</em></button>`).join('')}</div>`
+    : `<p class="muted" style="margin:0">아직 감지된 키워드가 없어요. 품목을 더 담거나 편집에서 태그(예: 워시드, 셰리, 우디)를 적어 보세요.</p>`;
+
+  const maxB = prof.topBrands.length ? prof.topBrands[0].count : 1;
+  const brandHtml = prof.topBrands.length
+    ? `<div class="t-bars">${prof.topBrands.map(b => `<div class="t-brow" data-kw="${esc(b.name)}"><span class="t-blab" title="${esc(b.name)}">${esc(b.name)}</span><span class="t-btrack"><span style="width:${Math.round(b.count/maxB*100)}%"></span></span><span class="t-bval">${b.count}회</span></div>`).join('')}</div>`
+    : `<p class="muted" style="margin:0">순위·리뷰·분쇄 표에서 항목을 담으면 자주 찾는 브랜드가 집계돼요.</p>`;
+
+  let priceHtml = '';
+  if(prof.priceInfo){
+    const pi = prof.priceInfo;
+    const maxP = Math.max(1, ...pi.buckets.map(b => b.count));
+    priceHtml = `
+      <div class="price-stats">
+        <span>평균 <b>${fmtMan(pi.avg)}</b></span>
+        <span>중앙 <b>${fmtMan(pi.med)}</b></span>
+        <span>최저 <b>${fmtMan(pi.min)}</b></span>
+        <span>최고 <b>${fmtMan(pi.max)}</b></span>
+      </div>
+      <div class="t-bars">${pi.buckets.filter(b => b.count > 0).map(b => `<div class="t-brow noclick"><span class="t-blab">${b.label}</span><span class="t-btrack"><span class="p" style="width:${Math.round(b.count/maxP*100)}%"></span></span><span class="t-bval">${b.count}건</span></div>`).join('')}</div>`;
+  }else{
+    priceHtml = `<p class="muted" style="margin:0">가격이 기록된 항목이 아직 없어요. 핫딜을 담거나 편집에서 가격을 입력하면 분포가 나타나요.</p>`;
+  }
+  const srcHtml = `<div class="src-chips">${prof.kinds.map(([k, cnt]) => `<span>${kindLabel(k)} <b>${cnt}</b></span>`).join('')}</div>`;
+
+  body.innerHTML = `
+    <p class="taste-summary">${sumHtml}</p>
+    <div class="taste-grid">
+      <div class="t-card">
+        <h4>카테고리 비중 <small>상태를 누르면 아래 목록이 걸러져요</small></h4>
+        <div class="cat-bar">${catBarHtml}</div>
+        <div class="cat-legend">${catLegHtml}</div>
+        <div class="stat-chips">${statHtml}</div>
+      </div>
+      <div class="t-card">
+        <h4>자주 걸린 취향 키워드 <small>누르면 검색</small></h4>
+        ${kwHtml}
+      </div>
+      <div class="t-card">
+        <h4>자주 담은 브랜드 · 로스터리 <small>TOP 6</small></h4>
+        ${brandHtml}
+      </div>
+      <div class="t-card">
+        <h4>가격대 &amp; 출처 <small>${prof.priceInfo ? `${prof.priceInfo.count}건 가격 포함` : '가격 미입력'}</small></h4>
+        ${priceHtml}
+        ${srcHtml}
+      </div>
+    </div>`;
+
+  body.querySelectorAll('[data-kw]').forEach(el => {
+    el.onclick = () => {
+      const inp = $('#archSearch');
+      if(inp){ inp.value = el.dataset.kw; renderArchive(); inp.scrollIntoView({behavior:'smooth', block:'center'}); }
+    };
+  });
+  body.querySelectorAll('[data-stpick]').forEach(el => {
+    el.onclick = () => {
+      archStatusFilter = (archStatusFilter === el.dataset.stpick) ? '' : el.dataset.stpick;
+      renderArchive();
+    };
+  });
+}
+
+function openArchiveEditModal(it){
+  const isNew = !it;
+  const cur = it || {kdc:'573.93', status:'관심', date:ymd(new Date()), name:'', brand:'', sub:'', place:'', price:'', rating:'', tags:'', note:'', sourceUrl:''};
+  const st = itemStatus(cur);
+  showModal(`
+    <h3>${isNew ? '관심 항목 직접 추가' : '기록 편집 · 취향 메모'}</h3>
+    <div style="display:grid;gap:10px">
+      <div><label for="m_name">품목명 *</label><input type="text" id="m_name" value="${esc(cur.name)}" placeholder="예: 타셋 에티오피아 워시드"></div>
+      <div class="grid2">
+        <div>
+          <label for="m_kdc">분류</label>
+          <select id="m_kdc">
+            ${KDC.map(k => `<option value="${esc(k.no)}" ${String(cur.kdc||'')===String(k.no)?'selected':''}>${esc(k.no)} ${esc(k.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label for="m_status">상태</label>
+          <select id="m_status">
+            ${ARCH_STATUSES.map(s => `<option value="${s}" ${st===s?'selected':''}>${s}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="grid3">
+        <div><label for="m_brand">브랜드·로스터리</label><input type="text" id="m_brand" value="${esc(cur.brand||'')}" placeholder="분석용 이름"></div>
+        <div><label for="m_price">가격 (원)</label><input type="text" id="m_price" value="${esc(cur.price||'')}" inputmode="numeric" placeholder="24000"></div>
+        <div><label for="m_rating">만족도 (0~5)</label><input type="number" id="m_rating" min="0" max="5" step="0.5" value="${esc(cur.rating??'')}"></div>
+      </div>
+      <div class="grid2">
+        <div><label for="m_place">장소·출처</label><input type="text" id="m_place" value="${esc(cur.place||'')}"></div>
+        <div><label for="m_date">날짜</label><input type="date" id="m_date" value="${esc(isoDate(cur.date)||ymd(new Date()))}"></div>
+      </div>
+      <div><label for="m_tags">태그 (쉼표 구분 · 취향 분석 반영)</label><input type="text" id="m_tags" value="${esc(cur.tags||'')}" placeholder="예: 워시드, 플로럴, 재구매"></div>
+      <div><label for="m_note">한줄평 · 메모</label><textarea id="m_note" rows="3" placeholder="마셔본 느낌, 관심 간 이유, 추천 포인트…">${esc(cur.note||'')}</textarea></div>
+    </div>
+    <div class="actions">
+      ${!isNew ? `<button type="button" class="btn sm" id="mToCard" style="margin-right:auto">🃏 카드로 열기</button>` : ''}
+      <button type="button" class="btn" id="mCancel">취소</button>
+      <button type="button" class="btn pri" id="mSave">${isNew ? '추가' : '저장'}</button>
+    </div>
+  `);
+  $('#mCancel').onclick = closeModal;
+  $('#mToCard')?.addEventListener('click', () => {
+    closeModal();
+    sendToCard({
+      regNo: cur.regNo, date: cur.date, kdc: cur.kdc, sub: cur.sub, name: cur.name,
+      place: cur.place, price: cur.price, rating: cur.rating, note: cur.note, tags: cur.tags,
+      url: cur.sourceUrl, sourceLabel: '보관함 기록'
+    });
+  });
+  $('#mSave').onclick = () => {
+    const name = $('#m_name').value.trim();
+    if(!name){ toast('품목명을 입력해 주세요'); $('#m_name').focus(); return; }
+    const kdc = $('#m_kdc').value;
+    const k = findKdc(kdc);
+    const updated = {
+      name, kdc, kdcName: k ? k.name : '',
+      status: $('#m_status').value,
+      brand: $('#m_brand').value.trim(),
+      price: $('#m_price').value.trim(),
+      rating: $('#m_rating').value,
+      place: $('#m_place').value.trim(),
+      date: $('#m_date').value || ymd(new Date()),
+      tags: $('#m_tags').value.trim(),
+      note: $('#m_note').value.trim(),
+    };
+    if(isNew){
+      const regNo = nextRegNo();
+      ARCHIVE.unshift({
+        id: 'arc_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+        kind: 'manual', regNo, callNo: [kdc, regNo].filter(Boolean).join(' / '),
+        sub: '', photo: '', caption: '', sourceUrl: '', sourceLabel: '직접 기록',
+        savedAt: new Date().toISOString(), ...updated
+      });
+      toast(`'${name}' 보관함에 추가했어요`);
+    }else{
+      const idx = ARCHIVE.findIndex(x => x.id === cur.id);
+      if(idx >= 0){
+        ARCHIVE[idx] = {...ARCHIVE[idx], ...updated, callNo: [kdc, ARCHIVE[idx].regNo].filter(Boolean).join(' / ')};
+      }
+      toast('기록을 저장했어요');
+    }
+    saveArchiveState();
+    syncArchiveButtons();
+    renderArchive();
+    closeModal();
+  };
+}
 
 function updateArchCount(){
   $('#archCount').textContent = ARCHIVE.length;
@@ -3081,6 +4185,7 @@ $('#btnSaveArchive').onclick = () => {
     note: d.note, tags: d.tags, photo: pastedPhoto || '',
     kdcName: d.kdcName, callNo: [d.kdc, regNo].filter(Boolean).join(' / '),
     caption: $('#caption').value, sourceUrl: currentSourceUrl,
+    status: (d.rating !== '' && !isNaN(parseFloat(d.rating))) ? '시도' : '관심',
     savedAt: new Date().toISOString()
   };
   const idx = ARCHIVE.findIndex(x => x.regNo && x.regNo === regNo && x.name === d.name);
@@ -3088,6 +4193,7 @@ $('#btnSaveArchive').onclick = () => {
   else { ARCHIVE.unshift(item); toast(`보관함에 '${d.name}' 저장 완료!`); }
   $('#f_regNo').value = regNo;
   saveArchiveState();
+  syncArchiveButtons();
   renderArchive();
 };
 
@@ -3095,16 +4201,20 @@ function renderArchive(){
   updateArchCount();
   // KPI
   const kpiBox = $('#archKpis');
-  const cntCoffee = ARCHIVE.filter(x => String(x.kdc||'').startsWith('573.93')).length;
-  const cntWhisky = ARCHIVE.filter(x => String(x.kdc||'').startsWith('573.5')).length;
-  const cntPerfume = ARCHIVE.filter(x => String(x.kdc||'').startsWith('594')).length;
+  const cntWatch = ARCHIVE.filter(x => itemStatus(x) === '관심').length;
+  const cntActive = ARCHIVE.filter(x => ['시도','최애'].includes(itemStatus(x))).length;
+  const priced = ARCHIVE.map(x => numPrice(x.price)).filter(Boolean);
+  const avgP = priced.length ? fmtMan(priced.reduce((a,b)=>a+b,0)/priced.length) : '—';
   kpiBox.innerHTML = `
-    <div class="kpi"><div class="k">전체 기록</div><div class="v">${ARCHIVE.length}</div></div>
-    <div class="kpi"><div class="k">커피 (573.93)</div><div class="v" style="color:var(--coffee)">${cntCoffee}</div></div>
-    <div class="kpi"><div class="k">위스키 (573.5)</div><div class="v" style="color:var(--whisky)">${cntWhisky}</div></div>
-    <div class="kpi"><div class="k">향수 (594)</div><div class="v" style="color:var(--perfume)">${cntPerfume}</div></div>`;
+    <div class="kpi"><div class="k">전체 담은 항목</div><div class="v">${ARCHIVE.length}</div></div>
+    <div class="kpi"><div class="k">관심 · 대기</div><div class="v" style="color:var(--ice)">${cntWatch}</div></div>
+    <div class="kpi"><div class="k">시도 · 최애</div><div class="v" style="color:var(--amber)">${cntActive}</div></div>
+    <div class="kpi"><div class="k">평균 관심 가격</div><div class="v" style="font-size:18px;color:var(--teal-d)">${avgP}</div></div>`;
 
-  // 필터 버튼
+  // 취향 분석
+  renderTasteAnalysis();
+
+  // 분류 필터 버튼
   const af = $('#archFilter'); af.innerHTML = '';
   const opts = [['','전체'], ['573.93','커피'], ['573.5','위스키'], ['594','향수'], ['816','일상·핫딜']];
   opts.forEach(([v, label]) => {
@@ -3114,12 +4224,25 @@ function renderArchive(){
     af.appendChild(b);
   });
 
+  // 상태 필터 버튼
+  const sf = $('#archStatusFilter');
+  if(sf){
+    sf.innerHTML = '';
+    [['','상태 전체'], ...ARCH_STATUSES.map(s => [s, s])].forEach(([v, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.setAttribute('aria-pressed', String(archStatusFilter === v));
+      b.onclick = () => { archStatusFilter = v; renderArchive(); };
+      sf.appendChild(b);
+    });
+  }
+
   // 목록 필터
   const q = ($('#archSearch').value||'').trim().toLowerCase();
   const filtered = ARCHIVE.filter(it => {
     if(archFilter && !String(it.kdc||'').startsWith(archFilter)) return false;
+    if(archStatusFilter && itemStatus(it) !== archStatusFilter) return false;
     if(q){
-      const hay = [it.name, it.sub, it.place, it.note, it.tags, it.callNo, it.kdcName].join(' ').toLowerCase();
+      const hay = [it.name, it.brand, it.sub, it.place, it.note, it.tags, it.callNo, it.kdcName].join(' ').toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
@@ -3127,45 +4250,60 @@ function renderArchive(){
 
   const wrap = $('#archListWrap');
   if(!filtered.length){
-    wrap.innerHTML = `<div class="arch-empty"><b>${ARCHIVE.length ? '검색 결과가 없어요' : '아직 보관한 기록이 없어요'}</b><span>레이더에서 <b>+ 카드</b>를 누르거나 카드 만들기에서 <b>[보관함에 저장]</b>을 눌러 첫 기록을 남겨 보세요.</span></div>`;
+    wrap.innerHTML = `<div class="arch-empty"><b>${ARCHIVE.length ? '조건에 맞는 항목이 없어요' : '아직 담은 항목이 없어요'}</b><span>${ARCHIVE.length ? '검색어나 필터를 초기화해 보세요.' : '레이더에서 관심이 가는 항목 옆 <b>☆ 담기</b>를 누르거나 <b>+ 직접 추가</b>로 첫 항목을 담아 보세요.'}</span></div>`;
     return;
   }
   const tbl = document.createElement('div'); tbl.className = 'tbl-wrap';
-  tbl.innerHTML = `<table><thead><tr><th>청구기호</th><th>분류</th><th>품목명</th><th>날짜</th><th>장소·출처</th><th class="num">가격</th><th class="num">만족도</th><th>한줄평</th><th></th></tr></thead><tbody></tbody></table>`;
+  tbl.innerHTML = `<table><thead><tr><th>상태</th><th>분류</th><th>품목명 · 태그</th><th>날짜</th><th class="num">가격</th><th class="num">별점</th><th>메모</th><th></th></tr></thead><tbody></tbody></table>`;
   const tb = tbl.querySelector('tbody');
   filtered.forEach(it => {
     const k = findKdc(it.kdc);
+    const st = itemStatus(it);
+    const tagList = String(it.tags||'').split(',').map(s=>s.trim()).filter(s => s && !NOISE_TAGS.has(s)).slice(0, 4);
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td style="font-family:'IBM Plex Mono',monospace;font-size:12px;white-space:nowrap">${esc(it.callNo || it.regNo)}</td>
+      <td style="white-space:nowrap">
+        <select class="st-select ${statusCls(st)}" aria-label="상태 변경">
+          ${ARCH_STATUSES.map(s => `<option value="${s}" ${st===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
       <td><span class="kdc-pill" style="background:${esc(k?.color||'#0F7C7C')}">${esc(k?.name||it.kdc||'기타')}</span></td>
-      <td class="strong">${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>` : esc(it.name)}</td>
+      <td>
+        <div class="strong">${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>` : esc(it.name)}</div>
+        ${it.place ? `<div class="muted">${esc(it.place)}${it.sub && it.sub !== it.place ? ` · ${esc(it.sub)}` : ''}</div>` : ''}
+        ${tagList.length ? `<div class="arch-tags">${tagList.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
+      </td>
       <td style="white-space:nowrap">${esc(fmtDate(it.date))}</td>
-      <td>${esc(it.place)}</td>
       <td class="num">${esc(fmtPrice(it.price))}</td>
-      <td class="num" style="color:var(--teal-d)">${(it.rating !== '' && !isNaN(parseFloat(it.rating))) ? esc(Number(it.rating).toFixed(1)) : ''}</td>
+      <td class="num" style="color:var(--amber);font-weight:700">${(it.rating !== '' && it.rating !== undefined && !isNaN(parseFloat(it.rating))) ? `★ ${esc(Number(it.rating).toFixed(1))}` : ''}</td>
       <td class="muted" style="max-width:240px">${esc(it.note)}</td>
       <td style="white-space:nowrap;text-align:right">
-        <button type="button" class="btn sm" data-act="open">열기</button>
+        <button type="button" class="btn sm" data-act="edit">편집</button>
         <button type="button" class="btn sm" data-act="copy">복사</button>
         <button type="button" class="btn sm danger" data-act="del">삭제</button>
       </td>`;
-    tr.querySelector('[data-act="open"]').onclick = () => sendToCard({
-      regNo: it.regNo, date: it.date, kdc: it.kdc, sub: it.sub, name: it.name,
-      place: it.place, price: it.price, rating: it.rating, note: it.note, tags: it.tags,
-      url: it.sourceUrl, sourceLabel: '보관함 기록'
-    });
+    tr.querySelector('.st-select').onchange = e => {
+      it.status = e.target.value;
+      saveArchiveState();
+      renderArchive();
+    };
+    tr.querySelector('[data-act="edit"]').onclick = () => openArchiveEditModal(it);
     tr.querySelector('[data-act="copy"]').onclick = async () => {
       toast(await copyText(itemToTSV(it)) ? '한 행이 시트 형식으로 복사됐어요' : '복사 실패');
     };
     tr.querySelector('[data-act="del"]').onclick = () => confirmModal('기록 삭제', `'${it.name}' 기록을 보관함에서 삭제할까요?`, () => {
       ARCHIVE = ARCHIVE.filter(x => x.id !== it.id);
-      saveArchiveState(); renderArchive(); toast('삭제했어요');
+      saveArchiveState(); syncArchiveButtons(); renderArchive(); toast('삭제했어요');
     });
     tb.appendChild(tr);
   });
   wrap.innerHTML = ''; wrap.appendChild(tbl);
 }
+$('#btnAddManual')?.addEventListener('click', () => openArchiveEditModal(null));
+$('#btnCopyTaste')?.addEventListener('click', async () => {
+  if(!lastTasteSummaryPlain){ toast('복사할 분석 내용이 없어요'); return; }
+  toast(await copyText(lastTasteSummaryPlain) ? '취향 요약이 복사됐어요' : '복사 실패');
+});
 function itemToTSV(it){
   const cap = String(it.caption||'').replace(/"/g,'""');
   return [it.regNo, it.date, it.kdc, it.sub, it.name, it.place, it.price, it.rating, it.note, it.tags, it.photo||'', '', it.kdcName||'', it.callNo||'', cap ? `"${cap}"` : ''].join('\t');
@@ -3190,7 +4328,7 @@ $('#fileArchJSON').onchange = async e => {
     const ids = new Set(ARCHIVE.map(x => x.id));
     let added = 0;
     arr.forEach(x => { if(x && x.name && !ids.has(x.id)){ ARCHIVE.push(x); added++; } });
-    saveArchiveState(); renderArchive();
+    saveArchiveState(); syncArchiveButtons(); renderArchive();
     toast(`${added}건의 기록을 복원했어요`);
   }catch(err){ toast('JSON 파일을 읽지 못했어요'); }
 };
@@ -3315,7 +4453,12 @@ async function syncHostedRadar(silent){
       store.set('radar.data', RADAR);
       renderRadar();
       const btnSync = $('#btnSyncLive');
-      if(btnSync){ btnSync.hidden = false; btnSync.onclick = () => syncHostedRadar(false); }
+      if(btnSync){
+        btnSync.hidden = false;
+        btnSync.onclick = () => syncHostedRadar(false);
+        const btnImp = $('#btnQuickImport');
+        if(btnImp) btnImp.classList.remove('pri');
+      }
       if(!silent) toast(`${RADAR.snapshotDate || '최신'} 레이더로 동기화했어요`);
     }
   }catch(e){
