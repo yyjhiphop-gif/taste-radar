@@ -135,6 +135,40 @@
   .card.warn h3{color:var(--warn)}
 
   /* ================= 케울 기준 분쇄 표 ================= */
+  .dose-bar{
+    background:linear-gradient(135deg,#FBF6F0 0%,#FFFFFF 62%,#F1F8F8 100%);
+    border:1px solid var(--coffee-line);border-radius:14px;padding:12px 16px;margin:12px 0 4px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+    box-shadow:var(--shadow-sm);
+  }
+  .dose-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .dose-title{font-size:13.5px;font-weight:800;color:var(--coffee-d);white-space:nowrap}
+  .dose-step{display:inline-flex;align-items:center;gap:4px}
+  .dose-step .step-btn{width:30px;height:32px;font-size:16px}
+  .dose-step input{width:58px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;padding:4px;min-height:32px;font-variant-numeric:tabular-nums}
+  .dose-step span{font-size:12.5px;font-weight:700;color:var(--sub)}
+  .dose-hint{font-size:12px;color:var(--sub);line-height:1.4}
+  .g-brew-spec{display:flex;flex-wrap:wrap;gap:6px}
+  .g-sp{flex:1 1 78px;min-width:0;background:#FAF8F4;border:1px solid var(--line-soft);border-radius:9px;padding:6px 8px}
+  .g-sp .k{font-size:10.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:3px;white-space:nowrap}
+  .g-sp .v{font-family:'IBM Plex Mono','Noto Sans KR',sans-serif;font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:1px;line-height:1.25;white-space:nowrap}
+  .g-sp.bean{background:var(--coffee-bg);border-color:var(--coffee-line)}
+  .g-sp.bean .v{color:var(--coffee-d)}
+  .g-sp.water{background:var(--teal-bg);border-color:var(--teal-line)}
+  .g-sp.water .v{color:var(--teal-d)}
+  .g-sp.ice{background:var(--ice-bg);border-color:var(--ice-line)}
+  .g-sp.ice .v{color:var(--ice)}
+  .g-sp .mult{font-size:9.5px;font-weight:700;color:var(--coffee-d);background:#fff;border:1px solid var(--coffee-line);border-radius:4px;padding:0 4px}
+  mark.g-sc{background:#FFF1D6;color:var(--ink);font-weight:700;padding:0 3px;border-radius:4px}
+  .rev-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .whrv-form{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px;box-shadow:var(--shadow-sm);max-width:100%}
+  .whrv-form input{border:0;background:transparent;padding:4px 2px;font-size:13px;min-height:28px;width:185px;box-shadow:none}
+  .whrv-form input:focus{outline:none;box-shadow:none}
+  .whrv-form button{border-radius:999px;min-height:28px;padding:4px 11px;font-size:12px;white-space:nowrap}
+  .btn-whrv{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--coffee-d);background:var(--coffee-bg);border:1px solid var(--coffee-line);border-radius:999px;padding:2px 7px;text-decoration:none;white-space:nowrap;transition:all .15s}
+  .btn-whrv:hover{background:var(--coffee);border-color:var(--coffee);color:#fff;text-decoration:none}
+  .quick-nav a.ext{border-color:var(--coffee-line);background:var(--coffee-bg);color:var(--coffee-d)}
+  .quick-nav a.ext:hover{background:var(--coffee);border-color:var(--coffee);color:#fff}
   .grind-subhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:16px 0 10px}
   .grind-subhead h3{margin:0;font-size:15.5px;font-weight:800}
   .grind-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -419,6 +453,10 @@
     .taste-grid{grid-template-columns:1fr}
     .taste-panel{padding:14px;border-radius:13px}
     .taste-summary{font-size:14.5px}
+    .dose-bar{padding:11px 13px}
+    .dose-step input{min-height:36px;font-size:16px}
+    .whrv-form{width:100%}
+    .whrv-form input{flex:1;width:auto;min-width:0;min-height:34px;font-size:15px}
     #preview{max-height:58vh}
     /* 아이폰 하단 고정 탭바 */
     .mob-nav{
@@ -486,6 +524,7 @@
     <a href="#r-deals">💸 오늘의 핫딜</a>
     <a href="#r-grind">⚙️ 케울 분쇄 표</a>
     <a href="#r-reviews">📝 추천 많은 리뷰</a>
+    <a href="https://whrv.sytes.net/" target="_blank" rel="noopener" class="ext">🥃 위스키 리뷰 검색기 ↗</a>
   </div>
 
   <div class="rsec" id="r-rank">
@@ -517,6 +556,27 @@
     <h2>케울 기준 분쇄 표 <span class="sec-tag">1Zpresso K-Ultra</span></h2>
     <p class="sub">다이얼 숫자 <b>1칸 = 10클릭</b>, <b>1바퀴 = 100클릭</b>이에요 (예: 7.0 = 70클릭). 다이얼 박스를 누르면 아래 변환기·범위표에 바로 표시됩니다.</p>
 
+    <div class="dose-bar" role="region" aria-label="원두 용량 배수 계산기">
+      <div class="dose-left">
+        <span class="dose-title">☕ 원두 용량</span>
+        <div class="seg" id="segDose" role="group" aria-label="원두 용량 프리셋">
+          <button type="button" data-dose="orig" aria-pressed="false">원본</button>
+          <button type="button" data-dose="15" aria-pressed="false">15g</button>
+          <button type="button" data-dose="18" aria-pressed="false">18g</button>
+          <button type="button" data-dose="20" aria-pressed="true">20g</button>
+          <button type="button" data-dose="24" aria-pressed="false">24g</button>
+          <button type="button" data-dose="30" aria-pressed="false">30g</button>
+        </div>
+        <div class="dose-step">
+          <button type="button" class="step-btn" id="doseDec" aria-label="원두 1g 감소">−</button>
+          <input type="number" id="doseIn" min="5" max="100" step="1" value="20" inputmode="numeric" aria-label="원두 용량 직접 입력">
+          <button type="button" class="step-btn" id="doseInc" aria-label="원두 1g 증가">+</button>
+          <span>g</span>
+        </div>
+      </div>
+      <span class="dose-hint" id="doseHint"></span>
+    </div>
+
     <div class="grind-subhead">
       <h3>내가 자주 마시는 로스터리 <small id="roasterGrindCnt"></small></h3>
       <div class="grind-controls-r">
@@ -539,7 +599,7 @@
     <div class="panel" id="roasterGrindTableWrap" style="padding:10px 14px" hidden>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>로스터리 · 레시피</th><th>케울 다이얼 / 클릭</th><th class="num">코만단테</th><th>물·시간</th><th>근거 / 메모</th><th></th></tr></thead>
+          <thead><tr><th>로스터리 · 레시피</th><th>케울 다이얼 / 클릭</th><th class="num">코만단테</th><th>원두 · 물</th><th>물·시간</th><th>근거 / 메모</th><th></th></tr></thead>
           <tbody id="roasterGrindBody"></tbody>
         </table>
       </div>
@@ -618,11 +678,18 @@
 
   <div class="rsec" id="r-reviews">
     <h2>추천 많은 리뷰</h2>
-    <p class="sub">지난 30일 리뷰·후기 중 추천·조회·댓글이 많은 순이에요.</p>
-    <div class="seg" id="segRev" role="group" aria-label="리뷰 갤러리 고르기" style="margin-bottom:12px">
-      <button type="button" data-rg="커피" aria-pressed="true">커피</button>
-      <button type="button" data-rg="위스키" aria-pressed="false">위스키</button>
-      <button type="button" data-rg="향수" aria-pressed="false">향수</button>
+    <p class="sub">지난 30일 리뷰·후기 중 추천·조회·댓글이 많은 순이에요. 위스키 과거 리뷰·테이스팅 노트는 <b>위스키 리뷰 검색기</b>에서 바로 찾아볼 수 있어요.</p>
+    <div class="rev-bar">
+      <div class="seg" id="segRev" role="group" aria-label="리뷰 갤러리 고르기">
+        <button type="button" data-rg="커피" aria-pressed="true">커피</button>
+        <button type="button" data-rg="위스키" aria-pressed="false">위스키</button>
+        <button type="button" data-rg="향수" aria-pressed="false">향수</button>
+      </div>
+      <form class="whrv-form" id="whrvForm" aria-label="위스키 리뷰 검색기 바로 검색">
+        <span aria-hidden="true">🥃</span>
+        <input type="search" id="whrvQuery" placeholder="위스키 이름 검색 (whrv)…" aria-label="위스키 검색어">
+        <button type="submit" class="btn pri sm">리뷰 검색 ↗</button>
+      </form>
     </div>
     <div class="panel" style="padding:10px 14px">
       <div class="tbl-wrap">
@@ -2855,7 +2922,7 @@ function renderRadar(){
       li.innerHTML = `
         <span class="n">${it.rank}</span>
         <span class="nm">${esc(it.name)}${it.sub ? `<em>${esc(it.sub)}</em>` : ''}</span>
-        <span class="vrow"><span><b>${it.count}</b>개 · 개념 ${it.concept} <span class="${dCls}">${esc(it.delta)}</span></span><button type="button" class="btn-arch">☆ 담기</button></span>
+        <span class="vrow"><span><b>${it.count}</b>개 · 개념 ${it.concept} <span class="${dCls}">${esc(it.delta)}</span></span>${kdc === '573.5' ? `<a class="btn-whrv" href="${whrvUrl(it.name)}" target="_blank" rel="noopener" title="whrv.sytes.net에서 위스키 리뷰 검색">리뷰 ↗</a>` : ''}<button type="button" class="btn-arch">☆ 담기</button></span>
         <span class="bar" aria-hidden="true"><span class="all" style="width:${it.barAll}%"></span><span class="con" style="width:${it.barCon}%"></span></span>
         <span class="ex">${it.exTitle ? `“<a href="${esc(it.exUrl)}" target="_blank" rel="noopener">${esc(it.exTitle)}</a>”` : ''}</span>`;
       bindArchiveBtn(li.querySelector('.btn-arch'), {
@@ -2963,6 +3030,16 @@ $$('#segRev button').forEach(b => b.onclick = () => {
   revFilter = b.dataset.rg; renderReviews();
 });
 
+function whrvUrl(q){
+  const s = String(q||'').trim();
+  return s ? `https://whrv.sytes.net/?andWords=${encodeURIComponent(s)}` : 'https://whrv.sytes.net/';
+}
+$('#whrvForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const q = ($('#whrvQuery')?.value || '').trim();
+  window.open(whrvUrl(q), '_blank', 'noopener');
+});
+
 // 케울 분쇄 표 & 코만단테 ↔ 케울 변환기
 let grindRoasterFilter = '';
 let grindMethodFilter = '';
@@ -2970,6 +3047,116 @@ let grindViewMode = 'card';
 let grindCursor = [75, 77];
 const GRIND_MAX_ROASTER = 120;
 const GRIND_MAX_METHOD = 150;
+let grindDose = (() => {
+  const saved = store.get('grind.dose', 20);
+  if(saved === 'orig' || saved === null || saved === 0) return null;
+  const n = Number(saved);
+  return (isFinite(n) && n >= 5 && n <= 100) ? Math.round(n) : 20;
+})();
+
+function fmtG(v){
+  if(v === null || !isFinite(v)) return '';
+  if(v >= 10) return String(Math.round(v));
+  const r = Math.round(v * 2) / 2;
+  return Number.isInteger(r) ? String(r) : r.toFixed(1);
+}
+function fmtGRange(pair, factor, plus){
+  if(!pair) return '';
+  const a = fmtG(pair[0] * factor), b = fmtG(pair[1] * factor);
+  return (a === b ? `${a}g` : `${a}–${b}g`) + (plus ? '+' : '');
+}
+function parseGramSpec(r, baseTricolate){
+  const wt = String(r.waterTime || '');
+  const inherits = /아래.*기본/.test(wt);
+  const src = inherits && baseTricolate ? String(baseTricolate.waterTime || '') : wt;
+  const dm = src.match(/(?:도징\s*)?(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*g(?![a-zA-Z])/);
+  const dMin = dm ? parseFloat(dm[1]) : null;
+  const dMax = dm && dm[2] ? parseFloat(dm[2]) : dMin;
+  const baseDose = dMin !== null ? (dMin + dMax) / 2 : null;
+  const baseDoseText = dm ? (dm[2] ? `${dm[1]}–${dm[2]}g` : `${dm[1]}g`) : '';
+
+  let brew = null, ice = null, bypass = null, time = '';
+  const tim = src.match(/\d+:\d+(?:\s*[–-]\s*\d+:\d+)?(?=\s*(?:에\s*)?끝)/);
+  if(tim) time = tim[0];
+  const full = `${r.roaster||''} ${r.recipe||''}`;
+  if(/트리콜레이트/.test(full)){
+    brew = [150, 150]; ice = [80, 100];
+  }else if(/3456\s*플랫바텀/.test(full)){
+    brew = [180, 180]; bypass = {hot:100, ice:50};
+  }else if(/하리오\s*네오/.test(full)){
+    brew = [200, 200];
+  }else if(/리얼빈\s*기본/.test(full)){
+    brew = [240, 240]; bypass = {all:20};
+  }else if(/핸드드립\s*Hot/.test(full)){
+    brew = [280, 280];
+  }else if(/V60\s*원뿔형/.test(full)){
+    brew = [190, 190]; bypass = {all:50, plus:true};
+  }else if(/오리가미/.test(full)){
+    brew = [200, 300];
+  }else if(dm){
+    const wm = src.match(/물\s*(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*g/);
+    if(wm) brew = [parseFloat(wm[1]), wm[2] ? parseFloat(wm[2]) : parseFloat(wm[1])];
+  }
+  return {baseDose, dMin, dMax, baseDoseText, brew, ice, bypass, time, inherits};
+}
+function scaleGramsHtml(text, factor, isScaled, exactDose){
+  const safe = esc(text);
+  if(!isScaled || !isFinite(factor)) return safe;
+  let seenFirst = false;
+  return safe.replace(/(\d+(?:\.\d+)?(?:\s*[–·~-]\s*\d+(?:\.\d+)?)*)\s*g(?![a-zA-Z])/g, (m, nums) => {
+    if(!seenFirst && exactDose !== null && exactDose !== undefined){
+      seenFirst = true;
+      return `<mark class="g-sc">${exactDose}g</mark>`;
+    }
+    seenFirst = true;
+    const out = nums.replace(/\d+(?:\.\d+)?/g, n => fmtG(parseFloat(n) * factor));
+    return `<mark class="g-sc">${out}g</mark>`;
+  });
+}
+function formatRatio(spec){
+  if(!spec || !spec.baseDose || !spec.brew) return '';
+  let totMin = spec.brew[0], totMax = spec.brew[1], plus = false;
+  if(spec.ice){ totMin += spec.ice[0]; totMax += spec.ice[1]; }
+  else if(spec.bypass && spec.bypass.all){ totMin += spec.bypass.all; totMax += spec.bypass.all; plus = !!spec.bypass.plus; }
+  else if(spec.bypass && spec.bypass.hot){ totMin += spec.bypass.hot; totMax += spec.bypass.hot; }
+  const r1 = (totMin / spec.baseDose).toFixed(1).replace(/\.0$/,'');
+  const r2 = (totMax / spec.baseDose).toFixed(1).replace(/\.0$/,'');
+  return (r1 === r2 ? `1:${r1}` : `1:${r1}–${r2}`) + (plus ? '+' : '');
+}
+function syncDoseUI(){
+  const segBtns = $$('#segDose button');
+  segBtns.forEach(b => {
+    const v = b.dataset.dose;
+    const on = (grindDose === null && v === 'orig') || (grindDose !== null && Number(v) === grindDose);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  const inp = $('#doseIn');
+  if(inp && grindDose !== null) inp.value = grindDose;
+  const hint = $('#doseHint');
+  if(hint){
+    if(grindDose === null){
+      hint.textContent = '레시피 원본 원두 용량 그대로 표시 중이에요.';
+    }else{
+      hint.innerHTML = `<b>${grindDose}g</b> 기준으로 물·붓기·얼음·가수량을 자동 계산했어요.` + (grindDose >= 20 ? ' (20g 이상은 1–2클릭 굵게 조절해 보세요)' : '');
+    }
+  }
+}
+function setGrindDose(val){
+  if(val === 'orig' || val === null){
+    grindDose = null;
+    store.set('grind.dose', 'orig');
+  }else{
+    const n = Math.max(5, Math.min(100, Math.round(Number(val) || 20)));
+    grindDose = n;
+    store.set('grind.dose', n);
+  }
+  syncDoseUI();
+  renderGrindSection();
+}
+$$('#segDose button').forEach(b => b.onclick = () => setGrindDose(b.dataset.dose === 'orig' ? 'orig' : Number(b.dataset.dose)));
+$('#doseIn')?.addEventListener('change', e => setGrindDose(e.target.value));
+$('#doseDec')?.addEventListener('click', () => setGrindDose((grindDose ?? 20) - 1));
+$('#doseInc')?.addEventListener('click', () => setGrindDose((grindDose ?? 20) + 1));
 
 function shortRoasterName(name){
   const s = String(name||'').trim();
@@ -3028,7 +3215,9 @@ function methodBarColor(minC, maxC){
   return 'linear-gradient(90deg,#3B5670 0%,#52718E 100%)';
 }
 function renderGrindSection(){
+  syncDoseUI();
   const list = RADAR.roasterGrind || [];
+  const baseTricolate = list.find(r => /트리콜레이트.*기본/.test(`${r.roaster||''} ${r.recipe||''}`));
   const chipWrap = $('#roasterChips');
   if(chipWrap){
     const keys = [];
@@ -3076,6 +3265,10 @@ function renderGrindSection(){
         const isBase = /기본/.test(r.roaster||'');
         const isEst = /추정/.test(`${r.cmd||''} ${r.source||''}`);
         const dials = parseRoasterDials(r);
+        const spec = parseGramSpec(r, baseTricolate);
+        const factor = (grindDose !== null && spec.baseDose) ? (grindDose / spec.baseDose) : 1;
+        const isScaled = grindDose !== null && spec.baseDose && Math.abs(factor - 1) >= 0.015;
+        const multText = isScaled ? `×${factor.toFixed(2).replace(/0$/,'')}` : '';
         const card = document.createElement('article');
         card.className = 'g-card' + (isBase ? ' is-base' : '');
 
@@ -3096,12 +3289,49 @@ function renderGrindSection(){
           return `<span class="g-mini-bar${d.isBlend ? ' blend' : ''}" style="left:${left.toFixed(1)}%;width:${w.toFixed(1)}%"></span>`;
         }).join('');
 
+        // 원두 · 물 · 얼음/가수 · 비율 요약 스트립
+        let specHtml = '';
+        if(spec.baseDose){
+          const doseDisp = (grindDose !== null) ? `${grindDose}g` : spec.baseDoseText;
+          const pills = [
+            `<div class="g-sp bean"><div class="k">원두${multText ? `<span class="mult">${multText}</span>` : (grindDose !== null ? `<span class="mult">원본</span>` : '')}</div><div class="v">${esc(doseDisp)}</div></div>`
+          ];
+          if(spec.brew){
+            pills.push(`<div class="g-sp water"><div class="k">${spec.ice || spec.bypass ? '추출 물' : '물 양'}</div><div class="v">${esc(fmtGRange(spec.brew, factor))}</div></div>`);
+          }
+          if(spec.ice){
+            pills.push(`<div class="g-sp ice"><div class="k">얼음</div><div class="v">${esc(fmtGRange(spec.ice, factor))}</div></div>`);
+          }else if(spec.bypass && spec.bypass.all){
+            pills.push(`<div class="g-sp water"><div class="k">가수</div><div class="v">+${esc(fmtG(spec.bypass.all * factor))}g${spec.bypass.plus ? '+' : ''}</div></div>`);
+          }else if(spec.bypass && spec.bypass.hot){
+            pills.push(`<div class="g-sp water"><div class="k">가수(핫/아)</div><div class="v">+${esc(fmtG(spec.bypass.hot * factor))}/${esc(fmtG(spec.bypass.ice * factor))}g</div></div>`);
+          }
+          const ratio = formatRatio(spec);
+          if(ratio){
+            pills.push(`<div class="g-sp"><div class="k">${spec.ice ? '총 비율' : (spec.bypass && spec.bypass.hot ? '핫 비율' : '비율')}</div><div class="v">${esc(ratio)}</div></div>`);
+          }
+          specHtml = `<div class="g-brew-spec">${pills.join('')}</div>`;
+        }
+
+        let waterHtml = '';
+        if(spec.inherits){
+          const bloom = fmtG(45 * factor), pour = fmtG(150 * factor), iceStr = fmtGRange([80,100], factor);
+          const tempClean = String(r.waterTime||'').replace(/아래[^·]*·\s*/,'').trim();
+          const pourLine = isScaled
+            ? `뜸 <mark class="g-sc">${bloom}g</mark> → <mark class="g-sc">${pour}g</mark>까지 · 얼음 <mark class="g-sc">${iceStr}</mark> · ${esc(spec.time||'3:30–4:00')}`
+            : `뜸 ${bloom}g → ${pour}g까지 · 얼음 ${iceStr} · ${esc(spec.time||'3:30–4:00')}`;
+          waterHtml = `${pourLine}${tempClean ? ` · ${esc(tempClean)}` : ''}`;
+        }else if(r.waterTime){
+          waterHtml = scaleGramsHtml(r.waterTime, factor, isScaled, grindDose);
+        }
+
         card.innerHTML = `
           <div class="g-top">
             <div class="g-title-wrap">
               <div class="g-badges">
                 ${isBase ? `<span class="g-mtag base">공통 기준</span>` : `<span class="g-mtag ${meta.cls}">${esc(meta.label)}</span>`}
                 ${isEst ? `<span class="g-mtag est">추정</span>` : ''}
+                ${isScaled && spec.baseDoseText ? `<span class="g-mtag est">원본 ${esc(spec.baseDoseText)}</span>` : ''}
               </div>
               <div class="g-roaster">${esc(r.roaster)}</div>
               <div class="g-recipe">${esc(r.recipe)}</div>
@@ -3110,7 +3340,8 @@ function renderGrindSection(){
           </div>
           <div class="g-dials">${dialHtml}</div>
           ${barsHtml ? `<div class="g-mini" aria-hidden="true"><div class="g-mini-track">${barsHtml}</div><div class="g-mini-scale"><span>0.0</span><span style="left:50%">6.0</span><span style="left:83.33%">10.0</span><span>12.0</span></div></div>` : ''}
-          ${r.waterTime ? `<div class="g-water"><span class="gi" aria-hidden="true">💧</span><span>${esc(r.waterTime)}</span></div>` : ''}
+          ${specHtml}
+          ${waterHtml ? `<div class="g-water"><span class="gi" aria-hidden="true">💧</span><span>${waterHtml}</span></div>` : ''}
           ${r.memo ? `<div class="g-memo"><b>팁</b> · ${esc(r.memo)}</div>` : ''}
           ${r.source ? `<details class="g-src"><summary>근거 보기</summary><p>${esc(r.source)}</p></details>` : ''}`;
 
@@ -3137,20 +3368,31 @@ function renderGrindSection(){
   if(rb){
     rb.innerHTML = '';
     if(!filtered.length){
-      rb.innerHTML = `<tr><td colspan="6" class="muted" style="text-align:center;padding:18px">조건에 맞는 레시피가 없어요.</td></tr>`;
+      rb.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:18px">조건에 맞는 레시피가 없어요.</td></tr>`;
     }else{
       filtered.forEach(r => {
         const dials = parseRoasterDials(r);
+        const spec = parseGramSpec(r, baseTricolate);
+        const factor = (grindDose !== null && spec.baseDose) ? (grindDose / spec.baseDose) : 1;
+        const isScaled = grindDose !== null && spec.baseDose && Math.abs(factor - 1) >= 0.015;
         const dialCol = dials.map(d => `
           <div><span class="grind-tbl-dial">${d.label !== '케울 다이얼' ? `${esc(d.label)} ` : ''}${esc(d.dialText)}</span>
           ${d.clicksText ? `<span class="grind-tbl-sub"> (${esc(d.clicksText)})</span>` : ''}</div>`).join('');
         const cmdCol = dials.map(d => `<div>${esc(d.cmdText || r.cmd)}</div>`).join('');
+        const doseCol = spec.baseDose
+          ? `<div class="strong" style="white-space:nowrap">${grindDose !== null ? `${grindDose}g` : esc(spec.baseDoseText)}${spec.brew ? ` / ${esc(fmtGRange(spec.brew, factor))}` : ''}</div>`
+            + `<div class="muted" style="white-space:nowrap">${spec.ice ? `얼음 ${esc(fmtGRange(spec.ice, factor))}` : (spec.bypass && spec.bypass.all ? `가수 +${fmtG(spec.bypass.all*factor)}g` : (spec.bypass && spec.bypass.hot ? `가수 +${fmtG(spec.bypass.hot*factor)}/${fmtG(spec.bypass.ice*factor)}g` : formatRatio(spec)))}${isScaled ? ` · ×${factor.toFixed(2).replace(/0$/,'')}` : ''}</div>`
+          : '—';
+        const wtHtml = spec.inherits
+          ? `${isScaled ? `뜸 <mark class="g-sc">${fmtG(45*factor)}g</mark> → <mark class="g-sc">${fmtG(150*factor)}g</mark>` : '뜸 45g → 150g'} · ${esc(String(r.waterTime||'').replace(/아래[^·]*·\s*/,''))}`
+          : scaleGramsHtml(r.waterTime, factor, isScaled, grindDose);
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td><div class="strong">${esc(r.roaster)}</div><div class="muted">${esc(r.recipe)}</div></td>
           <td>${dialCol}</td>
           <td class="num">${cmdCol}</td>
-          <td>${esc(r.waterTime)}</td>
+          <td>${doseCol}</td>
+          <td>${wtHtml}</td>
           <td class="muted">${esc(r.source)}${r.memo ? `<br><b>메모:</b> ${esc(r.memo)}` : ''}</td>
           <td><button type="button" class="btn-arch">☆ 담기</button></td>`;
         bindArchiveBtn(tr.querySelector('.btn-arch'), {
@@ -3192,7 +3434,27 @@ function renderMethodGrindChart(){
     row.className = 'm-row' + (hit ? ' hit' : '');
     row.title = '클릭하면 변환기를 이 추출법 중간값으로 맞춰요';
     const descParts = [];
-    if(m.recipe) descParts.push(`<span class="mrec">${esc(m.recipe)}</span>`);
+    if(m.recipe){
+      let recHtml = esc(m.recipe);
+      if(grindDose !== null){
+        const mdm = String(m.recipe).match(/^(\d+(?:\.\d+)?)\s*g(?![a-zA-Z])/);
+        if(mdm){
+          const bd = parseFloat(mdm[1]);
+          const mf = grindDose / bd;
+          if(Math.abs(mf - 1) >= 0.015){
+            recHtml = scaleGramsHtml(m.recipe, mf, true, grindDose) + ` <span style="color:var(--muted)">(원본 ${mdm[1]}g · ×${mf.toFixed(2).replace(/0$/,'')})</span>`;
+          }
+        }else{
+          const rm = String(m.recipe).match(/1:(\d+(?:\.\d+)?)(?:\s*[–-]\s*1:(\d+(?:\.\d+)?))?/);
+          if(rm){
+            const w1 = fmtG(grindDose * parseFloat(rm[1]));
+            const w2 = rm[2] ? fmtG(grindDose * parseFloat(rm[2])) : w1;
+            recHtml += ` · <mark class="g-sc">${grindDose}g → ${w1 === w2 ? `${w1}g` : `${w1}–${w2}g`}</mark>`;
+          }
+        }
+      }
+      descParts.push(`<span class="mrec">${recHtml}</span>`);
+    }
     if(m.memo) descParts.push(`<span class="mmem">· ${esc(m.memo)}</span>`);
 
     row.innerHTML = `
@@ -4269,7 +4531,7 @@ function renderArchive(){
       </td>
       <td><span class="kdc-pill" style="background:${esc(k?.color||'#0F7C7C')}">${esc(k?.name||it.kdc||'기타')}</span></td>
       <td>
-        <div class="strong">${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>` : esc(it.name)}</div>
+        <div class="strong">${it.sourceUrl ? `<a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>` : esc(it.name)}${String(it.kdc||'').startsWith('573.5') ? ` <a class="btn-whrv" href="${whrvUrl(it.brand || it.name)}" target="_blank" rel="noopener" title="whrv.sytes.net에서 리뷰 검색">위갤 리뷰 ↗</a>` : ''}</div>
         ${it.place ? `<div class="muted">${esc(it.place)}${it.sub && it.sub !== it.place ? ` · ${esc(it.sub)}` : ''}</div>` : ''}
         ${tagList.length ? `<div class="arch-tags">${tagList.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
       </td>
